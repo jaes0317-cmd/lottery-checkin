@@ -336,8 +336,7 @@ input[type="text"]:disabled { opacity: 0.5; cursor: not-allowed; }
       font-weight: bold;
       min-height: 52px;
       line-height: 1.55;
-      white-space: pre-line;
-      text-wrap: balance;
+white-space: pre-line;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -754,12 +753,13 @@ document.getElementById('regDeadlineText').innerHTML = `<svg class="ui-icon" vie
         lookupController.abort();
       }
 
-      const empId = empIdInput.value.trim().toUpperCase();
+const empId = empIdInput.value.trim().toUpperCase();
+      msgEl.textContent = '';
+      msgEl.className = '';
 
-if (empId.length < 4) {
+      if (empId.length < 4) {
         empNameInput.className = 'name-display';
         empNameInput.innerText = '姓名自動帶入';
-        msgEl.innerText = '';
         return;
       }
 
@@ -767,7 +767,8 @@ if (empId.length < 4) {
         lookupController = new AbortController();
         empNameInput.className = 'name-display';
         empNameInput.innerText = '比對名單中...';
-        msgEl.innerText = '';
+        msgEl.textContent = '';
+        msgEl.className = '';
         try {
           const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_emp_name`, {
             method: 'POST',
@@ -789,8 +790,8 @@ if (res.ok) {
             } else {
               empNameInput.className = 'name-display not-found';
               empNameInput.innerText = '✕ TW1 名單不符合';
-              msgEl.className = 'err';
-              msgEl.innerText = '不符合報名資格！\n如有疑問請聯繫主辦窗口。';
+msgEl.className = 'err';
+              msgEl.textContent = '不符合報名資格！\n如有疑問請聯繫主辦窗口。';
             }
           } else if (res.status === 429 || res.status >= 500) {
             empNameInput.className = 'name-display not-found';
