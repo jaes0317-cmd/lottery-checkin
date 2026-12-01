@@ -265,6 +265,8 @@
 input[type="text"]:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .name-display {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       height: 48px;
       padding: 0 14px;
@@ -278,19 +280,63 @@ input[type="text"]:disabled { opacity: 0.5; cursor: not-allowed; }
       font-size: 15px;
       color: #8892a0;
       box-sizing: border-box;
-      transition: all 0.2s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
+
+    .name-display.searching {
+      border-color: rgba(0, 225, 255, 0.45);
+      color: #8ab4f8;
+    }
+    .name-display.searching::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(0, 225, 255, 0.22), transparent);
+      transform: translateX(-100%);
+      animation: idScan 1.1s ease-in-out infinite;
+    }
+
     .name-display.found {
-      background-color: rgba(32, 201, 151, 0.12);
-      border: 1px solid rgba(32, 201, 151, 0.45);
+      background-color: rgba(32, 201, 151, 0.14);
+      border: 1px solid rgba(32, 201, 151, 0.55);
       color: #20c997;
       font-size: 17px;
       font-weight: 600;
+      animation: idUnlock 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .name-display.found::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(32, 201, 151, 0.35) 50%, transparent 80%);
+      transform: translateX(-100%);
+      animation: idSweepOnce 0.55s ease-out forwards;
+    }
+
     .name-display.not-found {
       background-color: rgba(255, 107, 107, 0.1);
       border: 1px solid rgba(255, 107, 107, 0.4);
       color: #ff6b6b;
+      animation: idShake 0.35s ease;
+    }
+    @keyframes idScan {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes idSweepOnce {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes idUnlock {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(32, 201, 151, 0.5); }
+      50% { transform: scale(1.02); box-shadow: 0 0 18px rgba(32, 201, 151, 0.35); }
+      100% { transform: scale(1); box-shadow: 0 0 0 rgba(32, 201, 151, 0); }
+    }
+    @keyframes idShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
     }
 
     .action-btn {
@@ -647,7 +693,7 @@ white-space: pre-line;
 <div class="reg-notice">
         <div class="notice-inner">
           <div class="notice-row">
-<span class="notice-label"><svg class="ui-icon" viewBox="0 0 24 24" style="margin-right:3px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>提醒：</span>
+<span class="notice-label"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>&nbsp;</span>
             <span>未經本人同意請勿擅自代為報名，<br>以免影響活動人數統計。</span>
           </div>
           <div class="notice-row">
@@ -668,7 +714,6 @@ white-space: pre-line;
 
 <button id="checkinBtn" class="action-btn btn-green" onclick="startScanner()"><svg class="ui-icon" viewBox="0 0 24 24" style="margin-right:4px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>我要報到（掃描 QR Code）</button>
 
-      <!-- 相機掃描區塊 -->
       <div id="reader"></div>
       <button id="cancelScanBtn" class="action-btn btn-cancel hidden" onclick="stopScanner()">取消掃描</button>
     </div>
@@ -763,9 +808,9 @@ const empId = empIdInput.value.trim().toUpperCase();
         return;
       }
 
-      lookupTimer = setTimeout(async () => {
+lookupTimer = setTimeout(async () => {
         lookupController = new AbortController();
-        empNameInput.className = 'name-display';
+        empNameInput.className = 'name-display searching';
         empNameInput.innerText = '比對名單中...';
         msgEl.textContent = '';
         msgEl.className = '';
