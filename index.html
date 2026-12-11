@@ -242,9 +242,9 @@
     .login-badge {
       position: relative;
       overflow: hidden;
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 12px;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
       border-radius: 16px;
       background: rgba(0, 150, 255, 0.12);
       border: 1.5px solid rgba(0, 225, 255, 0.35);
@@ -355,20 +355,20 @@
     }
 
     .login-sub {
-      margin: -6px 0 16px;
+      margin: -6px 0 20px;
       font-size: 13px;
       color: #8892a0;
       line-height: 1.45;
     }
     .login-hint-box {
-      margin-top: 14px;
-      padding: 9px 12px;
+      margin-top: 18px;
+      padding: 10px 12px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 10px;
       font-size: 12px;
       color: #9aa5b4;
-      line-height: 1.6;
+      line-height: 1.65;
       text-align: left;
     }
     .login-hint-box strong {
@@ -446,7 +446,7 @@
     /* ===== 表單元件 ===== */
     .form-group {
       text-align: left;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
     }
     .form-label {
       display: flex;
@@ -481,6 +481,7 @@
 
     input[type="text"],
     input[type="password"],
+    input[type="date"],
     select,
     textarea {
       width: 100%;
@@ -496,6 +497,7 @@
     }
     input[type="text"]:focus,
     input[type="password"]:focus,
+    input[type="date"]:focus,
     select:focus,
     textarea:focus {
       border-color: #0d6efd;
@@ -662,16 +664,27 @@
     .ok { color: #20c997; }
     .err { color: #ff6b6b; }
 
-    /* ===== 今日紀錄清單 ===== */
+    /* ===== 回報紀錄清單（支援日期、產線、時段篩選） ===== */
     .history-toolbar {
       display: flex;
+      flex-direction: column;
       gap: 8px;
       margin-bottom: 12px;
     }
+    .history-row {
+      display: flex;
+      gap: 8px;
+    }
+    .history-toolbar input[type="date"] {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 13.5px;
+    }
     .history-toolbar select {
       flex: 1;
-      padding: 8px 32px 8px 10px;
-      font-size: 13.5px;
+      min-width: 0;
+      padding: 8px 28px 8px 10px;
+      font-size: 13px;
     }
     .refresh-btn {
       padding: 8px 12px;
@@ -694,7 +707,7 @@
       color: #ffffff;
     }
     .history-list {
-      max-height: 410px;
+      max-height: 365px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -848,7 +861,7 @@
       .fog-blob { animation: none; }
     }
 
-/* 手機版保留動態雲霧、毛玻璃與統一高度（等比例輕量化避免破圖） */
+    /* 手機版保留動態雲霧、毛玻璃與統一高度（等比例輕量化避免破圖） */
     @media (max-width: 768px) {
       .fog-container {
         contain: strict;
@@ -905,7 +918,7 @@
       <h2>授權人員登入</h2>
       <p class="login-sub">TW1 SMT 產線異常與閒置時段回報</p>
 
-<div class="form-group">
+      <div class="form-group">
         <label class="form-label" for="loginEmpId">工號</label>
         <input type="text" id="loginEmpId" placeholder="請輸入您的工號" autocomplete="username">
       </div>
@@ -934,7 +947,7 @@
 
       <div class="tabs">
         <button id="tabReport" class="tab-btn active" onclick="switchTab('report')">1. 閒置回報</button>
-        <button id="tabHistory" class="tab-btn" onclick="switchTab('history')">2. 今日紀錄</button>
+        <button id="tabHistory" class="tab-btn" onclick="switchTab('history')">2. 回報紀錄</button>
       </div>
 
       <!-- 分頁 1：閒置回報表單 -->
@@ -945,13 +958,13 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="slotSelect">
-            <span>閒置時段（每半小時）</span>
+          <div class="form-label">
+            <label for="slotSelect">閒置時段（每半小時）</label>
             <span class="label-action" onclick="setNowTimeSlot()">
               <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
               套用目前時段
             </span>
-          </label>
+          </div>
           <select id="slotSelect"></select>
         </div>
 
@@ -994,16 +1007,24 @@
         <button id="submitBtn" class="action-btn" onclick="submitReport()">送出閒置回報</button>
       </div>
 
-      <!-- 分頁 2：今日紀錄 -->
+      <!-- 分頁 2：回報紀錄（含歷史日期、產線、時段篩選） -->
       <div id="historyView" class="hidden">
         <div class="history-toolbar">
-          <select id="filterLineSelect" onchange="loadTodayReports()">
-            <option value="ALL">全部產線</option>
-          </select>
-          <button type="button" class="refresh-btn" onclick="loadTodayReports()">
-            <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            重新整理
-          </button>
+          <div class="history-row">
+            <input type="date" id="filterDate" onchange="loadTodayReports()">
+            <button type="button" class="refresh-btn" onclick="loadTodayReports()">
+              <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              重新整理
+            </button>
+          </div>
+          <div class="history-row">
+            <select id="filterLineSelect" onchange="loadTodayReports()">
+              <option value="ALL">全部產線</option>
+            </select>
+            <select id="filterSlotSelect" onchange="loadTodayReports()">
+              <option value="ALL">全部時段</option>
+            </select>
+          </div>
         </div>
         <div id="historyList" class="history-list">
           <div style="text-align:center; color:#8892a0; padding:30px 0;">載入中...</div>
@@ -1045,6 +1066,8 @@
     const msgEl = document.getElementById('msg');
     const lineSelect = document.getElementById('lineSelect');
     const filterLineSelect = document.getElementById('filterLineSelect');
+    const filterDateInput = document.getElementById('filterDate');
+    const filterSlotSelect = document.getElementById('filterSlotSelect');
     const slotSelect = document.getElementById('slotSelect');
     const issueDetailEl = document.getElementById('issueDetail');
     const detailLabelEl = document.getElementById('detailLabel');
@@ -1084,7 +1107,11 @@
         const slot2 = `${pad(h)}:30 - ${pad(h + 1)}:00`;
         slotSelect.appendChild(new Option(slot1, slot1));
         slotSelect.appendChild(new Option(slot2, slot2));
+        filterSlotSelect.appendChild(new Option(slot1, slot1));
+        filterSlotSelect.appendChild(new Option(slot2, slot2));
       }
+
+      filterDateInput.value = getTaipeiDateStr();
       setNowTimeSlot();
     }
 
@@ -1150,7 +1177,8 @@
       }
     }
 
-async function doLogin() {
+    // === 登入與 Token 管理（自動讀取 Supabase user_metadata.full_name） ===
+    async function doLogin() {
       const empId = document.getElementById('loginEmpId').value.trim().toUpperCase();
       const pwd = document.getElementById('loginPwd').value;
 
@@ -1189,7 +1217,7 @@ async function doLogin() {
           return;
         }
 
-// 驗證成功：切換綠勾動畫，停頓後進入系統
+        // 驗證成功：切換綠勾動畫，停頓後進入系統
         saveSession(data, empId);
         setBadgeState('verified');
         btn.classList.add('btn-verified');
@@ -1242,7 +1270,7 @@ async function doLogin() {
           return false;
         }
         const data = await res.json();
-        saveSession(data, authSession.emp_id, authSession.display_name);
+        saveSession(data, authSession.emp_id, data.user?.user_metadata?.full_name || authSession.display_name);
         return true;
       } catch {
         return false;
@@ -1453,16 +1481,19 @@ async function doLogin() {
       }
     }
 
-    // === 讀取今日紀錄 ===
+    // === 讀取回報紀錄（支援歷史日期、產線、時段篩選） ===
     async function loadTodayReports() {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('historyList');
       listEl.innerHTML = '<div style="text-align:center; color:#8892a0; padding:30px 0;">載入中...</div>';
 
-      const todayStr = getTaipeiDateStr();
+      const selectedDate = filterDateInput.value;
       const filterLine = filterLineSelect.value;
-      let url = `${SUPABASE_URL}/rest/v1/idle_reports?report_date=eq.${todayStr}&order=created_at.desc&limit=50`;
+      const filterSlot = filterSlotSelect.value;
+      let url = `${SUPABASE_URL}/rest/v1/idle_reports?order=report_date.desc,created_at.desc&limit=50`;
+      if (selectedDate) url += `&report_date=eq.${encodeURIComponent(selectedDate)}`;
       if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
+      if (filterSlot !== 'ALL') url += `&time_slot=eq.${encodeURIComponent(filterSlot)}`;
 
       try {
         const res = await fetchWithTimeout(url, {
@@ -1475,7 +1506,7 @@ async function doLogin() {
         const rows = await res.json();
 
         if (!rows.length) {
-          listEl.innerHTML = `<div style="text-align:center; color:#8892a0; padding:30px 0;">今日 (${todayStr}) 尚無回報紀錄</div>`;
+          listEl.innerHTML = `<div style="text-align:center; color:#8892a0; padding:30px 0;">${selectedDate ? `${selectedDate} ` : ''}尚無符合條件的回報紀錄</div>`;
           return;
         }
 
@@ -1490,7 +1521,7 @@ async function doLogin() {
 
           const time = document.createElement('div');
           time.className = 'history-time';
-          time.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>時段：${escapeHtml(row.time_slot)}</span>`;
+          time.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>${escapeHtml(row.report_date)}｜${escapeHtml(row.time_slot)}</span>`;
 
           item.appendChild(top);
           item.appendChild(time);
@@ -1561,7 +1592,7 @@ async function doLogin() {
       }[m]));
     }
 
-// Enter 鍵依序切換欄位並送出登入
+    // Enter 鍵依序切換欄位並送出登入
     document.getElementById('loginEmpId').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') document.getElementById('loginPwd').focus();
     });
