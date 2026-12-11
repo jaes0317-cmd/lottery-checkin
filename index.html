@@ -770,12 +770,14 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
+      overflow-x: hidden;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       align-content: start;
       gap: 12px;
       text-align: left;
       padding-right: 4px;
+      box-sizing: border-box;
     }
     .event-list .list-empty-msg {
       grid-column: 1 / -1;
@@ -783,6 +785,7 @@
 
     /* 每一張卡片皆維持固定整齊高度 */
     .event-item {
+      min-width: 0;
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
@@ -795,10 +798,8 @@
       min-height: 112px;
       transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
     }
-    .event-item.ongoing {
-      border-color: rgba(255, 107, 107, 0.42);
-      background: rgba(255, 107, 107, 0.055);
-      min-height: 118px;
+    .event-item > div {
+      min-width: 0;
     }
     .event-item.processing {
       border-color: rgba(255, 193, 7, 0.4);
@@ -1218,6 +1219,11 @@
 
     @media (prefers-reduced-motion: reduce) {
       .fog-blob { animation: none; }
+    }
+    @media (max-width: 920px) and (min-width: 769px) {
+      .event-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     /* ===== 手機版固定尺寸（360x680，單欄卡片，隱藏統計圖表） ===== */
