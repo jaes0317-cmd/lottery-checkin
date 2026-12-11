@@ -57,11 +57,9 @@
       z-index: 0;
       pointer-events: none;
     }
-    .fog-blob {
+.fog-blob {
       position: absolute;
-      filter: blur(85px);
       will-change: transform, opacity;
-      mix-blend-mode: screen;
     }
     .fog-1 {
       width: 560px; height: 380px;
@@ -107,8 +105,8 @@
       z-index: 1;
       overflow: hidden;
       background: rgba(20, 22, 28, 0.76);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 26px 22px 22px;
       border-radius: 16px;
@@ -163,21 +161,9 @@
       82%  { opacity: 1; }
       100% { transform: translate3d(280%, 0, 0) skewX(-22deg); opacity: 0; }
     }
-    @keyframes regGlow {
-      0% {
-        border-color: rgba(0, 225, 255, 0.9);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.4),
-          0 0 0 0 rgba(0, 225, 255, 0.65),
-          0 12px 40px rgba(0, 0, 0, 0.65);
-      }
-      100% {
-        border-color: rgba(255, 255, 255, 0.12);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.22),
-          0 0 0 24px rgba(32, 201, 151, 0),
-          0 12px 40px rgba(0, 0, 0, 0.65);
-      }
+@keyframes regGlow {
+      0% { border-color: rgba(32, 201, 151, 0.95); }
+      100% { border-color: rgba(255, 255, 255, 0.12); }
     }
     @keyframes cardShake {
       0%, 100% { transform: translateX(0); }
@@ -186,7 +172,7 @@
       75% { transform: translateX(-3px); }
     }
 
-    /* 成功送出能量擴散環 */
+/* 成功送出能量擴散環 */
     .energy-ring {
       position: fixed;
       top: 50%;
@@ -195,7 +181,7 @@
       height: 120px;
       border-radius: 50%;
       border: 2px solid rgba(0, 225, 255, 0.85);
-      box-shadow: 0 0 18px rgba(0, 225, 255, 0.5);
+      will-change: transform, opacity;
       transform: translate(-50%, -50%) scale(0.5);
       pointer-events: none;
       z-index: 998;
@@ -203,7 +189,6 @@
     }
     .energy-ring.ring-2 {
       border-color: rgba(32, 201, 151, 0.75);
-      box-shadow: 0 0 18px rgba(32, 201, 151, 0.45);
       animation-delay: 0.14s;
     }
     @keyframes ringExpand {
@@ -223,7 +208,7 @@
       min-height: 32px;
     }
     .brand-logo { width: 92px; height: 30px; object-fit: contain; display: block; flex-shrink: 0; }
-    .brand-text { font-size: 15px; font-weight: 600; color: #d0d4dc; line-height: 1.1; white-space: nowrap; }
+    .brand-text { font-size: 13.5px; font-weight: 600; color: #d0d4dc; line-height: 1.1; white-space: nowrap; }
 
     /* ===== 登入畫面內部排版 ===== */
     #loginView {
@@ -862,12 +847,9 @@
     }
 
     /* 手機版保留動態雲霧、毛玻璃與統一高度（等比例輕量化避免破圖） */
-    @media (max-width: 768px) {
+@media (max-width: 768px) {
       .fog-container {
         contain: strict;
-      }
-      .fog-blob {
-        filter: blur(42px);
       }
       .fog-1 {
         width: 380px; height: 280px;
@@ -883,8 +865,8 @@
       }
       .card {
         min-height: 680px;
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         background: rgba(20, 22, 28, 0.76);
       }
     }
@@ -1385,10 +1367,13 @@
       });
     }
 
-    function clearPhoto() {
+function clearPhoto() {
+      if (photoPreviewImg.src && photoPreviewImg.src.startsWith('blob:')) {
+        URL.revokeObjectURL(photoPreviewImg.src);
+      }
       compressedPhotoBlob = null;
       photoInput.value = '';
-      photoPreviewImg.src = '';
+      photoPreviewImg.removeAttribute('src');
       photoPreviewWrap.style.display = 'none';
     }
 
@@ -1469,9 +1454,9 @@
 
         localStorage.setItem(LAST_LINE_KEY, lineName);
         issueDetailEl.value = '';
-        clearPhoto();
+clearPhoto();
         showMsg(`✓ ${lineName}（${timeSlot}）回報成功！`, 'ok');
-        triggerSuccessEffect();
+        setTimeout(() => requestAnimationFrame(triggerSuccessEffect), 60);
       } catch (err) {
         showMsg(err.name === 'AbortError' ? '連線逾時，請稍候再試！' : '網路不穩，請再試一次！', 'err');
       } finally {
