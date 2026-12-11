@@ -7,7 +7,7 @@
 
   <!-- LINE / Teams 連結預覽資訊 -->
   <meta property="og:title" content="TW1 SMT 生產線停滯回報系統">
-  <meta property="og:description" content="TW1 SMT 產線停滯事件待維護、處理中、歷史紀錄與統計分析系統">
+  <meta property="og:description" content="TW1 SMT 產線停滯事件待回報、已回報、歷史紀錄與統計分析系統">
   <meta property="og:type" content="website">
 
   <!-- 瀏覽器分頁小圖示 (Favicon) -->
@@ -103,7 +103,7 @@
       100% { transform: translate3d(160px, 30px, 0) rotate(25deg) scaleX(0.95);  opacity: 0.4; }
     }
 
-    /* ===== 主卡片與柔滑進場掃光 ===== */
+    /* ===== 主卡片：全畫面固定尺寸（電腦版 980x720 / 手機版 360x680） ===== */
     .card {
       position: relative;
       z-index: 1;
@@ -112,20 +112,21 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 24px 20px 20px;
+      padding: 24px 28px 18px;
       border-radius: 16px;
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.22),
         0 12px 40px rgba(0, 0, 0, 0.65),
         0 0 35px rgba(0, 140, 255, 0.15);
-      width: 100%;
-      max-width: 360px;
-      min-height: 680px;
+      width: 980px;
+      max-width: 100%;
+      height: 720px;
+      min-height: 720px;
+      max-height: 720px;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
       text-align: center;
-      transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .card::after {
@@ -201,7 +202,7 @@
       100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
     }
 
-    /* ===== 啟動檢查載入畫面（防閃現登入頁） ===== */
+    /* ===== 啟動檢查載入畫面 ===== */
     #bootView {
       flex: 1;
       display: flex;
@@ -210,7 +211,7 @@
       justify-content: center;
       gap: 14px;
       color: #9aa5b4;
-      font-size: 13.5px;
+      font-size: 14px;
     }
     .boot-spinner {
       width: 36px;
@@ -224,31 +225,73 @@
       to { transform: rotate(360deg); }
     }
 
-    /* ===== 品牌頁首 ===== */
+    /* ===== 品牌頁首（電腦版：標題正中央，Logo 獨立置右） ===== */
     .brand-header {
+      position: relative;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      gap: 8px;
+      min-height: 38px;
       margin-bottom: 14px;
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      min-height: 30px;
+      flex-shrink: 0;
     }
-    .brand-logo { width: 82px; height: 27px; object-fit: contain; display: block; flex-shrink: 0; }
-    .brand-text { font-size: 13.5px; font-weight: 600; color: #d0d4dc; line-height: 1.1; white-space: nowrap; }
+    .brand-text {
+      font-size: 21px;
+      font-weight: 700;
+      color: #eef2f7;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+.brand-logo {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-58%);
+      width: 100px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+      opacity: 0.92;
+    }
 
     /* ===== 登入畫面與主畫面容器 ===== */
     #loginView {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
     }
     #appView {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
+    }
+    #pendingListView,
+    #processingView,
+    #historyView,
+    #analyticsView {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    #maintainFormView {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding-right: 4px;
+      box-sizing: border-box;
     }
 
     /* ===== 鎖頭徽章：待機 / 掃描中 / 驗證成功打勾 ===== */
@@ -373,6 +416,7 @@
       margin-bottom: 12px;
       font-size: 13px;
       color: #b8c2d0;
+      flex-shrink: 0;
     }
     .user-bar-left {
       display: inline-flex;
@@ -401,21 +445,22 @@
       padding: 4px;
       margin-bottom: 14px;
       gap: 4px;
+      flex-shrink: 0;
     }
     .tab-btn {
       flex: 1;
-      padding: 8px 4px;
+      padding: 9px 10px;
       background: transparent;
       color: #8892a0;
       border: 1px solid transparent;
       border-radius: 9px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       white-space: nowrap;
       transition: all 0.2s ease;
     }
@@ -479,6 +524,15 @@
       color: #8ab4f8;
       font-weight: 400;
     }
+    .label-soon {
+      font-size: 11px;
+      color: #9aa5b4;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
     .label-req {
       color: #ffd43b;
       font-size: 11.5px;
@@ -528,7 +582,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 82px;
+      min-height: 76px;
       line-height: 1.45;
     }
     textarea.required-highlight {
@@ -587,56 +641,25 @@
       color: #66eaff;
     }
 
-    /* 拍照上傳區（預留樣式，目前隱藏） */
+    /* 拍照上傳區（預告顯示，尚未開放） */
     .photo-upload-btn {
       width: 100%;
       padding: 10px;
       border-radius: 10px;
-      border: 1.5px dashed rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.04);
-      color: #b8c2d0;
-      font-size: 13.5px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.03);
+      color: #8892a0;
+      font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       box-sizing: border-box;
-      transition: all 0.2s;
     }
-    .photo-preview-wrap {
-      position: relative;
-      margin-top: 8px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(0, 0, 0, 0.35);
-      display: none;
-    }
-    .photo-preview-wrap img {
-      width: 100%;
-      max-height: 150px;
-      object-fit: contain;
-      display: block;
-    }
-    .photo-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 10px;
-      font-size: 12px;
-      color: #8ab4f8;
-      background: rgba(0, 0, 0, 0.5);
-    }
-    .photo-remove-btn {
-      background: rgba(255, 107, 107, 0.2);
-      color: #ff8787;
-      border: none;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 12px;
-      cursor: pointer;
+    .photo-upload-btn:disabled {
+      opacity: 0.62;
+      cursor: not-allowed;
     }
 
     /* 主操作按鈕 */
@@ -665,25 +688,29 @@
 
     /* 訊息顯示區 */
     #msg {
-      margin-top: 10px;
-      font-size: 13.5px;
+      margin-top: 8px;
+      font-size: 13px;
       font-weight: bold;
       min-height: 20px;
-      line-height: 1.5;
+      line-height: 1.45;
       white-space: pre-line;
       text-align: center;
+      flex-shrink: 0;
     }
     .ok { color: #20c997; }
     .err { color: #ff6b6b; }
 
-    /* ===== 工具列與事件卡片清單 ===== */
+    /* ===== 工具列與 3 欄緊湊等高卡片清單 ===== */
     .toolbar {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       gap: 8px;
+      align-items: center;
       margin-bottom: 12px;
+      flex-shrink: 0;
     }
     .toolbar-row {
+      flex: 1;
       display: flex;
       gap: 8px;
       align-items: center;
@@ -740,36 +767,54 @@
     }
 
     .event-list {
-      max-height: 410px;
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-content: start;
+      gap: 12px;
       text-align: left;
       padding-right: 4px;
     }
-    .event-list.compact {
-      max-height: 365px;
+    .event-list .list-empty-msg {
+      grid-column: 1 / -1;
     }
+
+    /* 每一張卡片皆維持固定整齊高度 */
     .event-item {
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 11px;
-      padding: 11px 12px;
-      font-size: 13px;
-      transition: border-color 0.2s, background-color 0.2s;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
     }
     .event-item.ongoing {
-      border-color: rgba(255, 107, 107, 0.45);
-      background: rgba(255, 107, 107, 0.06);
+      border-color: rgba(255, 107, 107, 0.42);
+      background: rgba(255, 107, 107, 0.055);
+      min-height: 118px;
     }
     .event-item.processing {
-      border-color: rgba(255, 193, 7, 0.42);
-      background: rgba(255, 193, 7, 0.055);
+      border-color: rgba(255, 193, 7, 0.4);
+      background: rgba(255, 193, 7, 0.05);
+      min-height: 108px;
+    }
+    .event-item.history-card {
+      min-height: 108px;
+    }
+    .event-item.clickable {
+      cursor: pointer;
     }
     .event-item:hover {
-      border-color: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.26);
     }
+
     .event-top {
       display: flex;
       align-items: center;
@@ -780,56 +825,56 @@
     .event-top-left {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
     .badge-line {
       background: rgba(13, 110, 253, 0.26);
       color: #8ab4f8;
       border: 1px solid rgba(13, 110, 253, 0.5);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 12.5px;
-    }
-    .badge-mins {
-      background: rgba(255, 193, 7, 0.16);
-      color: #ffd43b;
-      border: 1px solid rgba(255, 193, 7, 0.35);
       padding: 2px 7px;
       border-radius: 6px;
       font-weight: 700;
       font-size: 12px;
     }
+    .badge-mins {
+      background: rgba(255, 193, 7, 0.16);
+      color: #ffd43b;
+      border: 1px solid rgba(255, 193, 7, 0.35);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
     .badge-ongoing {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: rgba(255, 107, 107, 0.22);
       color: #ff8787;
       border: 1px solid rgba(255, 107, 107, 0.5);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 99px;
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: 11px;
       white-space: nowrap;
     }
     .badge-processing {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: rgba(255, 193, 7, 0.2);
       color: #ffd43b;
       border: 1px solid rgba(255, 212, 59, 0.5);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 99px;
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: 11px;
       white-space: nowrap;
     }
     .live-dot {
-      width: 6px;
-      height: 6px;
+      width: 5.5px;
+      height: 5.5px;
       border-radius: 50%;
       background: #ff6b6b;
       animation: dotBlink 1.2s ease-in-out infinite;
@@ -845,17 +890,17 @@
       background: rgba(255, 255, 255, 0.08);
       color: #a8b3c2;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 99px;
       font-weight: 600;
-      font-size: 11.5px;
+      font-size: 11px;
       white-space: nowrap;
     }
     .badge-type {
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11.5px;
       white-space: nowrap;
     }
     .badge-機故 { background: rgba(255, 107, 107, 0.2); color: #ff8787; }
@@ -864,41 +909,43 @@
     .badge-保養 { background: rgba(151, 117, 250, 0.22); color: #d0bfff; }
     .badge-等首件 { background: rgba(32, 201, 151, 0.2); color: #63e6be; }
     .badge-其它 { background: rgba(0, 225, 255, 0.2); color: #66eaff; }
-    .badge-未維護 { background: rgba(255, 255, 255, 0.1); color: #a8b3c2; }
+    .badge-未回報 { background: rgba(255, 255, 255, 0.1); color: #a8b3c2; }
 
     .event-time {
       color: #a8b3c2;
-      font-size: 12px;
+      font-size: 11.5px;
       display: flex;
       align-items: center;
       gap: 4px;
-      margin-bottom: 4px;
-    }
-    .event-detail {
-      color: #e4e8f0;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      word-break: break-word;
-      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .event-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 11.5px;
       color: #8892a0;
-      gap: 8px;
+      gap: 6px;
+    }
+    .event-footer-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .maintain-btn {
       width: 100%;
-      margin-top: 8px;
-      padding: 8px 10px;
+      margin-top: 10px;
+      padding: 7px 10px;
       border-radius: 8px;
       border: 1px solid rgba(13, 110, 253, 0.55);
       background: rgba(13, 110, 253, 0.22);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -910,22 +957,27 @@
     .maintain-btn:hover {
       background: rgba(13, 110, 253, 0.38);
     }
-    .view-photo-btn {
+    .view-detail-btn {
       background: rgba(0, 225, 255, 0.14);
       color: #66eaff;
-      border: 1px solid rgba(0, 225, 255, 0.35);
+      border: 1px solid rgba(0, 225, 255, 0.38);
       border-radius: 6px;
-      padding: 3px 9px;
-      font-size: 12px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      flex-shrink: 0;
       transition: background-color 0.2s;
     }
-    .view-photo-btn:hover { background: rgba(0, 225, 255, 0.24); }
+    .view-detail-btn:hover {
+      background: rgba(0, 225, 255, 0.26);
+    }
 
-    /* ===== 維護表單子頁 ===== */
+    /* ===== 回報表單子頁 ===== */
     .maintain-header {
       display: flex;
       align-items: center;
@@ -966,6 +1018,7 @@
       align-items: center;
       margin-bottom: 14px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
     .analytics-bar input[type="date"] {
       width: 145px;
@@ -983,38 +1036,39 @@
     }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
       margin-bottom: 14px;
+      flex-shrink: 0;
     }
     .kpi-card {
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 11px;
-      padding: 12px 14px;
+      padding: 12px 16px;
       text-align: left;
     }
     .kpi-label {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #9aa5b4;
       margin-bottom: 6px;
     }
     .kpi-value {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       color: #ffffff;
       letter-spacing: 0.4px;
     }
-    .kpi-value.accent-cyan { color: #66eaff; }
     .kpi-value.accent-amber { color: #ffd43b; }
     .kpi-value.accent-green { color: #63e6be; }
-    .kpi-value.accent-red { color: #ff8787; font-size: 18px; }
+    .kpi-value.accent-red { color: #ff8787; font-size: 20px; }
 
     .chart-grid {
+      flex: 1;
+      min-height: 0;
       display: grid;
       grid-template-columns: 1.35fr 1fr;
       gap: 12px;
-      margin-bottom: 8px;
     }
     .chart-box {
       background: rgba(255, 255, 255, 0.04);
@@ -1022,35 +1076,41 @@
       border-radius: 12px;
       padding: 14px;
       text-align: left;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
     .chart-title {
       font-size: 13px;
       font-weight: 600;
       color: #d0d4dc;
       margin-bottom: 10px;
+      flex-shrink: 0;
     }
     .chart-canvas-wrap {
       position: relative;
-      height: 270px;
+      flex: 1;
+      min-height: 0;
       width: 100%;
     }
 
     /* ===== 頁尾聯絡資訊 ===== */
     .contact-footer {
-      margin-top: auto;
-      padding-top: 12px;
+      margin-top: 8px;
+      padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 12px;
       color: #8892a0;
+      flex-shrink: 0;
     }
     .contact-footer a { color: #8ab4f8; text-decoration: none; }
     .contact-footer a:hover { text-decoration: underline; }
 
-    /* ===== 照片放大預覽彈窗 ===== */
+    /* ===== 詳情彈窗與照片預覽彈窗 ===== */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: none;
@@ -1062,6 +1122,59 @@
     .modal-overlay.show {
       display: flex;
       animation: fadeIn 0.2s ease-out;
+    }
+    .modal-detail-box {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(22, 26, 36, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.75);
+      text-align: left;
+      box-sizing: border-box;
+      animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-detail-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 15px;
+      font-weight: 700;
+      color: #eef2f7;
+    }
+    .detail-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #9aa5b4;
+      margin-bottom: 6px;
+    }
+    .detail-meta-row strong {
+      color: #e4e8f0;
+      font-weight: 600;
+    }
+    .detail-content-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
     }
     .modal-photo-box {
       max-width: 92vw;
@@ -1107,44 +1220,7 @@
       .fog-blob { animation: none; }
     }
 
-    /* ===== 電腦版寬螢幕儀表板（登入後自動展開） ===== */
-    @media (min-width: 769px) {
-      .card.desktop-wide {
-        max-width: 980px;
-        min-height: 700px;
-        padding: 24px 28px 20px;
-      }
-      .card.desktop-wide .brand-text {
-        font-size: 16px;
-      }
-      .card.desktop-wide .tab-btn {
-        font-size: 13.5px;
-        padding: 9px 10px;
-      }
-      .card.desktop-wide .event-list {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        align-content: start;
-        max-height: 440px;
-      }
-      .card.desktop-wide .event-list .list-empty-msg {
-        grid-column: 1 / -1;
-      }
-      .card.desktop-wide #maintainFormView {
-        max-width: 480px;
-        width: 100%;
-        margin: 0 auto;
-      }
-      .card.desktop-wide .toolbar {
-        flex-direction: row;
-        align-items: center;
-      }
-      .card.desktop-wide .toolbar-row {
-        flex: 1;
-      }
-    }
-
-    /* ===== 手機版：隱藏統計圖表分頁，維持輕量雲霧與統一高度 ===== */
+    /* ===== 手機版固定尺寸（360x680，單欄卡片，隱藏統計圖表） ===== */
     @media (max-width: 768px) {
       .desktop-only {
         display: none !important;
@@ -1163,10 +1239,41 @@
         margin-top: -100px; margin-left: -210px;
       }
       .card {
+        width: 100%;
+        max-width: 360px;
+        height: 680px;
         min-height: 680px;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        background: rgba(20, 22, 28, 0.78);
+        max-height: 680px;
+        padding: 20px 18px 16px;
+      }
+      .brand-header {
+        min-height: 30px;
+        gap: 8px;
+        padding-bottom: 12px;
+      }
+      .brand-text {
+        font-size: 15px;
+        letter-spacing: 0.3px;
+      }
+      .brand-logo {
+        position: static;
+        order: -1;
+        transform: translateY(-2px);
+        width: 76px;
+        height: 24px;
+      }
+      .tab-btn {
+        font-size: 12.5px;
+        padding: 8px 4px;
+        gap: 4px;
+      }
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .event-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
       }
     }
   </style>
@@ -1180,8 +1287,8 @@
 
   <div class="card" id="mainCard">
     <div class="brand-header">
-      <img src="data:image/png;base64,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" alt="DELTA" class="brand-logo" width="82" height="27" decoding="sync">
       <span class="brand-text">TW1 SMT 生產線停滯回報系統</span>
+      <img src="data:image/png;base64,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" alt="DELTA" class="brand-logo" width="100" height="32" decoding="sync">
     </div>
 
     <!-- ===== 啟動檢查狀態（避免已登入時閃現登入頁） ===== -->
@@ -1203,7 +1310,7 @@
         </svg>
       </div>
       <h2>授權人員登入</h2>
-      <p class="login-sub">產線停滯事件自動派單與原因維護</p>
+      <p class="login-sub">產線停滯事件自動派單與原因回報</p>
 
       <div class="form-group">
         <label class="form-label" for="loginEmpId">工號</label>
@@ -1217,8 +1324,8 @@
 
       <div class="login-hint-box">
         <strong>使用說明：</strong><br>
-        • 僅限 TW1 授權人員使用。<br>
-        • 系統將自動帶入停滯產線，請點選並維護原因。<br>
+        • 僅限 TW1 SMT 授權人員使用。<br>
+        • 系統將自動帶入停滯產線，請點選並回報原因。<br>
         • 如需申請帳號或重設密碼，請聯繫下方窗口。
       </div>
     </div>
@@ -1235,11 +1342,11 @@
 
       <div class="tabs">
         <button id="tabPending" class="tab-btn active" onclick="switchTab('pending')">
-          <span>待維護</span>
+          <span>待回報</span>
           <span id="pendingCountPill" class="count-pill zero">0</span>
         </button>
         <button id="tabProcessing" class="tab-btn" onclick="switchTab('processing')">
-          <span>處理中</span>
+          <span>已回報</span>
           <span id="processingCountPill" class="count-pill amber zero">0</span>
         </button>
         <button id="tabHistory" class="tab-btn" onclick="switchTab('history')">
@@ -1250,7 +1357,7 @@
         </button>
       </div>
 
-      <!-- 分頁 1A：待維護清單（僅顯示停滯中且尚未維護） -->
+      <!-- 分頁 1A：待回報清單（依停滯時間最長排序） -->
       <div id="pendingListView">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1266,7 +1373,7 @@
         <div id="pendingList" class="event-list"></div>
       </div>
 
-      <!-- 分頁 1B：單筆停滯事件維護表單 -->
+      <!-- 分頁 1B：單筆停滯事件回報表單 -->
       <div id="maintainFormView" class="hidden">
         <div class="maintain-header">
           <button type="button" class="back-btn" onclick="closeMaintainForm()">
@@ -1298,30 +1405,22 @@
           <textarea id="issueDetail" placeholder="可補充機台編號、料號或異常簡述（選填）"></textarea>
         </div>
 
-        <!-- 現場照片上傳功能暫不開放，未來需要時移除 hidden 即可恢復 -->
-        <div class="form-group hidden">
+        <!-- 現場照片上傳（保留功能位置，目前尚未開放） -->
+        <div class="form-group">
           <label class="form-label">
             <span>現場照片</span>
-            <span class="label-hint">選填，自動壓縮</span>
+            <span class="label-soon">尚未開放</span>
           </label>
-          <input type="file" id="photoInput" accept="image/*" class="hidden">
-          <button type="button" class="photo-upload-btn" onclick="document.getElementById('photoInput').click()">
+          <button type="button" class="photo-upload-btn" disabled title="此功能尚未開放">
             <svg class="ui-icon" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            拍照或從相簿選擇照片
+            上傳照片（功能尚未開放）
           </button>
-          <div id="photoPreviewWrap" class="photo-preview-wrap">
-            <img id="photoPreviewImg" alt="預覽照片">
-            <div class="photo-meta">
-              <span id="photoSizeText">處理中...</span>
-              <button type="button" class="photo-remove-btn" onclick="clearPhoto()">移除照片</button>
-            </div>
-          </div>
         </div>
 
-        <button id="submitBtn" class="action-btn" onclick="submitMaintenance()">確認送出維護</button>
+        <button id="submitBtn" class="action-btn" onclick="submitMaintenance()">確認送出回報</button>
       </div>
 
-      <!-- 分頁 2：處理中（已維護原因但尚未復機） -->
+      <!-- 分頁 2：已回報（已填寫原因但尚未復機，依停滯時間最長排序） -->
       <div id="processingView" class="hidden">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1337,7 +1436,7 @@
         <div id="processingList" class="event-list"></div>
       </div>
 
-      <!-- 分頁 3：歷史紀錄（所有已復機事件，含未維護自動歸檔，唯讀） -->
+      <!-- 分頁 3：歷史紀錄（所有已復機事件，同日內依停滯時間最長排序） -->
       <div id="historyView" class="hidden">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1359,11 +1458,11 @@
               <option value="保養">保養</option>
               <option value="等首件">等首件</option>
               <option value="其它">其它</option>
-              <option value="UNMAINTAINED">未維護</option>
+              <option value="UNMAINTAINED">未回報</option>
             </select>
           </div>
         </div>
-        <div id="historyList" class="event-list compact"></div>
+        <div id="historyList" class="event-list"></div>
       </div>
 
       <!-- 分頁 4：統計圖表與 Excel 匯出（僅電腦版顯示） -->
@@ -1387,15 +1486,11 @@
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">區間停滯總次數</div>
-            <div class="kpi-value accent-cyan" id="kpiCount">-</div>
-          </div>
-          <div class="kpi-card">
             <div class="kpi-label">累計停滯總時間</div>
             <div class="kpi-value accent-amber" id="kpiMinutes">-</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">原因已維護率</div>
+            <div class="kpi-label">停滯回報率</div>
             <div class="kpi-value accent-green" id="kpiRate">-</div>
           </div>
           <div class="kpi-card">
@@ -1428,6 +1523,15 @@
     </div>
   </div>
 
+  <!-- 回報內容詳情彈窗（維持清單卡片等高） -->
+  <div id="detailModal" class="modal-overlay" onclick="if(event.target === this) closeDetailModal()">
+    <div class="modal-detail-box">
+      <div class="modal-detail-title" id="detailModalHeader"></div>
+      <div id="detailModalBody"></div>
+      <div class="modal-actions" id="detailModalActions"></div>
+    </div>
+  </div>
+
   <!-- 照片放大預覽彈窗（供歷史舊紀錄查看） -->
   <div id="photoModal" class="modal-overlay" onclick="if(event.target === this) closePhotoModal()">
     <div class="modal-photo-box">
@@ -1449,13 +1553,12 @@
       '保養': '#b197fc',
       '等首件': '#20c997',
       '其它': '#00e1ff',
-      '未維護': '#6c757d'
+      '未回報': '#6c757d'
     };
 
     let authSession = null;
     let currentEditingEvent = null;
     let selectedIssueType = '機故';
-    let compressedPhotoBlob = null;
     let isSubmitting = false;
     let lastAnalyticsRows = [];
     let lineChartInstance = null;
@@ -1487,10 +1590,6 @@
     const issueDetailEl = document.getElementById('issueDetail');
     const detailLabelEl = document.getElementById('detailLabel');
     const detailReqTagEl = document.getElementById('detailReqTag');
-    const photoInput = document.getElementById('photoInput');
-    const photoPreviewWrap = document.getElementById('photoPreviewWrap');
-    const photoPreviewImg = document.getElementById('photoPreviewImg');
-    const photoSizeText = document.getElementById('photoSizeText');
 
     // === 初始化產線篩選與預設日期 ===
     function initOptions() {
@@ -1547,7 +1646,7 @@
 
     function formatTimeRange(row) {
       const start = formatTaipeiTime(row.started_at);
-      const end = row.is_ongoing ? '進行中' : formatTaipeiTime(row.ended_at);
+      const end = row.is_ongoing ? '停滯中' : formatTaipeiTime(row.ended_at);
       return `${row.report_date}｜${start} ~ ${end}`;
     }
 
@@ -1632,10 +1731,9 @@
         saveSession(data, empId);
         setBadgeState('verified');
         btn.classList.add('btn-verified');
-        btn.textContent = '驗證通過，載入維護畫面...';
+        btn.textContent = '驗證通過，載入回報畫面...';
         showMsg(`歡迎回來，${authSession.display_name}！`, 'ok');
 
-        // 先在背景把待維護清單與處理中筆數載入完成，再一次顯示主畫面
         await Promise.all([
           preloadAppData(),
           new Promise((resolve) => setTimeout(resolve, 650))
@@ -1698,14 +1796,12 @@
       currentEditingEvent = null;
       localStorage.removeItem(STORAGE_KEY);
       setBadgeState('');
-      mainCard.classList.remove('desktop-wide');
       bootView.classList.add('hidden');
       appView.classList.add('hidden');
       loginView.classList.remove('hidden');
       showMsg(reason, reason ? 'err' : '');
     }
 
-    // 預載入主畫面資料（不提前切換畫面）
     async function preloadAppData() {
       document.getElementById('currentUserText').textContent = authSession.display_name || authSession.emp_id;
       setActiveTabUI('pending');
@@ -1715,11 +1811,9 @@
       ]);
     }
 
-    // 確認資料就緒後一次顯示主畫面
     function revealAppView() {
       bootView.classList.add('hidden');
       loginView.classList.add('hidden');
-      mainCard.classList.add('desktop-wide');
       appView.classList.remove('hidden');
       showMsg('');
     }
@@ -1761,7 +1855,7 @@
       else if (tab === 'analytics') loadAnalytics();
     }
 
-    // === 背景同步「處理中」筆數徽章 ===
+    // === 背景同步「已回報」筆數徽章 ===
     async function updateProcessingBadge() {
       if (!(await ensureValidToken())) return;
       try {
@@ -1779,16 +1873,16 @@
       } catch {}
     }
 
-    // === 分頁 1A：讀取待維護停滯事件 ===
+    // === 分頁 1A：讀取待回報停滯事件（依停滯分鐘數由長到短排序） ===
     async function loadPendingEvents(opts = {}) {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('pendingList');
       if (!opts.silent) {
-        listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:36px 0;">載入待維護清單中...</div>';
+        listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:36px 0;">載入待回報清單中...</div>';
       }
 
       const filterLine = pendingLineFilter.value;
-      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('待維護')}&order=started_at.desc&limit=50`;
+      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('待維護')}&order=idle_minutes.desc,started_at.asc&limit=50`;
       if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
 
       try {
@@ -1805,7 +1899,7 @@
         pendingCountPill.classList.toggle('zero', rows.length === 0);
 
         if (!rows.length) {
-          listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#20c997; padding:40px 0;">✓ 目前沒有待維護的停滯事件</div>';
+          listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#20c997; padding:40px 0;">✓ 目前沒有待回報的停滯事件</div>';
           return;
         }
 
@@ -1815,23 +1909,25 @@
           item.className = 'event-item ongoing';
 
           item.innerHTML = `
-            <div class="event-top">
-              <div class="event-top-left">
-                <span class="badge-line">${escapeHtml(row.line_name)}</span>
-                <span class="badge-mins">累計 ${Number(row.idle_minutes) || 0} 分</span>
+            <div>
+              <div class="event-top">
+                <div class="event-top-left">
+                  <span class="badge-line">${escapeHtml(row.line_name)}</span>
+                  <span class="badge-mins">累計 ${Number(row.idle_minutes) || 0} 分</span>
+                </div>
+                <span class="badge-ongoing"><span class="live-dot"></span>停滯中</span>
               </div>
-              <span class="badge-ongoing"><span class="live-dot"></span>停滯中</span>
-            </div>
-            <div class="event-time">
-              <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>${escapeHtml(formatTimeRange(row))}</span>
+              <div class="event-time">
+                <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>${escapeHtml(formatTimeRange(row))}</span>
+              </div>
             </div>
           `;
 
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'maintain-btn';
-          btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>填寫停滯原因';
+          btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>回報停滯原因';
           btn.onclick = () => openMaintainForm(row);
           item.appendChild(btn);
 
@@ -1842,13 +1938,12 @@
       }
     }
 
-    // === 分頁 1B：開啟與關閉維護表單 ===
+    // === 分頁 1B：開啟與關閉回報表單 ===
     function openMaintainForm(eventRow) {
       currentEditingEvent = eventRow;
       showMsg('');
       selectIssueType('機故');
       issueDetailEl.value = '';
-      clearPhoto();
 
       const statusHtml = eventRow.is_ongoing
         ? '<span class="badge-ongoing"><span class="live-dot"></span>停滯中</span>'
@@ -1874,7 +1969,6 @@
 
     function closeMaintainForm() {
       currentEditingEvent = null;
-      clearPhoto();
       showMsg('');
       maintainFormView.classList.add('hidden');
       pendingListView.classList.remove('hidden');
@@ -1902,17 +1996,7 @@
       }
     }
 
-    function clearPhoto() {
-      if (photoPreviewImg.src && photoPreviewImg.src.startsWith('blob:')) {
-        URL.revokeObjectURL(photoPreviewImg.src);
-      }
-      compressedPhotoBlob = null;
-      photoInput.value = '';
-      photoPreviewImg.removeAttribute('src');
-      photoPreviewWrap.style.display = 'none';
-    }
-
-    // === 送出維護結果（UPDATE 並鎖定為已維護） ===
+    // === 送出回報結果 ===
     async function submitMaintenance() {
       if (isSubmitting || !currentEditingEvent) return;
       if (!(await ensureValidToken())) return;
@@ -1928,7 +2012,7 @@
       isSubmitting = true;
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = '儲存維護資料中...';
+      btn.textContent = '儲存回報資料中...';
       showMsg('');
 
       try {
@@ -1967,13 +2051,12 @@
         }
 
         const updatedRows = await res.json();
-        clearPhoto();
         currentEditingEvent = null;
         maintainFormView.classList.add('hidden');
         pendingListView.classList.remove('hidden');
 
         if (!updatedRows.length) {
-          showMsg('此筆事件稍早已被其他人員維護完成！', 'err');
+          showMsg('此筆事件稍早已被其他人員回報完成！', 'err');
           loadPendingEvents();
           updateProcessingBadge();
           return;
@@ -1981,8 +2064,8 @@
 
         const latestRow = updatedRows[0];
         const doneText = latestRow.is_ongoing
-          ? `✓ ${evt.line_name} 已移入「處理中」，待復機後自動歸檔！`
-          : `✓ ${evt.line_name} 維護完成，已歸檔至歷史紀錄！`;
+          ? `✓ ${evt.line_name} 已移入「已回報」，待復機後自動歸檔！`
+          : `✓ ${evt.line_name} 回報完成，已歸檔至歷史紀錄！`;
         showMsg(doneText, 'ok');
         setTimeout(() => requestAnimationFrame(triggerSuccessEffect), 60);
         loadPendingEvents();
@@ -1992,18 +2075,18 @@
       } finally {
         isSubmitting = false;
         btn.disabled = false;
-        btn.textContent = '確認送出維護';
+        btn.textContent = '確認送出回報';
       }
     }
 
-    // === 分頁 2：讀取處理中事件 ===
+    // === 分頁 2：讀取已回報事件（依停滯分鐘數由長到短排序，維持卡片等高） ===
     async function loadProcessingEvents() {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('processingList');
-      listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:36px 0;">載入處理中清單...</div>';
+      listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:36px 0;">載入已回報清單...</div>';
 
       const filterLine = processingLineFilter.value;
-      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('已維護')}&order=started_at.desc&limit=50`;
+      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('已維護')}&order=idle_minutes.desc,started_at.asc&limit=50`;
       if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
 
       try {
@@ -2020,54 +2103,51 @@
         processingCountPill.classList.toggle('zero', rows.length === 0);
 
         if (!rows.length) {
-          listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:40px 0;">目前沒有處理中的停滯事件</div>';
+          listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:40px 0;">目前沒有已回報的停滯事件</div>';
           return;
         }
 
         listEl.innerHTML = '';
         rows.forEach((row) => {
+          const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path);
           const item = document.createElement('div');
-          item.className = 'event-item processing';
+          item.className = hasExtra ? 'event-item processing clickable' : 'event-item processing';
+          if (hasExtra) item.onclick = () => openDetailModal(row);
 
-          const top = document.createElement('div');
-          top.className = 'event-top';
-          top.innerHTML = `
-            <div class="event-top-left">
-              <span class="badge-line">${escapeHtml(row.line_name)}</span>
-              <span class="badge-mins">累計 ${Number(row.idle_minutes) || 0} 分</span>
-              <span class="badge-type badge-${escapeHtml(row.issue_type)}">${escapeHtml(row.issue_type || '-')}</span>
+          const body = document.createElement('div');
+          body.innerHTML = `
+            <div class="event-top">
+              <div class="event-top-left">
+                <span class="badge-line">${escapeHtml(row.line_name)}</span>
+                <span class="badge-mins">${Number(row.idle_minutes) || 0} 分</span>
+                <span class="badge-type badge-${escapeHtml(row.issue_type)}">${escapeHtml(row.issue_type || '-')}</span>
+              </div>
+              <span class="badge-processing"><span class="live-dot amber"></span>已回報</span>
             </div>
-            <span class="badge-processing"><span class="live-dot amber"></span>處理中</span>
+            <div class="event-time">
+              <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>${escapeHtml(formatTimeRange(row))}</span>
+            </div>
           `;
-
-          const time = document.createElement('div');
-          time.className = 'event-time';
-          time.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>${escapeHtml(formatTimeRange(row))}</span>`;
-
-          item.appendChild(top);
-          item.appendChild(time);
-
-          if (row.issue_detail) {
-            const detail = document.createElement('div');
-            detail.className = 'event-detail';
-            detail.textContent = row.issue_detail;
-            item.appendChild(detail);
-          }
 
           const footer = document.createElement('div');
           footer.className = 'event-footer';
           const maintainedTime = formatTaipeiTime(row.maintained_at || row.updated_at);
-          footer.innerHTML = `<span>維護人：${escapeHtml(row.reporter_id || '-')}（${maintainedTime}）</span>`;
+          footer.innerHTML = `<span class="event-footer-text">回報人：${escapeHtml(row.reporter_id || '-')}（${maintainedTime}）</span>`;
 
-          if (row.photo_path) {
-            const pBtn = document.createElement('button');
-            pBtn.type = 'button';
-            pBtn.className = 'view-photo-btn';
-            pBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>查看照片';
-            pBtn.onclick = () => openPhotoModal(row.photo_path);
-            footer.appendChild(pBtn);
+          if (hasExtra) {
+            const dBtn = document.createElement('button');
+            dBtn.type = 'button';
+            dBtn.className = 'view-detail-btn';
+            dBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>查看內容';
+            dBtn.onclick = (e) => {
+              e.stopPropagation();
+              openDetailModal(row);
+            };
+            footer.appendChild(dBtn);
           }
 
+          item.appendChild(body);
           item.appendChild(footer);
           listEl.appendChild(item);
         });
@@ -2076,7 +2156,7 @@
       }
     }
 
-    // === 分頁 3：讀取歷史紀錄 ===
+    // === 分頁 3：讀取歷史紀錄（同日內依停滯最久排序，維持卡片等高） ===
     async function loadHistoryEvents() {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('historyList');
@@ -2086,7 +2166,7 @@
       const filterLine = historyLineFilter.value;
       const filterType = historyTypeFilter.value;
 
-      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.false&order=report_date.desc,started_at.desc&limit=100`;
+      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.false&order=report_date.desc,idle_minutes.desc,started_at.desc&limit=120`;
       if (selectedDate) url += `&report_date=eq.${encodeURIComponent(selectedDate)}`;
       if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
       if (filterType === 'UNMAINTAINED') url += `&status=eq.${encodeURIComponent('待維護')}`;
@@ -2109,60 +2189,108 @@
 
         listEl.innerHTML = '';
         rows.forEach((row) => {
-          const item = document.createElement('div');
-          item.className = 'event-item';
-
           const isUnmaintained = row.status !== '已維護' || !row.issue_type;
-          const typeLabel = isUnmaintained ? '未維護' : row.issue_type;
+          const typeLabel = isUnmaintained ? '未回報' : row.issue_type;
+          const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path);
 
-          const top = document.createElement('div');
-          top.className = 'event-top';
-          top.innerHTML = `
-            <div class="event-top-left">
-              <span class="badge-line">${escapeHtml(row.line_name)}</span>
-              <span class="badge-mins">${Number(row.idle_minutes) || 0} 分</span>
+          const item = document.createElement('div');
+          item.className = hasExtra ? 'event-item history-card clickable' : 'event-item history-card';
+          if (hasExtra) item.onclick = () => openDetailModal(row);
+
+          const body = document.createElement('div');
+          body.innerHTML = `
+            <div class="event-top">
+              <div class="event-top-left">
+                <span class="badge-line">${escapeHtml(row.line_name)}</span>
+                <span class="badge-mins">${Number(row.idle_minutes) || 0} 分</span>
+              </div>
+              <span class="badge-type badge-${escapeHtml(typeLabel)}">${escapeHtml(typeLabel)}</span>
             </div>
-            <span class="badge-type badge-${escapeHtml(typeLabel)}">${escapeHtml(typeLabel)}</span>
+            <div class="event-time">
+              <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>${escapeHtml(formatTimeRange(row))}</span>
+            </div>
           `;
-
-          const time = document.createElement('div');
-          time.className = 'event-time';
-          time.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>${escapeHtml(formatTimeRange(row))}</span>`;
-
-          item.appendChild(top);
-          item.appendChild(time);
-
-          if (row.issue_detail) {
-            const detail = document.createElement('div');
-            detail.className = 'event-detail';
-            detail.textContent = row.issue_detail;
-            item.appendChild(detail);
-          }
 
           const footer = document.createElement('div');
           footer.className = 'event-footer';
           if (isUnmaintained) {
-            footer.innerHTML = `<span>狀態：未維護（已自動復機）</span>`;
+            footer.innerHTML = `<span class="event-footer-text">狀態：未回報</span>`;
           } else {
             const maintainedTime = formatTaipeiTime(row.maintained_at || row.updated_at);
-            footer.innerHTML = `<span>維護人：${escapeHtml(row.reporter_id || '-')}（${maintainedTime}）</span>`;
+            footer.innerHTML = `<span class="event-footer-text">回報人：${escapeHtml(row.reporter_id || '-')}（${maintainedTime}）</span>`;
           }
 
-          if (row.photo_path) {
-            const pBtn = document.createElement('button');
-            pBtn.type = 'button';
-            pBtn.className = 'view-photo-btn';
-            pBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>查看照片';
-            pBtn.onclick = () => openPhotoModal(row.photo_path);
-            footer.appendChild(pBtn);
+          if (hasExtra) {
+            const dBtn = document.createElement('button');
+            dBtn.type = 'button';
+            dBtn.className = 'view-detail-btn';
+            dBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>查看內容';
+            dBtn.onclick = (e) => {
+              e.stopPropagation();
+              openDetailModal(row);
+            };
+            footer.appendChild(dBtn);
           }
 
+          item.appendChild(body);
           item.appendChild(footer);
           listEl.appendChild(item);
         });
       } catch {
         listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#ff6b6b; padding:36px 0;">載入失敗，請點右上角重新整理</div>';
       }
+    }
+
+    // === 詳情彈窗（點擊有內容的卡片開啟） ===
+    function openDetailModal(row) {
+      const isUnmaintained = row.status !== '已維護' || !row.issue_type;
+      const typeLabel = isUnmaintained ? '未回報' : row.issue_type;
+      const maintainedTime = formatTaipeiTime(row.maintained_at || row.updated_at);
+
+      document.getElementById('detailModalHeader').innerHTML = `
+        <div class="event-top-left">
+          <span class="badge-line">${escapeHtml(row.line_name)}</span>
+          <span class="badge-mins">累計 ${Number(row.idle_minutes) || 0} 分</span>
+        </div>
+        <span class="badge-type badge-${escapeHtml(typeLabel)}">${escapeHtml(typeLabel)}</span>
+      `;
+
+      const detailText = (row.issue_detail && row.issue_detail.trim()) ? row.issue_detail.trim() : '（無文字說明）';
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="detail-meta-row"><span>停滯時段</span><strong>${escapeHtml(formatTimeRange(row))}</strong></div>
+        <div class="detail-meta-row"><span>回報人員</span><strong>${isUnmaintained ? '未回報' : `${escapeHtml(row.reporter_id || '-')}（${maintainedTime}）`}</strong></div>
+        <div class="detail-content-box">${escapeHtml(detailText)}</div>
+      `;
+
+      const actionsEl = document.getElementById('detailModalActions');
+      actionsEl.innerHTML = '';
+
+      if (row.photo_path) {
+        const photoBtn = document.createElement('button');
+        photoBtn.type = 'button';
+        photoBtn.className = 'action-btn';
+        photoBtn.style.background = 'rgba(0, 225, 255, 0.18)';
+        photoBtn.style.border = '1px solid rgba(0, 225, 255, 0.45)';
+        photoBtn.style.color = '#66eaff';
+        photoBtn.style.boxShadow = 'none';
+        photoBtn.textContent = '查看現場照片';
+        photoBtn.onclick = () => openPhotoModal(row.photo_path);
+        actionsEl.appendChild(photoBtn);
+      }
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'action-btn';
+      closeBtn.textContent = '關閉';
+      closeBtn.onclick = closeDetailModal;
+      actionsEl.appendChild(closeBtn);
+
+      document.getElementById('detailModal').classList.add('show');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('show');
     }
 
     // === 分頁 4（電腦版）：統計圖表與 Excel 匯出 ===
@@ -2182,7 +2310,7 @@
       }
 
       showMsg('載入統計資料中...', '');
-      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?report_date=gte.${encodeURIComponent(start)}&report_date=lte.${encodeURIComponent(end)}&order=report_date.desc,started_at.desc&limit=2000`;
+      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?report_date=gte.${encodeURIComponent(start)}&report_date=lte.${encodeURIComponent(end)}&order=report_date.desc,idle_minutes.desc,started_at.desc&limit=2000`;
       if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
 
       try {
@@ -2218,14 +2346,13 @@
         const line = r.line_name || '未知';
         lineTotals[line] = (lineTotals[line] || 0) + mins;
 
-        const tLabel = isMaintained ? r.issue_type : '未維護';
+        const tLabel = isMaintained ? r.issue_type : '未回報';
         typeTotals[tLabel] = (typeTotals[tLabel] || 0) + mins;
       });
 
       const sortedLines = Object.entries(lineTotals).sort((a, b) => b[1] - a[1]);
       const sortedTypes = Object.entries(typeTotals).sort((a, b) => b[1] - a[1]);
 
-      document.getElementById('kpiCount').textContent = `${totalCount} 筆`;
       document.getElementById('kpiMinutes').textContent = `${totalMinutes} 分`;
       document.getElementById('kpiRate').textContent = totalCount ? `${Math.round((maintainedCount / totalCount) * 100)}%` : '-';
       document.getElementById('kpiTopLine').textContent = sortedLines.length ? `${sortedLines[0][0]} (${sortedLines[0][1]}分)` : '-';
@@ -2310,18 +2437,17 @@
           '日期': r.report_date || '',
           '生產線': r.line_name || '',
           '開始時間': formatTaipeiTime(r.started_at),
-          '結束時間': r.is_ongoing ? '進行中' : formatTaipeiTime(r.ended_at),
+          '結束時間': r.is_ongoing ? '停滯中' : formatTaipeiTime(r.ended_at),
           '停滯分鐘': Number(r.idle_minutes) || 0,
           '產線狀態': r.is_ongoing ? '停滯中' : '已復機',
-          '維護狀態': isUnmaintained ? '未維護' : '已維護',
-          '異常類型': isUnmaintained ? '未維護' : r.issue_type,
+          '回報狀態': isUnmaintained ? '未回報' : '已回報',
+          '異常類型': isUnmaintained ? '未回報' : r.issue_type,
           '異常說明': r.issue_detail || '',
-          '維護人員': r.reporter_id || '',
-          '維護時間': r.maintained_at ? formatTaipeiTime(r.maintained_at) : ''
+          '回報人員': r.reporter_id || '',
+          '回報時間': r.maintained_at ? formatTaipeiTime(r.maintained_at) : ''
         };
       });
 
-      // 彙總表：產線與類型統計
       const lineMap = {};
       const typeMap = {};
       lastAnalyticsRows.forEach((r) => {
@@ -2331,7 +2457,7 @@
         lineMap[line].count++;
         lineMap[line].mins += mins;
 
-        const tLabel = (r.status === '已維護' && r.issue_type) ? r.issue_type : '未維護';
+        const tLabel = (r.status === '已維護' && r.issue_type) ? r.issue_type : '未回報';
         if (!typeMap[tLabel]) typeMap[tLabel] = { count: 0, mins: 0 };
         typeMap[tLabel].count++;
         typeMap[tLabel].mins += mins;
@@ -2361,7 +2487,6 @@
         XLSX.writeFile(wb, `TW1_SMT_停滯統計_${start}_至_${end}.xlsx`);
         showMsg('✓ Excel (.xlsx) 報表已開始下載！', 'ok');
       } else {
-        // 若廠內網路無法載入 SheetJS，自動改下載 Excel 可直接開啟的 UTF-8 CSV
         const headers = Object.keys(detailData[0]);
         const csvRows = [
           headers.join(','),
