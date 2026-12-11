@@ -848,24 +848,31 @@
       .fog-blob { animation: none; }
     }
 
-    /* 手機版 GPU 降載與自適應高度 */
+/* 手機版保留動態雲霧、毛玻璃與統一高度（等比例輕量化避免破圖） */
     @media (max-width: 768px) {
-      .fog-blob { display: none !important; }
-      body {
-        background:
-          radial-gradient(circle at 15% 20%, rgba(0, 140, 255, 0.22), transparent 50%),
-          radial-gradient(circle at 85% 80%, rgba(120, 40, 200, 0.22), transparent 50%),
-          #090c14;
+      .fog-container {
+        contain: strict;
+      }
+      .fog-blob {
+        filter: blur(42px);
+      }
+      .fog-1 {
+        width: 380px; height: 280px;
+        margin-top: -260px; margin-left: -210px;
+      }
+      .fog-2 {
+        width: 400px; height: 280px;
+        margin-top: 20px; margin-left: -170px;
+      }
+      .fog-3 {
+        width: 420px; height: 200px;
+        margin-top: -100px; margin-left: -210px;
       }
       .card {
-        min-height: auto;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: rgba(20, 24, 34, 0.94);
-      }
-      .modal-overlay {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
+        min-height: 680px;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background: rgba(20, 22, 28, 0.76);
       }
     }
   </style>
