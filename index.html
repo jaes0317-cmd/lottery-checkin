@@ -2083,7 +2083,7 @@
           <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span>${escapeHtml(formatTimeRange(eventRow))}</span>
         </div>
-        <div class="split-notice">送出後將立即結算「${escapeHtml(eventRow.issue_type || '前段')}」時段歸入歷史紀錄，並從現在起改以新狀況接續計時。</div>
+        <div class="split-notice">送出後將結算「${escapeHtml(eventRow.issue_type || '前段')}」時段歸入歷史紀錄，並從現在起改新狀況接續計時。</div>
       `;
 
       pendingListView.classList.add('hidden');
