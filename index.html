@@ -112,7 +112,7 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 24px 28px 18px;
+      padding: 20px 28px 16px;
       border-radius: 16px;
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.22),
@@ -225,15 +225,15 @@
       to { transform: rotate(360deg); }
     }
 
-    /* ===== 品牌頁首（電腦版：標題正中央，Logo 獨立置右） ===== */
+    /* ===== 品牌頁首（電腦版：標題正中央，Logo 獨立置左） ===== */
     .brand-header {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 38px;
-      margin-bottom: 14px;
-      padding-bottom: 14px;
+      min-height: 36px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       flex-shrink: 0;
     }
@@ -245,7 +245,7 @@
       line-height: 1.1;
       white-space: nowrap;
     }
-.brand-logo {
+    .brand-logo {
       position: absolute;
       left: 0;
       top: 50%;
@@ -412,8 +412,8 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 10px;
-      padding: 7px 12px;
-      margin-bottom: 12px;
+      padding: 6px 12px;
+      margin-bottom: 10px;
       font-size: 13px;
       color: #b8c2d0;
       flex-shrink: 0;
@@ -443,13 +443,13 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 4px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       gap: 4px;
       flex-shrink: 0;
     }
     .tab-btn {
       flex: 1;
-      padding: 9px 10px;
+      padding: 8px 10px;
       background: transparent;
       color: #8892a0;
       border: 1px solid transparent;
@@ -688,11 +688,11 @@
 
     /* 訊息顯示區 */
     #msg {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 13px;
       font-weight: bold;
-      min-height: 20px;
-      line-height: 1.45;
+      min-height: 18px;
+      line-height: 1.4;
       white-space: pre-line;
       text-align: center;
       flex-shrink: 0;
@@ -700,13 +700,13 @@
     .ok { color: #20c997; }
     .err { color: #ff6b6b; }
 
-    /* ===== 工具列與 3 欄緊湊等高卡片清單 ===== */
+    /* ===== 工具列與 3 欄緊湊等高卡片清單（3 排剛好完整呈現不需捲軸） ===== */
     .toolbar {
       display: flex;
       flex-direction: row;
       gap: 8px;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-shrink: 0;
     }
     .toolbar-row {
@@ -717,17 +717,17 @@
     }
     .toolbar input[type="date"] {
       flex: 1;
-      padding: 7px 10px;
+      padding: 6px 10px;
       font-size: 13px;
     }
     .toolbar select {
       flex: 1;
       min-width: 0;
-      padding: 8px 28px 8px 10px;
+      padding: 7px 28px 7px 10px;
       font-size: 13px;
     }
     .refresh-btn {
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 10px;
       border: 2px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.06);
@@ -747,7 +747,7 @@
       color: #ffffff;
     }
     .excel-btn {
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 10px;
       border: 1.5px solid rgba(32, 201, 151, 0.55);
       background: rgba(25, 135, 84, 0.28);
@@ -774,7 +774,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-content: start;
-      gap: 12px;
+      gap: 10px;
       text-align: left;
       padding-right: 4px;
       box-sizing: border-box;
@@ -783,31 +783,31 @@
       grid-column: 1 / -1;
     }
 
-    /* 每一張卡片皆維持固定整齊高度 */
+/* 三個分頁的每張卡片統一固定高度 112px，完全對齊不跳動 */
     .event-item {
       min-width: 0;
+      height: 112px;
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px 12px;
       font-size: 12.5px;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 112px;
       transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
     }
     .event-item > div {
       min-width: 0;
     }
+    .event-item.ongoing {
+      border-color: rgba(255, 107, 107, 0.42);
+      background: rgba(255, 107, 107, 0.055);
+    }
     .event-item.processing {
       border-color: rgba(255, 193, 7, 0.4);
       background: rgba(255, 193, 7, 0.05);
-      min-height: 108px;
-    }
-    .event-item.history-card {
-      min-height: 108px;
     }
     .event-item.clickable {
       cursor: pointer;
@@ -820,14 +820,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       gap: 6px;
     }
     .event-top-left {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
     .badge-line {
       background: rgba(13, 110, 253, 0.26);
@@ -926,8 +927,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 8px;
-      padding-top: 7px;
+      height: 28px;
+      margin-top: 6px;
+      padding-top: 6px;
+      box-sizing: border-box;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 11.5px;
       color: #8892a0;
@@ -940,8 +943,8 @@
     }
     .maintain-btn {
       width: 100%;
-      margin-top: 10px;
-      padding: 7px 10px;
+      margin-top: 8px;
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid rgba(13, 110, 253, 0.55);
       background: rgba(13, 110, 253, 0.22);
@@ -1023,12 +1026,12 @@
     }
     .analytics-bar input[type="date"] {
       width: 145px;
-      padding: 7px 10px;
+      padding: 6px 10px;
       font-size: 13px;
     }
     .analytics-bar select {
       width: 135px;
-      padding: 8px 28px 8px 10px;
+      padding: 7px 28px 7px 10px;
       font-size: 13px;
     }
     .date-sep {
@@ -1097,7 +1100,7 @@
 
     /* ===== 頁尾聯絡資訊 ===== */
     .contact-footer {
-      margin-top: 8px;
+      margin-top: 6px;
       padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 12px;
@@ -1220,6 +1223,8 @@
     @media (prefers-reduced-motion: reduce) {
       .fog-blob { animation: none; }
     }
+
+    /* 中等螢幕自動切換 2 欄，避免縮放比例下太擠 */
     @media (max-width: 920px) and (min-width: 769px) {
       .event-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1250,12 +1255,13 @@
         height: 680px;
         min-height: 680px;
         max-height: 680px;
-        padding: 20px 18px 16px;
+        padding: 18px 18px 14px;
       }
       .brand-header {
         min-height: 30px;
         gap: 8px;
-        padding-bottom: 12px;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
       }
       .brand-text {
         font-size: 15px;
@@ -1330,7 +1336,7 @@
 
       <div class="login-hint-box">
         <strong>使用說明：</strong><br>
-        • 僅限 TW1 SMT 授權人員使用。<br>
+        • 僅限 TW1 授權人員使用。<br>
         • 系統將自動帶入停滯產線，請點選並回報原因。<br>
         • 如需申請帳號或重設密碼，請聯繫下方窗口。
       </div>
@@ -1363,7 +1369,7 @@
         </button>
       </div>
 
-      <!-- 分頁 1A：待回報清單（依停滯時間最長排序） -->
+      <!-- 分頁 1A：待回報清單（依開始時間最早／停滯最久排序，即時跳分） -->
       <div id="pendingListView">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1408,7 +1414,7 @@
             <span id="detailLabel">異常說明</span>
             <span id="detailReqTag" class="label-hint">選填</span>
           </label>
-          <textarea id="issueDetail" placeholder="可補充異常簡述（選填）"></textarea>
+          <textarea id="issueDetail" placeholder="可補充機台編號、料號或異常簡述（選填）"></textarea>
         </div>
 
         <!-- 現場照片上傳（保留功能位置，目前尚未開放） -->
@@ -1426,7 +1432,7 @@
         <button id="submitBtn" class="action-btn" onclick="submitMaintenance()">確認送出回報</button>
       </div>
 
-      <!-- 分頁 2：已回報（已填寫原因但尚未復機，依停滯時間最長排序） -->
+      <!-- 分頁 2：已回報（已填寫原因但尚未復機，依停滯最久排序，即時跳分） -->
       <div id="processingView" class="hidden">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1442,7 +1448,7 @@
         <div id="processingList" class="event-list"></div>
       </div>
 
-      <!-- 分頁 3：歷史紀錄（所有已復機事件，同日內依停滯時間最長排序） -->
+      <!-- 分頁 3：歷史紀錄（所有已復機事件，同日內依停滯最久排序） -->
       <div id="historyView" class="hidden">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1655,6 +1661,25 @@
       const end = row.is_ongoing ? '停滯中' : formatTaipeiTime(row.ended_at);
       return `${row.report_date}｜${start} ~ ${end}`;
     }
+
+    // 計算實際停滯分鐘數：停滯中完全只看「現在 - started_at」，已復機則讀取最終結案分鐘數
+    function getEffectiveMinutes(row) {
+      if (row.is_ongoing && row.started_at) {
+        return Math.max(1, Math.floor((Date.now() - new Date(row.started_at).getTime()) / 60000));
+      }
+      return Number(row.idle_minutes) || 0;
+    }
+
+    // 每 15 秒更新畫面上所有「停滯中」元素的分鐘數，不用重新打 API
+    setInterval(() => {
+      document.querySelectorAll('.live-mins').forEach((el) => {
+        const startedAt = el.dataset.startedAt;
+        const prefix = el.dataset.prefix || '';
+        if (!startedAt) return;
+        const elapsed = Math.max(1, Math.floor((Date.now() - new Date(startedAt).getTime()) / 60000));
+        el.textContent = `${prefix}${elapsed} 分`;
+      });
+    }, 15000);
 
     function showMsg(text, type = '') {
       msgEl.className = type;
@@ -1879,7 +1904,7 @@
       } catch {}
     }
 
-    // === 分頁 1A：讀取待回報停滯事件（依停滯分鐘數由長到短排序） ===
+    // === 分頁 1A：讀取待回報停滯事件（依開始時間最早／停滯最久排序） ===
     async function loadPendingEvents(opts = {}) {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('pendingList');
@@ -1888,7 +1913,7 @@
       }
 
       const filterLine = pendingLineFilter.value;
-      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('待維護')}&order=idle_minutes.desc,started_at.asc&limit=50`;
+      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('待維護')}&order=started_at.asc&limit=50`;
       if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
 
       try {
@@ -1919,7 +1944,7 @@
               <div class="event-top">
                 <div class="event-top-left">
                   <span class="badge-line">${escapeHtml(row.line_name)}</span>
-                  <span class="badge-mins">累計 ${Number(row.idle_minutes) || 0} 分</span>
+                  <span class="badge-mins live-mins" data-started-at="${escapeHtml(row.started_at)}" data-prefix="累計 ">累計 ${getEffectiveMinutes(row)} 分</span>
                 </div>
                 <span class="badge-ongoing"><span class="live-dot"></span>停滯中</span>
               </div>
@@ -1955,11 +1980,15 @@
         ? '<span class="badge-ongoing"><span class="live-dot"></span>停滯中</span>'
         : '<span class="badge-ended">已復機</span>';
 
+      const minsBadge = eventRow.is_ongoing
+        ? `<span class="badge-mins live-mins" data-started-at="${escapeHtml(eventRow.started_at)}" data-prefix="累計 ">累計 ${getEffectiveMinutes(eventRow)} 分</span>`
+        : `<span class="badge-mins">累計 ${getEffectiveMinutes(eventRow)} 分</span>`;
+
       document.getElementById('selectedEventSummary').innerHTML = `
         <div class="event-top" style="margin-bottom:4px;">
           <div class="event-top-left">
             <span class="badge-line">${escapeHtml(eventRow.line_name)}</span>
-            <span class="badge-mins">累計 ${Number(eventRow.idle_minutes) || 0} 分</span>
+            ${minsBadge}
           </div>
           ${statusHtml}
         </div>
@@ -1997,7 +2026,7 @@
         detailLabelEl.textContent = '異常說明';
         detailReqTagEl.textContent = '選填';
         detailReqTagEl.className = 'label-hint';
-        issueDetailEl.placeholder = '可補充異常簡述（選填）';
+        issueDetailEl.placeholder = '可補充機台編號、料號或異常簡述（選填）';
         issueDetailEl.classList.remove('required-highlight');
       }
     }
@@ -2085,14 +2114,14 @@
       }
     }
 
-    // === 分頁 2：讀取已回報事件（依停滯分鐘數由長到短排序，維持卡片等高） ===
+    // === 分頁 2：讀取已回報事件（依開始時間最早／停滯最久排序，維持卡片等高） ===
     async function loadProcessingEvents() {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('processingList');
       listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:36px 0;">載入已回報清單...</div>';
 
       const filterLine = processingLineFilter.value;
-      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('已維護')}&order=idle_minutes.desc,started_at.asc&limit=50`;
+      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('已維護')}&order=started_at.asc&limit=50`;
       if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
 
       try {
@@ -2125,7 +2154,7 @@
             <div class="event-top">
               <div class="event-top-left">
                 <span class="badge-line">${escapeHtml(row.line_name)}</span>
-                <span class="badge-mins">${Number(row.idle_minutes) || 0} 分</span>
+                <span class="badge-mins live-mins" data-started-at="${escapeHtml(row.started_at)}" data-prefix="">${getEffectiveMinutes(row)} 分</span>
                 <span class="badge-type badge-${escapeHtml(row.issue_type)}">${escapeHtml(row.issue_type || '-')}</span>
               </div>
               <span class="badge-processing"><span class="live-dot amber"></span>已回報</span>
@@ -2208,7 +2237,7 @@
             <div class="event-top">
               <div class="event-top-left">
                 <span class="badge-line">${escapeHtml(row.line_name)}</span>
-                <span class="badge-mins">${Number(row.idle_minutes) || 0} 分</span>
+                <span class="badge-mins">${getEffectiveMinutes(row)} 分</span>
               </div>
               <span class="badge-type badge-${escapeHtml(typeLabel)}">${escapeHtml(typeLabel)}</span>
             </div>
@@ -2254,10 +2283,14 @@
       const typeLabel = isUnmaintained ? '未回報' : row.issue_type;
       const maintainedTime = formatTaipeiTime(row.maintained_at || row.updated_at);
 
+      const minsBadge = row.is_ongoing
+        ? `<span class="badge-mins live-mins" data-started-at="${escapeHtml(row.started_at)}" data-prefix="累計 ">累計 ${getEffectiveMinutes(row)} 分</span>`
+        : `<span class="badge-mins">累計 ${getEffectiveMinutes(row)} 分</span>`;
+
       document.getElementById('detailModalHeader').innerHTML = `
         <div class="event-top-left">
           <span class="badge-line">${escapeHtml(row.line_name)}</span>
-          <span class="badge-mins">累計 ${Number(row.idle_minutes) || 0} 分</span>
+          ${minsBadge}
         </div>
         <span class="badge-type badge-${escapeHtml(typeLabel)}">${escapeHtml(typeLabel)}</span>
       `;
@@ -2344,7 +2377,7 @@
       const typeTotals = {};
 
       rows.forEach((r) => {
-        const mins = Number(r.idle_minutes) || 0;
+        const mins = getEffectiveMinutes(r);
         totalMinutes += mins;
         const isMaintained = r.status === '已維護' && r.issue_type;
         if (isMaintained) maintainedCount++;
@@ -2444,7 +2477,7 @@
           '生產線': r.line_name || '',
           '開始時間': formatTaipeiTime(r.started_at),
           '結束時間': r.is_ongoing ? '停滯中' : formatTaipeiTime(r.ended_at),
-          '停滯分鐘': Number(r.idle_minutes) || 0,
+          '停滯分鐘': getEffectiveMinutes(r),
           '產線狀態': r.is_ongoing ? '停滯中' : '已復機',
           '回報狀態': isUnmaintained ? '未回報' : '已回報',
           '異常類型': isUnmaintained ? '未回報' : r.issue_type,
@@ -2457,7 +2490,7 @@
       const lineMap = {};
       const typeMap = {};
       lastAnalyticsRows.forEach((r) => {
-        const mins = Number(r.idle_minutes) || 0;
+        const mins = getEffectiveMinutes(r);
         const line = r.line_name || '未知';
         if (!lineMap[line]) lineMap[line] = { count: 0, mins: 0 };
         lineMap[line].count++;
