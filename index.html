@@ -630,7 +630,7 @@
       border-color: #b197fc;
       color: #d0bfff;
     }
-    .type-btn.active[data-type="等首件"] {
+    .type-btn.active[data-type="改拋料"] {
       background: rgba(32, 201, 151, 0.2);
       border-color: #20c997;
       color: #63e6be;
@@ -685,6 +685,11 @@
       color: #ffffff;
       box-shadow: 0 4px 18px rgba(32, 201, 151, 0.4);
     }
+    .action-btn.btn-split {
+      background: linear-gradient(135deg, #f59f00, #e67700);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(245, 159, 0, 0.35);
+    }
 
     /* 訊息顯示區 */
     #msg {
@@ -700,7 +705,7 @@
     .ok { color: #20c997; }
     .err { color: #ff6b6b; }
 
-    /* ===== 工具列與 3 欄緊湊等高卡片清單（3 排剛好完整呈現不需捲軸） ===== */
+    /* ===== 工具列與 3 欄統一等高卡片清單（3 排剛好完整免捲軸） ===== */
     .toolbar {
       display: flex;
       flex-direction: row;
@@ -783,7 +788,7 @@
       grid-column: 1 / -1;
     }
 
-/* 三個分頁的每張卡片統一固定高度 112px，完全對齊不跳動 */
+    /* 三個分頁每張卡片統一固定高度 112px，完全對齊不跳動 */
     .event-item {
       min-width: 0;
       height: 112px;
@@ -838,6 +843,7 @@
       border-radius: 6px;
       font-weight: 700;
       font-size: 12px;
+      white-space: nowrap;
     }
     .badge-mins {
       background: rgba(255, 193, 7, 0.16);
@@ -847,6 +853,7 @@
       border-radius: 6px;
       font-weight: 700;
       font-size: 11.5px;
+      white-space: nowrap;
     }
     .badge-ongoing {
       display: inline-flex;
@@ -909,7 +916,7 @@
     .badge-換線 { background: rgba(255, 193, 7, 0.2); color: #ffd43b; }
     .badge-缺料 { background: rgba(255, 146, 43, 0.22); color: #ffa94d; }
     .badge-保養 { background: rgba(151, 117, 250, 0.22); color: #d0bfff; }
-    .badge-等首件 { background: rgba(32, 201, 151, 0.2); color: #63e6be; }
+    .badge-改拋料 { background: rgba(32, 201, 151, 0.2); color: #63e6be; }
     .badge-其它 { background: rgba(0, 225, 255, 0.2); color: #66eaff; }
     .badge-未回報 { background: rgba(255, 255, 255, 0.1); color: #a8b3c2; }
 
@@ -940,6 +947,13 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      min-width: 0;
+    }
+    .card-btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
     }
     .maintain-btn {
       width: 100%;
@@ -966,8 +980,8 @@
       color: #66eaff;
       border: 1px solid rgba(0, 225, 255, 0.38);
       border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 11.5px;
+      padding: 2px 7px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -980,8 +994,28 @@
     .view-detail-btn:hover {
       background: rgba(0, 225, 255, 0.26);
     }
+    .split-btn {
+      background: rgba(255, 193, 7, 0.16);
+      color: #ffd43b;
+      border: 1px solid rgba(255, 212, 59, 0.45);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      transition: background-color 0.2s;
+    }
+    .split-btn:hover {
+      background: rgba(255, 193, 7, 0.3);
+      color: #ffffff;
+    }
 
-    /* ===== 回報表單子頁 ===== */
+    /* ===== 回報／切換狀況表單子頁 ===== */
     .maintain-header {
       display: flex;
       align-items: center;
@@ -1013,6 +1047,18 @@
       padding: 10px 12px;
       margin-bottom: 12px;
       text-align: left;
+    }
+    .selected-summary.split-mode {
+      background: rgba(255, 193, 7, 0.08);
+      border-color: rgba(255, 212, 59, 0.42);
+    }
+    .split-notice {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: #ffd43b;
+      line-height: 1.4;
     }
 
     /* ===== 電腦版專屬：統計分析儀表板 ===== */
@@ -1385,26 +1431,26 @@
         <div id="pendingList" class="event-list"></div>
       </div>
 
-      <!-- 分頁 1B：單筆停滯事件回報表單 -->
+      <!-- 分頁 1B：單筆停滯事件回報 / 分段新增狀況表單 -->
       <div id="maintainFormView" class="hidden">
         <div class="maintain-header">
           <button type="button" class="back-btn" onclick="closeMaintainForm()">
             <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><polyline points="15 18 9 12 15 6"/></svg>
             返回清單
           </button>
-          <span class="readonly-tag">送出後鎖定，請確認內容</span>
+          <span id="formModeTag" class="readonly-tag">送出後鎖定，請確認內容</span>
         </div>
 
         <div id="selectedEventSummary" class="selected-summary"></div>
 
         <div class="form-group">
-          <label class="form-label">異常類型</label>
+          <label class="form-label" id="typeGroupLabel">異常類型</label>
           <div class="type-grid">
             <button type="button" class="type-btn active" data-type="機故" onclick="selectIssueType('機故')">機故</button>
             <button type="button" class="type-btn" data-type="換線" onclick="selectIssueType('換線')">換線</button>
             <button type="button" class="type-btn" data-type="缺料" onclick="selectIssueType('缺料')">缺料</button>
             <button type="button" class="type-btn" data-type="保養" onclick="selectIssueType('保養')">保養</button>
-            <button type="button" class="type-btn" data-type="等首件" onclick="selectIssueType('等首件')">等首件</button>
+            <button type="button" class="type-btn" data-type="改拋料" onclick="selectIssueType('改拋料')">改拋料</button>
             <button type="button" class="type-btn" data-type="其它" onclick="selectIssueType('其它')">其它</button>
           </div>
         </div>
@@ -1414,7 +1460,7 @@
             <span id="detailLabel">異常說明</span>
             <span id="detailReqTag" class="label-hint">選填</span>
           </label>
-          <textarea id="issueDetail" placeholder="可補充機台編號、料號或異常簡述（選填）"></textarea>
+          <textarea id="issueDetail" placeholder="補充異常簡述（選填）"></textarea>
         </div>
 
         <!-- 現場照片上傳（保留功能位置，目前尚未開放） -->
@@ -1432,7 +1478,7 @@
         <button id="submitBtn" class="action-btn" onclick="submitMaintenance()">確認送出回報</button>
       </div>
 
-      <!-- 分頁 2：已回報（已填寫原因但尚未復機，依停滯最久排序，即時跳分） -->
+      <!-- 分頁 2：已回報（已填寫原因但尚未復機，支援分段新增狀況） -->
       <div id="processingView" class="hidden">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1448,7 +1494,7 @@
         <div id="processingList" class="event-list"></div>
       </div>
 
-      <!-- 分頁 3：歷史紀錄（所有已復機事件，同日內依停滯最久排序） -->
+      <!-- 分頁 3：歷史紀錄（所有已復機或已分段結算的事件，同日內依停滯最久排序） -->
       <div id="historyView" class="hidden">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1468,7 +1514,7 @@
               <option value="換線">換線</option>
               <option value="缺料">缺料</option>
               <option value="保養">保養</option>
-              <option value="等首件">等首件</option>
+              <option value="改拋料">改拋料</option>
               <option value="其它">其它</option>
               <option value="UNMAINTAINED">未回報</option>
             </select>
@@ -1563,13 +1609,14 @@
       '換線': '#ffd43b',
       '缺料': '#ff922b',
       '保養': '#b197fc',
-      '等首件': '#20c997',
+      '改拋料': '#20c997',
       '其它': '#00e1ff',
       '未回報': '#6c757d'
     };
 
     let authSession = null;
     let currentEditingEvent = null;
+    let formMode = 'report'; // 'report'（待回報）或 'split'（已回報分段新增狀況）
     let selectedIssueType = '機故';
     let isSubmitting = false;
     let lastAnalyticsRows = [];
@@ -1602,6 +1649,9 @@
     const issueDetailEl = document.getElementById('issueDetail');
     const detailLabelEl = document.getElementById('detailLabel');
     const detailReqTagEl = document.getElementById('detailReqTag');
+    const formModeTagEl = document.getElementById('formModeTag');
+    const typeGroupLabelEl = document.getElementById('typeGroupLabel');
+    const submitBtnEl = document.getElementById('submitBtn');
 
     // === 初始化產線篩選與預設日期 ===
     function initOptions() {
@@ -1662,10 +1712,10 @@
       return `${row.report_date}｜${start} ~ ${end}`;
     }
 
-    // 計算實際停滯分鐘數：停滯中完全只看「現在 - started_at」，已復機則讀取最終結案分鐘數
+    // 計算實際停滯分鐘數：停滯中完全只看「現在 - started_at」，已復機／已結算則讀取最終分鐘數
     function getEffectiveMinutes(row) {
       if (row.is_ongoing && row.started_at) {
-        return Math.max(1, Math.floor((Date.now() - new Date(row.started_at).getTime()) / 60000));
+        return Math.max(0, Math.floor((Date.now() - new Date(row.started_at).getTime()) / 60000));
       }
       return Number(row.idle_minutes) || 0;
     }
@@ -1676,7 +1726,7 @@
         const startedAt = el.dataset.startedAt;
         const prefix = el.dataset.prefix || '';
         if (!startedAt) return;
-        const elapsed = Math.max(1, Math.floor((Date.now() - new Date(startedAt).getTime()) / 60000));
+        const elapsed = Math.max(0, Math.floor((Date.now() - new Date(startedAt).getTime()) / 60000));
         el.textContent = `${prefix}${elapsed} 分`;
       });
     }, 15000);
@@ -1904,7 +1954,7 @@
       } catch {}
     }
 
-    // === 分頁 1A：讀取待回報停滯事件（依開始時間最早／停滯最久排序） ===
+    // === 分頁 1A：讀取待回報停滯事件 ===
     async function loadPendingEvents(opts = {}) {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('pendingList');
@@ -1969,28 +2019,28 @@
       }
     }
 
-    // === 分頁 1B：開啟與關閉回報表單 ===
+    // === 分頁 1B：開啟回報表單（初次待回報模式） ===
     function openMaintainForm(eventRow) {
+      formMode = 'report';
       currentEditingEvent = eventRow;
       showMsg('');
       selectIssueType('機故');
       issueDetailEl.value = '';
 
-      const statusHtml = eventRow.is_ongoing
-        ? '<span class="badge-ongoing"><span class="live-dot"></span>停滯中</span>'
-        : '<span class="badge-ended">已復機</span>';
+      formModeTagEl.textContent = '送出後鎖定，請確認內容';
+      typeGroupLabelEl.textContent = '異常類型';
+      submitBtnEl.className = 'action-btn';
+      submitBtnEl.textContent = '確認送出回報';
 
-      const minsBadge = eventRow.is_ongoing
-        ? `<span class="badge-mins live-mins" data-started-at="${escapeHtml(eventRow.started_at)}" data-prefix="累計 ">累計 ${getEffectiveMinutes(eventRow)} 分</span>`
-        : `<span class="badge-mins">累計 ${getEffectiveMinutes(eventRow)} 分</span>`;
-
-      document.getElementById('selectedEventSummary').innerHTML = `
+      const summaryEl = document.getElementById('selectedEventSummary');
+      summaryEl.className = 'selected-summary';
+      summaryEl.innerHTML = `
         <div class="event-top" style="margin-bottom:4px;">
           <div class="event-top-left">
             <span class="badge-line">${escapeHtml(eventRow.line_name)}</span>
-            ${minsBadge}
+            <span class="badge-mins live-mins" data-started-at="${escapeHtml(eventRow.started_at)}" data-prefix="累計 ">累計 ${getEffectiveMinutes(eventRow)} 分</span>
           </div>
-          ${statusHtml}
+          <span class="badge-ongoing"><span class="live-dot"></span>停滯中</span>
         </div>
         <div class="event-time" style="margin-bottom:0;">
           <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -1999,6 +2049,45 @@
       `;
 
       pendingListView.classList.add('hidden');
+      processingView.classList.add('hidden');
+      maintainFormView.classList.remove('hidden');
+    }
+
+    // === 分頁 2B：開啟新增狀況表單（方案 B：結算前段並切換新狀況） ===
+    function openSplitForm(eventRow) {
+      formMode = 'split';
+      currentEditingEvent = eventRow;
+      showMsg('');
+      // 預設切換到與目前不同的第一個異常類型，方便操作
+      const defaultNext = eventRow.issue_type === '機故' ? '缺料' : '機故';
+      selectIssueType(defaultNext);
+      issueDetailEl.value = '';
+
+      formModeTagEl.textContent = '結算前段並開始新狀況';
+      typeGroupLabelEl.textContent = '新發生異常類型';
+      submitBtnEl.className = 'action-btn btn-split';
+      submitBtnEl.textContent = '確認切換新狀況';
+
+      const summaryEl = document.getElementById('selectedEventSummary');
+      summaryEl.className = 'selected-summary split-mode';
+      summaryEl.innerHTML = `
+        <div class="event-top" style="margin-bottom:4px;">
+          <div class="event-top-left">
+            <span class="badge-line">${escapeHtml(eventRow.line_name)}</span>
+            <span class="badge-mins live-mins" data-started-at="${escapeHtml(eventRow.started_at)}" data-prefix="本段 ">本段 ${getEffectiveMinutes(eventRow)} 分</span>
+            <span class="badge-type badge-${escapeHtml(eventRow.issue_type)}">${escapeHtml(eventRow.issue_type || '-')}</span>
+          </div>
+          <span class="badge-processing"><span class="live-dot amber"></span>已回報</span>
+        </div>
+        <div class="event-time" style="margin-bottom:0;">
+          <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>${escapeHtml(formatTimeRange(eventRow))}</span>
+        </div>
+        <div class="split-notice">送出後將立即結算「${escapeHtml(eventRow.issue_type || '前段')}」時段歸入歷史紀錄，並從現在起改以新狀況接續計時。</div>
+      `;
+
+      pendingListView.classList.add('hidden');
+      processingView.classList.add('hidden');
       maintainFormView.classList.remove('hidden');
     }
 
@@ -2006,7 +2095,11 @@
       currentEditingEvent = null;
       showMsg('');
       maintainFormView.classList.add('hidden');
-      pendingListView.classList.remove('hidden');
+      if (formMode === 'split') {
+        processingView.classList.remove('hidden');
+      } else {
+        pendingListView.classList.remove('hidden');
+      }
     }
 
     function selectIssueType(type) {
@@ -2026,12 +2119,12 @@
         detailLabelEl.textContent = '異常說明';
         detailReqTagEl.textContent = '選填';
         detailReqTagEl.className = 'label-hint';
-        issueDetailEl.placeholder = '可補充機台編號、料號或異常簡述（選填）';
+        issueDetailEl.placeholder = '補充異常簡述（選填）';
         issueDetailEl.classList.remove('required-highlight');
       }
     }
 
-    // === 送出回報結果 ===
+    // === 送出回報或分段切換 ===
     async function submitMaintenance() {
       if (isSubmitting || !currentEditingEvent) return;
       if (!(await ensureValidToken())) return;
@@ -2045,15 +2138,57 @@
       }
 
       isSubmitting = true;
-      const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.textContent = '儲存回報資料中...';
+      submitBtnEl.disabled = true;
+      submitBtnEl.textContent = formMode === 'split' ? '結算並切換新狀況中...' : '儲存回報資料中...';
       showMsg('');
 
+      const evt = currentEditingEvent;
+      const reporterDisplay = authSession.display_name || authSession.emp_id;
+
       try {
-        const evt = currentEditingEvent;
+        if (formMode === 'split') {
+          // 方案 B：呼叫資料庫交易函式一次完成「結算前段 + 建立新段」
+          const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/rpc/split_idle_event`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_PUBLISHABLE_KEY,
+              'Authorization': `Bearer ${authSession.access_token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              p_event_id: String(evt.id),
+              p_issue_type: selectedIssueType,
+              p_issue_detail: detail || null,
+              p_reporter_id: reporterDisplay
+            })
+          });
+
+          if (!res.ok) {
+            showMsg(`切換失敗 (錯誤碼 ${res.status})，請確認已建立 split_idle_event 函式！`, 'err');
+            return;
+          }
+
+          const result = await res.json();
+          currentEditingEvent = null;
+          maintainFormView.classList.add('hidden');
+          processingView.classList.remove('hidden');
+
+          if (!result || !result.ok) {
+            showMsg('此筆事件稍早已被切換或已復機結案！', 'err');
+            loadProcessingEvents();
+            updateProcessingBadge();
+            return;
+          }
+
+          showMsg(`✓ ${evt.line_name} 已結算前段（${result.closed_type} ${result.closed_minutes} 分）並切換為「${selectedIssueType}」！`, 'ok');
+          setTimeout(() => requestAnimationFrame(triggerSuccessEffect), 60);
+          loadProcessingEvents();
+          updateProcessingBadge();
+          return;
+        }
+
+        // 初次待回報模式
         const nowIso = new Date().toISOString();
-        const reporterDisplay = authSession.display_name || authSession.emp_id;
         const patchUrl = `${SUPABASE_URL}/rest/v1/line_idle_events?id=eq.${encodeURIComponent(evt.id)}&status=eq.${encodeURIComponent('待維護')}`;
 
         const res = await fetchWithTimeout(patchUrl, {
@@ -2109,12 +2244,12 @@
         showMsg(err.name === 'AbortError' ? '連線逾時，請稍候再試！' : '網路不穩，請再試一次！', 'err');
       } finally {
         isSubmitting = false;
-        btn.disabled = false;
-        btn.textContent = '確認送出回報';
+        submitBtnEl.disabled = false;
+        submitBtnEl.textContent = formMode === 'split' ? '確認切換新狀況' : '確認送出回報';
       }
     }
 
-    // === 分頁 2：讀取已回報事件（依開始時間最早／停滯最久排序，維持卡片等高） ===
+    // === 分頁 2：讀取已回報事件（含「新增狀況」分段按鈕） ===
     async function loadProcessingEvents() {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('processingList');
@@ -2168,20 +2303,34 @@
           const footer = document.createElement('div');
           footer.className = 'event-footer';
           const maintainedTime = formatTaipeiTime(row.maintained_at || row.updated_at);
-          footer.innerHTML = `<span class="event-footer-text">回報人：${escapeHtml(row.reporter_id || '-')}（${maintainedTime}）</span>`;
+          footer.innerHTML = `<span class="event-footer-text">${escapeHtml(row.reporter_id || '-')}（${maintainedTime}）</span>`;
+
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'card-btn-group';
 
           if (hasExtra) {
             const dBtn = document.createElement('button');
             dBtn.type = 'button';
             dBtn.className = 'view-detail-btn';
-            dBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>查看內容';
+            dBtn.textContent = '內容';
             dBtn.onclick = (e) => {
               e.stopPropagation();
               openDetailModal(row);
             };
-            footer.appendChild(dBtn);
+            btnGroup.appendChild(dBtn);
           }
 
+          const sBtn = document.createElement('button');
+          sBtn.type = 'button';
+          sBtn.className = 'split-btn';
+          sBtn.innerHTML = '+ 新增狀況';
+          sBtn.onclick = (e) => {
+            e.stopPropagation();
+            openSplitForm(row);
+          };
+          btnGroup.appendChild(sBtn);
+
+          footer.appendChild(btnGroup);
           item.appendChild(body);
           item.appendChild(footer);
           listEl.appendChild(item);
@@ -2191,7 +2340,7 @@
       }
     }
 
-    // === 分頁 3：讀取歷史紀錄（同日內依停滯最久排序，維持卡片等高） ===
+    // === 分頁 3：讀取歷史紀錄 ===
     async function loadHistoryEvents() {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('historyList');
@@ -2229,7 +2378,7 @@
           const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path);
 
           const item = document.createElement('div');
-          item.className = hasExtra ? 'event-item history-card clickable' : 'event-item history-card';
+          item.className = hasExtra ? 'event-item clickable' : 'event-item';
           if (hasExtra) item.onclick = () => openDetailModal(row);
 
           const body = document.createElement('div');
@@ -2277,7 +2426,7 @@
       }
     }
 
-    // === 詳情彈窗（點擊有內容的卡片開啟） ===
+    // === 詳情彈窗 ===
     function openDetailModal(row) {
       const isUnmaintained = row.status !== '已維護' || !row.issue_type;
       const typeLabel = isUnmaintained ? '未回報' : row.issue_type;
