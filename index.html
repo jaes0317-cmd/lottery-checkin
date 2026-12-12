@@ -2164,7 +2164,8 @@
           });
 
           if (!res.ok) {
-            showMsg(`切換失敗 (錯誤碼 ${res.status})，請確認已建立 split_idle_event 函式！`, 'err');
+            const errBody = await res.json().catch(() => ({}));
+            showMsg(`切換失敗 (${res.status})：${errBody.message || errBody.details || '請確認資料庫設定'}`, 'err');
             return;
           }
 
@@ -2216,7 +2217,8 @@
           return;
         }
         if (!res.ok) {
-          showMsg(`送出失敗 (錯誤碼 ${res.status})，請確認資料庫異常類型設定！`, 'err');
+          const errBody = await res.json().catch(() => ({}));
+          showMsg(`送出失敗 (${res.status})：${errBody.message || errBody.details || '請確認資料庫設定'}`, 'err');
           return;
         }
 
