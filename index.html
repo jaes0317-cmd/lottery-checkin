@@ -22,7 +22,6 @@
       color-scheme: dark;
     }
 
-    /* 自訂極簡深色細捲軸 */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -53,7 +52,6 @@
       position: relative;
     }
 
-    /* ===== 背景細膩動態雲霧（免 blur 輕量高幀率版） ===== */
     .fog-container {
       position: fixed;
       inset: 0;
@@ -103,7 +101,6 @@
       100% { transform: translate3d(160px, 30px, 0) rotate(25deg) scaleX(0.95);  opacity: 0.4; }
     }
 
-    /* ===== 主卡片：全畫面固定尺寸（電腦版 980x720 / 手機版 360x680） ===== */
     .card {
       position: relative;
       z-index: 1;
@@ -178,7 +175,6 @@
       75% { transform: translateX(-3px); }
     }
 
-    /* 成功送出能量擴散環 */
     .energy-ring {
       position: fixed;
       top: 50%;
@@ -202,7 +198,6 @@
       100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
     }
 
-    /* ===== 啟動檢查載入畫面 ===== */
     #bootView {
       flex: 1;
       display: flex;
@@ -225,7 +220,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* ===== 品牌頁首（電腦版：標題正中央，Logo 獨立置左） ===== */
     .brand-header {
       position: relative;
       display: flex;
@@ -257,7 +251,6 @@
       opacity: 0.92;
     }
 
-    /* ===== 登入畫面與主畫面容器 ===== */
     #loginView {
       flex: 1;
       min-height: 0;
@@ -294,7 +287,6 @@
       box-sizing: border-box;
     }
 
-    /* ===== 鎖頭徽章：待機 / 掃描中 / 驗證成功打勾 ===== */
     .login-badge {
       position: relative;
       overflow: hidden;
@@ -404,7 +396,6 @@
     }
     .login-hint-box strong { color: #8ab4f8; }
 
-    /* ===== 登入後頂部狀態列與分頁 ===== */
     .user-bar {
       display: flex;
       align-items: center;
@@ -505,7 +496,6 @@
 
     h2 { margin: 0 0 12px; font-size: 20px; letter-spacing: 0.8px; }
 
-    /* ===== 表單元件 ===== */
     .form-group {
       text-align: left;
       margin-bottom: 11px;
@@ -589,7 +579,6 @@
       border-color: rgba(255, 212, 59, 0.65);
     }
 
-    /* 異常類型快速切換按鈕（6 種，3x2 排版） */
     .type-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -641,7 +630,6 @@
       color: #66eaff;
     }
 
-    /* 拍照上傳區（預告顯示，尚未開放） */
     .photo-upload-btn {
       width: 100%;
       padding: 10px;
@@ -662,7 +650,6 @@
       cursor: not-allowed;
     }
 
-    /* 主操作按鈕 */
     .action-btn {
       width: 100%;
       padding: 12px;
@@ -691,7 +678,6 @@
       box-shadow: 0 4px 15px rgba(245, 159, 0, 0.35);
     }
 
-    /* 訊息顯示區 */
     #msg {
       margin-top: 6px;
       font-size: 13px;
@@ -705,7 +691,6 @@
     .ok { color: #20c997; }
     .err { color: #ff6b6b; }
 
-    /* ===== 工具列與 3 欄統一等高卡片清單（3 排剛好完整免捲軸） ===== */
     .toolbar {
       display: flex;
       flex-direction: row;
@@ -788,7 +773,6 @@
       grid-column: 1 / -1;
     }
 
-    /* 三個分頁每張卡片統一固定高度 112px，完全對齊不跳動 */
     .event-item {
       min-width: 0;
       height: 112px;
@@ -1015,7 +999,6 @@
       color: #ffffff;
     }
 
-    /* ===== 回報／切換狀況表單子頁 ===== */
     .maintain-header {
       display: flex;
       align-items: center;
@@ -1061,7 +1044,6 @@
       line-height: 1.4;
     }
 
-    /* ===== 電腦版專屬：統計分析儀表板 ===== */
     .analytics-bar {
       display: flex;
       gap: 8px;
@@ -1144,7 +1126,6 @@
       width: 100%;
     }
 
-    /* ===== 頁尾聯絡資訊 ===== */
     .contact-footer {
       margin-top: 6px;
       padding-top: 10px;
@@ -1156,7 +1137,6 @@
     .contact-footer a { color: #8ab4f8; text-decoration: none; }
     .contact-footer a:hover { text-decoration: underline; }
 
-    /* ===== 詳情彈窗與照片預覽彈窗 ===== */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1253,7 +1233,6 @@
 
     .hidden { display: none !important; }
 
-    /* 統一 SVG 圖示樣式 */
     .ui-icon {
       width: 1.15em;
       height: 1.15em;
@@ -1270,14 +1249,12 @@
       .fog-blob { animation: none; }
     }
 
-    /* 中等螢幕自動切換 2 欄，避免縮放比例下太擠 */
     @media (max-width: 920px) and (min-width: 769px) {
       .event-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    /* ===== 手機版固定尺寸（360x680，單欄卡片，隱藏統計圖表） ===== */
     @media (max-width: 768px) {
       .desktop-only {
         display: none !important;
@@ -1349,13 +1326,11 @@
       <img src="data:image/png;base64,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" alt="DELTA" class="brand-logo" width="100" height="32" decoding="sync">
     </div>
 
-    <!-- ===== 啟動檢查狀態（避免已登入時閃現登入頁） ===== -->
     <div id="bootView">
       <div class="boot-spinner"></div>
       <div id="bootText">正在連線並載入系統...</div>
     </div>
 
-    <!-- ===== 登入畫面 ===== -->
     <div id="loginView" class="hidden">
       <div class="login-badge" id="loginBadge">
         <div class="scan-beam"></div>
@@ -1388,7 +1363,6 @@
       </div>
     </div>
 
-    <!-- ===== 登入後主畫面 ===== -->
     <div id="appView" class="hidden">
       <div class="user-bar">
         <span class="user-bar-left">
@@ -1415,7 +1389,6 @@
         </button>
       </div>
 
-      <!-- 分頁 1A：待回報清單（依開始時間最早／停滯最久排序，即時跳分） -->
       <div id="pendingListView">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1431,7 +1404,6 @@
         <div id="pendingList" class="event-list"></div>
       </div>
 
-      <!-- 分頁 1B：單筆停滯事件回報 / 分段新增狀況表單 -->
       <div id="maintainFormView" class="hidden">
         <div class="maintain-header">
           <button type="button" class="back-btn" onclick="closeMaintainForm()">
@@ -1463,7 +1435,6 @@
           <textarea id="issueDetail" placeholder="補充異常簡述（選填）"></textarea>
         </div>
 
-        <!-- 現場照片上傳（保留功能位置，目前尚未開放） -->
         <div class="form-group">
           <label class="form-label">
             <span>現場照片</span>
@@ -1478,7 +1449,6 @@
         <button id="submitBtn" class="action-btn" onclick="submitMaintenance()">確認送出回報</button>
       </div>
 
-      <!-- 分頁 2：已回報（已填寫原因但尚未復機，支援分段新增狀況） -->
       <div id="processingView" class="hidden">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1494,7 +1464,6 @@
         <div id="processingList" class="event-list"></div>
       </div>
 
-      <!-- 分頁 3：歷史紀錄（所有已復機或已分段結算的事件，同日內依停滯最久排序） -->
       <div id="historyView" class="hidden">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1523,7 +1492,6 @@
         <div id="historyList" class="event-list"></div>
       </div>
 
-      <!-- 分頁 4：統計圖表與 Excel 匯出（僅電腦版顯示） -->
       <div id="analyticsView" class="hidden desktop-only">
         <div class="analytics-bar">
           <input type="date" id="analyticsStartDate">
@@ -1581,7 +1549,6 @@
     </div>
   </div>
 
-  <!-- 回報內容詳情彈窗（維持清單卡片等高） -->
   <div id="detailModal" class="modal-overlay" onclick="if(event.target === this) closeDetailModal()">
     <div class="modal-detail-box">
       <div class="modal-detail-title" id="detailModalHeader"></div>
@@ -1590,7 +1557,6 @@
     </div>
   </div>
 
-  <!-- 照片放大預覽彈窗（供歷史舊紀錄查看） -->
   <div id="photoModal" class="modal-overlay" onclick="if(event.target === this) closePhotoModal()">
     <div class="modal-photo-box">
       <img id="modalFullImg" alt="現場照片">
@@ -1653,7 +1619,6 @@
     const typeGroupLabelEl = document.getElementById('typeGroupLabel');
     const submitBtnEl = document.getElementById('submitBtn');
 
-    // === 初始化產線篩選與預設日期 ===
     function initOptions() {
       const addLineOptions = (selectEl) => {
         const sGroup = document.createElement('optgroup');
@@ -1712,7 +1677,6 @@
       return `${row.report_date}｜${start} ~ ${end}`;
     }
 
-    // 計算實際停滯分鐘數：停滯中完全只看「現在 - started_at」，已復機／已結算則讀取最終分鐘數
     function getEffectiveMinutes(row) {
       if (row.is_ongoing && row.started_at) {
         return Math.max(0, Math.floor((Date.now() - new Date(row.started_at).getTime()) / 60000));
@@ -1720,7 +1684,6 @@
       return Number(row.idle_minutes) || 0;
     }
 
-    // 每 15 秒更新畫面上所有「停滯中」元素的分鐘數，不用重新打 API
     setInterval(() => {
       document.querySelectorAll('.live-mins').forEach((el) => {
         const startedAt = el.dataset.startedAt;
@@ -1769,7 +1732,6 @@
       }
     }
 
-    // === 登入與 Token 管理 ===
     async function doLogin() {
       const empId = document.getElementById('loginEmpId').value.trim().toUpperCase();
       const pwd = document.getElementById('loginPwd').value;
@@ -1899,7 +1861,6 @@
       showMsg('');
     }
 
-    // === 切換分頁 ===
     function setActiveTabUI(tab) {
       const isPending = tab === 'pending';
       const isProcessing = tab === 'processing';
@@ -1936,7 +1897,6 @@
       else if (tab === 'analytics') loadAnalytics();
     }
 
-    // === 背景同步「已回報」筆數徽章 ===
     async function updateProcessingBadge() {
       if (!(await ensureValidToken())) return;
       try {
@@ -1954,7 +1914,6 @@
       } catch {}
     }
 
-    // === 分頁 1A：讀取待回報停滯事件 ===
     async function loadPendingEvents(opts = {}) {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('pendingList');
@@ -2019,7 +1978,6 @@
       }
     }
 
-    // === 分頁 1B：開啟回報表單（初次待回報模式） ===
     function openMaintainForm(eventRow) {
       formMode = 'report';
       currentEditingEvent = eventRow;
@@ -2053,12 +2011,10 @@
       maintainFormView.classList.remove('hidden');
     }
 
-    // === 分頁 2B：開啟新增狀況表單（方案 B：結算前段並切換新狀況） ===
     function openSplitForm(eventRow) {
       formMode = 'split';
       currentEditingEvent = eventRow;
       showMsg('');
-      // 預設切換到與目前不同的第一個異常類型，方便操作
       const defaultNext = eventRow.issue_type === '機故' ? '缺料' : '機故';
       selectIssueType(defaultNext);
       issueDetailEl.value = '';
@@ -2133,7 +2089,6 @@ function selectIssueType(type) {
       }
     }
 
-    // === 送出回報或分段切換 ===
     async function submitMaintenance() {
       if (isSubmitting || !currentEditingEvent) return;
       if (!(await ensureValidToken())) return;
@@ -2164,7 +2119,6 @@ function selectIssueType(type) {
 
       try {
         if (formMode === 'split') {
-          // 方案 B：呼叫資料庫交易函式一次完成「結算前段 + 建立新段」
           const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/rpc/split_idle_event`, {
             method: 'POST',
             headers: {
@@ -2205,7 +2159,6 @@ function selectIssueType(type) {
           return;
         }
 
-        // 初次待回報模式
         const nowIso = new Date().toISOString();
         const patchUrl = `${SUPABASE_URL}/rest/v1/line_idle_events?id=eq.${encodeURIComponent(evt.id)}&status=eq.${encodeURIComponent('待維護')}`;
 
@@ -2268,7 +2221,6 @@ function selectIssueType(type) {
       }
     }
 
-    // === 分頁 2：讀取已回報事件（含「新增狀況」分段按鈕） ===
     async function loadProcessingEvents() {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('processingList');
@@ -2359,7 +2311,6 @@ function selectIssueType(type) {
       }
     }
 
-    // === 分頁 3：讀取歷史紀錄 ===
     async function loadHistoryEvents() {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('historyList');
@@ -2445,7 +2396,6 @@ function selectIssueType(type) {
       }
     }
 
-    // === 詳情彈窗 ===
     function openDetailModal(row) {
       const isUnmaintained = row.status !== '已維護' || !row.issue_type;
       const typeLabel = isUnmaintained ? '未回報' : row.issue_type;
@@ -2500,7 +2450,6 @@ function selectIssueType(type) {
       document.getElementById('detailModal').classList.remove('show');
     }
 
-    // === 分頁 4（電腦版）：統計圖表與 Excel 匯出 ===
     async function loadAnalytics() {
       if (!(await ensureValidToken())) return;
       const start = analyticsStartDate.value;
@@ -2741,7 +2690,6 @@ function selectIssueType(type) {
       }[m]));
     }
 
-    // Enter 鍵快速登入
     document.getElementById('loginEmpId').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') document.getElementById('loginPwd').focus();
     });
@@ -2749,7 +2697,6 @@ function selectIssueType(type) {
       if (e.key === 'Enter') doLogin();
     });
 
-    // 啟動初始化：先檢查登入並預載入資料，完全不閃現登入頁
     initOptions();
     (async () => {
       const saved = localStorage.getItem(STORAGE_KEY);
