@@ -998,7 +998,25 @@
       background: rgba(255, 193, 7, 0.3);
       color: #ffffff;
     }
-
+.backfill-btn {
+      background: rgba(13, 110, 253, 0.22);
+      color: #8ab4f8;
+      border: 1px solid rgba(13, 110, 253, 0.55);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .backfill-btn:hover {
+      background: rgba(13, 110, 253, 0.4);
+      color: #ffffff;
+    }
     .maintain-header {
       display: flex;
       align-items: center;
@@ -2047,12 +2065,48 @@
       maintainFormView.classList.remove('hidden');
     }
 
+    function openBackfillForm(eventRow) {
+      formMode = 'backfill';
+      currentEditingEvent = eventRow;
+      showMsg('');
+      selectIssueType('機故');
+      issueDetailEl.value = '';
+
+      formModeTagEl.textContent = '事後補回報（送出後鎖定）';
+      typeGroupLabelEl.textContent = '異常類型';
+      submitBtnEl.className = 'action-btn';
+      submitBtnEl.textContent = '確認送出補回報';
+
+      const summaryEl = document.getElementById('selectedEventSummary');
+      summaryEl.className = 'selected-summary';
+      summaryEl.innerHTML = `
+        <div class="event-top" style="margin-bottom:4px;">
+          <div class="event-top-left">
+            <span class="badge-line">${escapeHtml(eventRow.line_name)}</span>
+            <span class="badge-mins">累計 ${getEffectiveMinutes(eventRow)} 分</span>
+          </div>
+          <span class="badge-ended">已復機（未回報）</span>
+        </div>
+        <div class="event-time" style="margin-bottom:0;">
+          <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>${escapeHtml(formatTimeRange(eventRow))}</span>
+        </div>
+      `;
+
+      pendingListView.classList.add('hidden');
+      processingView.classList.add('hidden');
+      historyView.classList.add('hidden');
+      maintainFormView.classList.remove('hidden');
+    }
+
     function closeMaintainForm() {
       currentEditingEvent = null;
       showMsg('');
       maintainFormView.classList.add('hidden');
       if (formMode === 'split') {
         processingView.classList.remove('hidden');
+      } else if (formMode === 'backfill') {
+        historyView.classList.remove('hidden');
       } else {
         pendingListView.classList.remove('hidden');
       }
@@ -2192,11 +2246,25 @@ function selectIssueType(type) {
           return;
         }
 
-        const updatedRows = await res.json();
+const updatedRows = await res.json();
+        const isBackfill = formMode === 'backfill';
         currentEditingEvent = null;
         maintainFormView.classList.add('hidden');
-        pendingListView.classList.remove('hidden');
 
+        if (isBackfill) {
+          historyView.classList.remove('hidden');
+          if (!updatedRows.length) {
+            showMsg('此筆歷史紀錄稍早已被其他人員補回報完成！', 'err');
+            loadHistoryEvents();
+            return;
+          }
+          showMsg(`✓ ${evt.line_name} 歷史紀錄補回報完成！`, 'ok');
+          setTimeout(() => requestAnimationFrame(triggerSuccessEffect), 60);
+          loadHistoryEvents();
+          return;
+        }
+
+        pendingListView.classList.remove('hidden');
         if (!updatedRows.length) {
           showMsg('此筆事件稍早已被其他人員回報完成！', 'err');
           loadPendingEvents();
@@ -2214,10 +2282,12 @@ function selectIssueType(type) {
         updateProcessingBadge();
       } catch (err) {
         showMsg(err.name === 'AbortError' ? '連線逾時，請稍候再試！' : '網路不穩，請再試一次！', 'err');
-      } finally {
+} finally {
         isSubmitting = false;
         submitBtnEl.disabled = false;
-        submitBtnEl.textContent = formMode === 'split' ? '確認切換新狀況' : '確認送出回報';
+        submitBtnEl.textContent = formMode === 'split'
+          ? '確認切換新狀況'
+          : (formMode === 'backfill' ? '確認送出補回報' : '確認送出回報');
       }
     }
 
@@ -2347,9 +2417,10 @@ function selectIssueType(type) {
           const typeLabel = isUnmaintained ? '未回報' : row.issue_type;
           const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path);
 
-          const item = document.createElement('div');
-          item.className = hasExtra ? 'event-item clickable' : 'event-item';
-          if (hasExtra) item.onclick = () => openDetailModal(row);
+                    const item = document.createElement('div');
+          item.className = (hasExtra || isUnmaintained) ? 'event-item clickable' : 'event-item';
+          if (isUnmaintained) item.onclick = () => openBackfillForm(row);
+          else if (hasExtra) item.onclick = () => openDetailModal(row);
 
           const body = document.createElement('div');
           body.innerHTML = `
@@ -2366,25 +2437,33 @@ function selectIssueType(type) {
             </div>
           `;
 
-          const footer = document.createElement('div');
+const footer = document.createElement('div');
           footer.className = 'event-footer';
           if (isUnmaintained) {
             footer.innerHTML = `<span class="event-footer-text">狀態：未回報</span>`;
+            const bBtn = document.createElement('button');
+            bBtn.type = 'button';
+            bBtn.className = 'backfill-btn';
+            bBtn.textContent = '補回報';
+            bBtn.onclick = (e) => {
+              e.stopPropagation();
+              openBackfillForm(row);
+            };
+            footer.appendChild(bBtn);
           } else {
             const maintainedTime = formatTaipeiTime(row.maintained_at || row.updated_at);
             footer.innerHTML = `<span class="event-footer-text">回報人：${escapeHtml(row.reporter_id || '-')}（${maintainedTime}）</span>`;
-          }
-
-          if (hasExtra) {
-            const dBtn = document.createElement('button');
-            dBtn.type = 'button';
-            dBtn.className = 'view-detail-btn';
-            dBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>查看內容';
-            dBtn.onclick = (e) => {
-              e.stopPropagation();
-              openDetailModal(row);
-            };
-            footer.appendChild(dBtn);
+            if (hasExtra) {
+              const dBtn = document.createElement('button');
+              dBtn.type = 'button';
+              dBtn.className = 'view-detail-btn';
+              dBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>查看內容';
+              dBtn.onclick = (e) => {
+                e.stopPropagation();
+                openDetailModal(row);
+              };
+              footer.appendChild(dBtn);
+            }
           }
 
           item.appendChild(body);
