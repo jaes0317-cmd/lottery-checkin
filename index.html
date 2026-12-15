@@ -660,10 +660,30 @@
       border-color: #20c997;
       color: #63e6be;
     }
-    .type-btn.active[data-type="其它"] {
+.type-btn.active[data-type="其它"] {
       background: rgba(0, 225, 255, 0.18);
       border-color: #00e1ff;
       color: #66eaff;
+    }
+    .type-btn.active[data-type="NPI"] {
+      background: rgba(169, 227, 75, 0.2);
+      border-color: #a9e34b;
+      color: #c0eb75;
+    }
+    .type-btn.active[data-type="突發"] {
+      background: rgba(116, 192, 252, 0.22);
+      border-color: #74c0fc;
+      color: #a5d8ff;
+    }
+    .type-btn.active[data-type="輪休"] {
+      background: rgba(32, 201, 151, 0.2);
+      border-color: #20c997;
+      color: #63e6be;
+    }
+    .type-btn.active[data-type="鎖站"] {
+      background: rgba(240, 101, 149, 0.22);
+      border-color: #f06595;
+      color: #faa2c1;
     }
 
     .photo-upload-btn {
@@ -938,6 +958,10 @@
     .badge-保養 { background: rgba(151, 117, 250, 0.22); color: #d0bfff; }
     .badge-改拋料 { background: rgba(32, 201, 151, 0.2); color: #63e6be; }
     .badge-其它 { background: rgba(0, 225, 255, 0.2); color: #66eaff; }
+    .badge-NPI { background: rgba(169, 227, 75, 0.2); color: #c0eb75; }
+    .badge-突發 { background: rgba(116, 192, 252, 0.22); color: #a5d8ff; }
+    .badge-輪休 { background: rgba(32, 201, 151, 0.2); color: #63e6be; }
+    .badge-鎖站 { background: rgba(240, 101, 149, 0.22); color: #faa2c1; }
     .badge-未回報 { background: rgba(255, 255, 255, 0.1); color: #a8b3c2; }
 
     .event-time {
@@ -1937,9 +1961,37 @@
       color: #66f7ff;
       border-color: rgba(0, 240, 255, 0.55);
     }
-    .backfill-btn:hover {
+.backfill-btn:hover {
       background: rgba(0, 240, 255, 0.3);
       color: #ffffff;
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .quick-tag-btn {
+      padding: 4px 9px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      background: rgba(0, 240, 255, 0.08);
+      color: #b8e8f5;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+.quick-tag-btn:hover {
+      background: rgba(0, 240, 255, 0.22);
+      border-color: #00f0ff;
+      color: #ffffff;
+    }
+    .quick-tag-btn.active {
+      background: rgba(0, 240, 255, 0.28);
+      border-color: #00f0ff;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
     }
 
     @media (max-width: 768px) {
@@ -2061,15 +2113,18 @@
 
         <div id="selectedEventSummary" class="selected-summary"></div>
 
-        <div class="form-group">
+<div class="form-group">
           <label class="form-label" id="typeGroupLabel">異常類型</label>
-<div class="type-grid">
+          <div class="type-grid">
             <button type="button" class="type-btn active" data-type="其它" onclick="selectIssueType('其它')">其它</button>
-            <button type="button" class="type-btn" data-type="機故" onclick="selectIssueType('機故')">機故</button>
             <button type="button" class="type-btn" data-type="換線" onclick="selectIssueType('換線')">換線</button>
+            <button type="button" class="type-btn" data-type="NPI" onclick="selectIssueType('NPI')">NPI</button>
+            <button type="button" class="type-btn" data-type="突發" onclick="selectIssueType('突發')">突發</button>
+            <button type="button" class="type-btn" data-type="機故" onclick="selectIssueType('機故')">機故</button>
             <button type="button" class="type-btn" data-type="缺料" onclick="selectIssueType('缺料')">缺料</button>
             <button type="button" class="type-btn" data-type="保養" onclick="selectIssueType('保養')">保養</button>
-            <button type="button" class="type-btn" data-type="改拋料" onclick="selectIssueType('改拋料')">改拋料</button>
+            <button type="button" class="type-btn" data-type="輪休" onclick="selectIssueType('輪休')">輪休</button>
+            <button type="button" class="type-btn" data-type="鎖站" onclick="selectIssueType('鎖站')">鎖站</button>
           </div>
         </div>
 
@@ -2078,6 +2133,7 @@
             <span id="detailLabel">異常說明</span>
             <span id="detailReqTag" class="label-hint">選填</span>
           </label>
+          <div id="quickTagsWrap" class="quick-tags"></div>
           <textarea id="issueDetail" placeholder="補充異常簡述（選填）"></textarea>
         </div>
 
@@ -2108,13 +2164,16 @@
             <select id="historyLineFilter" onchange="loadHistoryEvents()">
               <option value="ALL">全部產線</option>
             </select>
-            <select id="historyTypeFilter" onchange="loadHistoryEvents()">
+<select id="historyTypeFilter" onchange="loadHistoryEvents()">
               <option value="ALL">全部類型</option>
-              <option value="機故">機故</option>
               <option value="換線">換線</option>
+              <option value="NPI">NPI</option>
+              <option value="突發">突發</option>
+              <option value="機故">機故</option>
               <option value="缺料">缺料</option>
               <option value="保養">保養</option>
-              <option value="改拋料">改拋料</option>
+              <option value="輪休">輪休</option>
+              <option value="鎖站">鎖站</option>
               <option value="其它">其它</option>
               <option value="UNMAINTAINED">未回報</option>
             </select>
@@ -2198,13 +2257,16 @@
         </div>
 
         <div id="analyticsTimelinePanel" class="timeline-box hidden">
-          <div class="tl-legend">
+<div class="tl-legend">
             <span class="tl-legend-item"><span class="tl-swatch" style="background:rgba(32,201,151,0.55);"></span>正常生產</span>
-            <span class="tl-legend-item"><span class="tl-swatch" style="background:#ff6b6b;"></span>機故</span>
             <span class="tl-legend-item"><span class="tl-swatch" style="background:#ffd43b;"></span>換線</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#a9e34b;"></span>NPI</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#74c0fc;"></span>突發</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#ff6b6b;"></span>機故</span>
             <span class="tl-legend-item"><span class="tl-swatch" style="background:#ff922b;"></span>缺料</span>
             <span class="tl-legend-item"><span class="tl-swatch" style="background:#b197fc;"></span>保養</span>
-            <span class="tl-legend-item"><span class="tl-swatch" style="background:#20c997;"></span>改拋料</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#20c997;"></span>輪休</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#f06595;"></span>鎖站</span>
             <span class="tl-legend-item"><span class="tl-swatch" style="background:#00e1ff;"></span>其它</span>
             <span class="tl-legend-item"><span class="tl-swatch" style="background:#6c757d;"></span>未回報</span>
             <span class="tl-legend-item" style="margin-left:auto; color:#8892a0;"><span class="tl-swatch" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2);"></span>尚未到達</span>
@@ -2249,14 +2311,43 @@
     const EMAIL_DOMAIN = '@tw1.local';
     const STORAGE_KEY = 'tw1_idle_auth_v1';
 
-    const TYPE_COLORS = {
-      '機故': '#ff6b6b',
+const TYPE_COLORS = {
       '換線': '#ffd43b',
+      'NPI': '#a9e34b',
+      '突發': '#74c0fc',
+      '機故': '#ff6b6b',
       '缺料': '#ff922b',
       '保養': '#b197fc',
-      '改拋料': '#20c997',
+      '輪休': '#20c997',
+      '鎖站': '#f06595',
       '其它': '#00e1ff',
+      '改拋料': '#38d9a9', // 保留舊歷史紀錄相容
       '未回報': '#6c757d'
+    };
+
+    const CHANGEOVER_QUICK_TAGS = [
+      '等 QC 首件', '等爐前 AOI', '等 X-ray', '等 Profile',
+      '改拋料', '改點膠', '等打 LCR', '打亂洗板',
+      '等 Smart Loader 放料', '貼片機找不到 MARK / SN',
+      '印刷機卡板', '貼片機吸取不良'
+    ];
+
+    const QUICK_TEXT_MAP = {
+      '換線': CHANGEOVER_QUICK_TAGS,
+      'NPI': CHANGEOVER_QUICK_TAGS,
+      '突發': CHANGEOVER_QUICK_TAGS,
+      '機故': [
+        '送板機', '輸送帶', '印刷機', 'SPI', '暫存機', '貼片機',
+        '爐前AOI', 'Reflow', '爐後AOI', '收板機', 'AGV', '點膠機'
+      ],
+      '缺料': [
+        '無料齊工單', '找不到等換料',
+        '等物料倉補料', '結尾數，有拋料，料不足，等物料倉補料'
+      ],
+      '保養': ['Reflow 保養'],
+      '輪休': ['2線1掌機', '無掌機人力', '無工程師人力'],
+      '鎖站': ['等 QC 填單', '等工程師解鎖', '等 QC 解鎖'],
+      '其它': ['網路異常', '更新 MES', '無排程']
     };
 
     let authSession = null;
@@ -2855,11 +2946,41 @@ function openBackfillForm(eventRow, returnView = 'history') {
       }
     }
 
-function selectIssueType(type) {
+function selectQuickText(text, btnEl) {
+      const isAlreadyActive = btnEl.classList.contains('active');
+      document.querySelectorAll('#quickTagsWrap .quick-tag-btn').forEach((b) => {
+        b.classList.remove('active');
+      });
+      if (isAlreadyActive) {
+        issueDetailEl.value = '';
+      } else {
+        btnEl.classList.add('active');
+        issueDetailEl.value = text;
+      }
+      issueDetailEl.focus();
+    }
+
+    function renderQuickTags(type) {
+      const wrap = document.getElementById('quickTagsWrap');
+      if (!wrap) return;
+      const tags = QUICK_TEXT_MAP[type] || [];
+      wrap.innerHTML = '';
+      tags.forEach((text) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quick-tag-btn';
+        btn.textContent = text;
+        btn.onclick = () => selectQuickText(text, btn);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function selectIssueType(type) {
       selectedIssueType = type;
       document.querySelectorAll('.type-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.type === type);
       });
+      renderQuickTags(type);
 
       const isSameSplitType = formMode === 'split' && currentEditingEvent && currentEditingEvent.issue_type === type;
 
