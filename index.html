@@ -5,15 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TW1 SMT 生產線停滯回報系統</title>
 
-  <!-- LINE / Teams 連結預覽資訊 -->
   <meta property="og:title" content="TW1 SMT 生產線停滯回報系統">
   <meta property="og:description" content="TW1 SMT 產線停滯事件待回報、已回報、歷史紀錄與統計分析系統">
   <meta property="og:type" content="website">
 
-  <!-- 瀏覽器分頁小圖示 (Favicon) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300e1ff'/%3E%3Cstop offset='100%25' stop-color='%230066cc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='32,6 60,56 4,56' fill='url(%23g)'/%3E%3C/svg%3E">
 
-  <!-- 電腦版統計圖表與 Excel 匯出套件 -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
 
@@ -267,8 +264,7 @@
       display: flex;
       flex-direction: column;
     }
-    #pendingListView,
-    #processingView,
+#ongoingView,
     #historyView,
     #analyticsView {
       flex: 1;
@@ -473,6 +469,46 @@
     .tab-btn.active.purple-tab {
       background: rgba(140, 82, 255, 0.28);
       border-color: rgba(177, 151, 252, 0.55);
+    }
+.tab-btn.active.red-tab {
+      background: rgba(255, 107, 107, 0.22);
+      border-color: rgba(255, 107, 107, 0.55);
+    }
+    .ongoing-sub-tabs {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .ongoing-sub-btn {
+      padding: 5px 12px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: #9aa5b4;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .ongoing-sub-btn:hover:not(.active) { color: #ffffff; }
+    .ongoing-sub-btn.active.red-sub {
+      background: rgba(255, 107, 107, 0.22);
+      border-color: rgba(255, 107, 107, 0.5);
+      color: #ffffff;
+    }
+    .ongoing-sub-btn.active.amber-sub {
+      background: rgba(255, 193, 7, 0.2);
+      border-color: rgba(255, 212, 59, 0.55);
+      color: #ffffff;
     }
     .count-pill {
       background: rgba(255, 107, 107, 0.88);
@@ -1143,7 +1179,242 @@
       min-height: 0;
       width: 100%;
     }
+    .sub-tabs {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .sub-tab-btn {
+      padding: 5px 11px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #9aa5b4;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .sub-tab-btn:hover:not(.active) { color: #ffffff; }
+    .sub-tab-btn.active {
+      background: rgba(140, 82, 255, 0.35);
+      color: #ffffff;
+    }
+    .day-nav-btn {
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #d0d4dc;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .day-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    .tl-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      color: #c0c8d4;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
 
+    .timeline-box {
+      flex: 1;
+      min-height: 0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+    .tl-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #c0c8d4;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .tl-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tl-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .tl-axis-row {
+      display: flex;
+      align-items: center;
+      padding-right: 6px;
+      margin-bottom: 5px;
+      flex-shrink: 0;
+    }
+    .tl-axis-spacer-l { width: 46px; flex-shrink: 0; }
+    .tl-axis-spacer-r { width: 46px; flex-shrink: 0; }
+    .tl-axis {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      font-size: 10.5px;
+      color: #8892a0;
+    }
+    .tl-tick {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .tl-rows {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 4px;
+    }
+    .tl-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .tl-line-name {
+      width: 38px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d0d4dc;
+      text-align: right;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .tl-track {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .tl-gridline {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tl-normal {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(32, 201, 151, 0.28);
+      z-index: 0;
+    }
+    .tl-now-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: #00e1ff;
+      box-shadow: 0 0 6px rgba(0, 225, 255, 0.85);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .tl-seg {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      min-width: 4px;
+      border-radius: 3px;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+      transition: filter 0.12s, transform 0.12s;
+    }
+    .tl-seg:hover {
+      filter: brightness(1.25);
+      z-index: 4;
+      transform: scaleY(1.12);
+    }
+    .tl-mins-sum {
+      width: 42px;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: right;
+      flex-shrink: 0;
+      color: #ffd43b;
+      font-variant-numeric: tabular-nums;
+    }
+    .tl-mins-sum.clean {
+      color: #20c997;
+      opacity: 0.72;
+    }
+
+    .timeline-tooltip {
+      position: fixed;
+      z-index: 1200;
+      pointer-events: none;
+      display: none;
+      min-width: 190px;
+      max-width: 280px;
+      background: rgba(16, 20, 28, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 9px 11px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      font-size: 12px;
+      color: #e4e8f0;
+      text-align: left;
+      line-height: 1.5;
+    }
+    .timeline-tooltip.show { display: block; }
+    .tl-tip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 700;
+    }
+    .tl-tip-detail {
+      margin-top: 4px;
+      color: #b8c2d0;
+      word-break: break-word;
+    }
+    .tl-tip-hint {
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: #66eaff;
+    }
     .contact-footer {
       margin-top: 6px;
       padding-top: 10px;
@@ -1320,9 +1591,16 @@
         padding: 8px 4px;
         gap: 4px;
       }
-      .toolbar {
+.toolbar {
         flex-direction: column;
         align-items: stretch;
+      }
+      .ongoing-sub-tabs {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .ongoing-sub-btn {
+        flex: 1;
       }
       .event-list {
         grid-template-columns: 1fr;
@@ -1390,14 +1668,11 @@
         <button type="button" class="logout-btn" onclick="doLogout()">登出</button>
       </div>
 
-      <div class="tabs">
-        <button id="tabPending" class="tab-btn active" onclick="switchTab('pending')">
-          <span>待回報</span>
-          <span id="pendingCountPill" class="count-pill zero">0</span>
-        </button>
-        <button id="tabProcessing" class="tab-btn" onclick="switchTab('processing')">
-          <span>已回報</span>
-          <span id="processingCountPill" class="count-pill amber zero">0</span>
+<div class="tabs">
+        <button id="tabOngoing" class="tab-btn active red-tab" onclick="switchTab('ongoing')">
+          <span id="ongoingLiveDot" class="live-dot hidden"></span>
+          <span>停滯中</span>
+          <span id="ongoingCountPill" class="count-pill zero">0</span>
         </button>
         <button id="tabHistory" class="tab-btn" onclick="switchTab('history')">
           <span>歷史紀錄</span>
@@ -1407,19 +1682,30 @@
         </button>
       </div>
 
-      <div id="pendingListView">
+      <div id="ongoingView">
         <div class="toolbar">
+          <div class="ongoing-sub-tabs">
+            <button type="button" id="subTabPending" class="ongoing-sub-btn active red-sub" onclick="switchOngoingSubTab('pending')">
+              <span>待回報</span>
+              <span id="pendingCountPill" class="count-pill zero">0</span>
+            </button>
+<button type="button" id="subTabProcessing" class="ongoing-sub-btn" onclick="switchOngoingSubTab('processing')">
+              <span>已回報</span>
+              <span id="processingCountPill" class="count-pill amber zero">0</span>
+            </button>
+          </div>
           <div class="toolbar-row">
-            <select id="pendingLineFilter" onchange="loadPendingEvents()">
+            <select id="ongoingLineFilter" onchange="loadCurrentOngoingList()">
               <option value="ALL">全部產線</option>
             </select>
-            <button type="button" class="refresh-btn" onclick="loadPendingEvents()">
+            <button type="button" class="refresh-btn" onclick="loadCurrentOngoingList()">
               <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               重新整理
             </button>
           </div>
         </div>
         <div id="pendingList" class="event-list"></div>
+        <div id="processingList" class="event-list hidden"></div>
       </div>
 
       <div id="maintainFormView" class="hidden">
@@ -1467,21 +1753,6 @@
         <button id="submitBtn" class="action-btn" onclick="submitMaintenance()">確認送出回報</button>
       </div>
 
-      <div id="processingView" class="hidden">
-        <div class="toolbar">
-          <div class="toolbar-row">
-            <select id="processingLineFilter" onchange="loadProcessingEvents()">
-              <option value="ALL">全部產線</option>
-            </select>
-            <button type="button" class="refresh-btn" onclick="loadProcessingEvents()">
-              <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-              重新整理
-            </button>
-          </div>
-        </div>
-        <div id="processingList" class="event-list"></div>
-      </div>
-
       <div id="historyView" class="hidden">
         <div class="toolbar">
           <div class="toolbar-row">
@@ -1510,52 +1781,98 @@
         <div id="historyList" class="event-list"></div>
       </div>
 
-      <div id="analyticsView" class="hidden desktop-only">
+<div id="analyticsView" class="hidden desktop-only">
         <div class="analytics-bar">
-          <input type="date" id="analyticsStartDate">
-          <span class="date-sep">至</span>
-          <input type="date" id="analyticsEndDate">
-          <select id="analyticsLineFilter">
-            <option value="ALL">全部產線</option>
-          </select>
-          <button type="button" class="refresh-btn" onclick="loadAnalytics()">
-            <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            查詢分析
-          </button>
-          <button type="button" class="excel-btn" style="margin-left:auto;" onclick="exportAnalyticsExcel()">
-            <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            匯出 Excel
-          </button>
+          <div class="sub-tabs">
+            <button type="button" id="subTabOverview" class="sub-tab-btn active" onclick="switchAnalyticsSubTab('overview')">總覽圖表</button>
+            <button type="button" id="subTabTimeline" class="sub-tab-btn" onclick="switchAnalyticsSubTab('timeline')">24H 時間軸</button>
+          </div>
+
+          <div id="overviewControls" style="display:flex; gap:8px; align-items:center; flex:1;">
+            <input type="date" id="analyticsStartDate">
+            <span class="date-sep">至</span>
+            <input type="date" id="analyticsEndDate">
+            <select id="analyticsLineFilter">
+              <option value="ALL">全部產線</option>
+            </select>
+            <button type="button" class="refresh-btn" onclick="loadAnalytics()">
+              <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              查詢
+            </button>
+            <button type="button" class="excel-btn" style="margin-left:auto;" onclick="exportAnalyticsExcel()">
+              <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              匯出 Excel
+            </button>
+          </div>
+
+          <div id="timelineControls" class="hidden" style="display:flex; gap:8px; align-items:center; flex:1;">
+            <button type="button" class="day-nav-btn" onclick="shiftTimelineDate(-1)">◀ 前一天</button>
+            <input type="date" id="timelineDate" onchange="loadTimeline()">
+            <button type="button" class="day-nav-btn" onclick="shiftTimelineDate(1)">後一天 ▶</button>
+<select id="timelineLineFilter" onchange="loadTimeline()">
+              <option value="ALL">全部產線</option>
+            </select>
+            <label class="tl-check-label">
+              <input type="checkbox" id="timelineOnlyIdle" onchange="renderTimeline()">
+              只看有停滯
+            </label>
+            <button type="button" class="refresh-btn" style="margin-left:auto;" onclick="loadTimeline()">
+              <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              更新
+            </button>
+          </div>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">累計停滯總時間</div>
-            <div class="kpi-value accent-amber" id="kpiMinutes">-</div>
+        <div id="analyticsOverviewPanel" style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">累計停滯總時間</div>
+              <div class="kpi-value accent-amber" id="kpiMinutes">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">停滯回報率</div>
+              <div class="kpi-value accent-green" id="kpiRate">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">停滯最久產線</div>
+              <div class="kpi-value accent-red" id="kpiTopLine">-</div>
+            </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">停滯回報率</div>
-            <div class="kpi-value accent-green" id="kpiRate">-</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">停滯最久產線</div>
-            <div class="kpi-value accent-red" id="kpiTopLine">-</div>
+
+          <div class="chart-grid">
+            <div class="chart-box">
+              <div class="chart-title">各產線累計停滯時間（分鐘）</div>
+              <div class="chart-canvas-wrap">
+                <canvas id="lineBarChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title">異常類型分佈（依累計分鐘數）</div>
+              <div class="chart-canvas-wrap">
+                <canvas id="typeDoughnutChart"></canvas>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="chart-grid">
-          <div class="chart-box">
-            <div class="chart-title">各產線累計停滯時間（分鐘）</div>
-            <div class="chart-canvas-wrap">
-              <canvas id="lineBarChart"></canvas>
-            </div>
+        <div id="analyticsTimelinePanel" class="timeline-box hidden">
+          <div class="tl-legend">
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:rgba(32,201,151,0.55);"></span>正常生產</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#ff6b6b;"></span>機故</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#ffd43b;"></span>換線</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#ff922b;"></span>缺料</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#b197fc;"></span>保養</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#20c997;"></span>改拋料</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#00e1ff;"></span>其它</span>
+            <span class="tl-legend-item"><span class="tl-swatch" style="background:#6c757d;"></span>未回報</span>
+            <span class="tl-legend-item" style="margin-left:auto; color:#8892a0;"><span class="tl-swatch" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2);"></span>尚未到達</span>
           </div>
-          <div class="chart-box">
-            <div class="chart-title">異常類型分佈（依累計分鐘數）</div>
-            <div class="chart-canvas-wrap">
-              <canvas id="typeDoughnutChart"></canvas>
-            </div>
+          <div class="tl-axis-row">
+            <div class="tl-axis-spacer-l"></div>
+            <div class="tl-axis" id="timelineAxis"></div>
+            <div class="tl-axis-spacer-r"></div>
           </div>
+          <div class="tl-rows" id="timelineRows"></div>
         </div>
       </div>
     </div>
@@ -1575,12 +1892,14 @@
     </div>
   </div>
 
-  <div id="photoModal" class="modal-overlay" onclick="if(event.target === this) closePhotoModal()">
+<div id="photoModal" class="modal-overlay" onclick="if(event.target === this) closePhotoModal()">
     <div class="modal-photo-box">
       <img id="modalFullImg" alt="現場照片">
       <button type="button" class="action-btn" style="max-width:160px; margin:0 auto;" onclick="closePhotoModal()">關閉預覽</button>
     </div>
   </div>
+
+  <div id="timelineTooltip" class="timeline-tooltip"></div>
 
   <script>
     const SUPABASE_URL = 'https://rsvdpldicrzpfajpugzl.supabase.co';
@@ -1606,27 +1925,36 @@
     let lastAnalyticsRows = [];
     let lineChartInstance = null;
     let typeChartInstance = null;
+    let analyticsSubTab = 'overview';
+    let lastTimelineRows = [];
+    const timelineDateInput = document.getElementById('timelineDate');
+    const timelineLineFilter = document.getElementById('timelineLineFilter');
+    const timelineTooltip = document.getElementById('timelineTooltip');
 
     const mainCard = document.getElementById('mainCard');
     const bootView = document.getElementById('bootView');
     const loginBadge = document.getElementById('loginBadge');
     const loginView = document.getElementById('loginView');
+let ongoingSubTab = 'pending';
+    let pendingCountVal = 0;
+    let processingCountVal = 0;
+
     const appView = document.getElementById('appView');
-    const pendingListView = document.getElementById('pendingListView');
+    const ongoingView = document.getElementById('ongoingView');
     const maintainFormView = document.getElementById('maintainFormView');
-    const processingView = document.getElementById('processingView');
     const historyView = document.getElementById('historyView');
     const analyticsView = document.getElementById('analyticsView');
     const msgEl = document.getElementById('msg');
 
-    const pendingLineFilter = document.getElementById('pendingLineFilter');
-    const processingLineFilter = document.getElementById('processingLineFilter');
+    const ongoingLineFilter = document.getElementById('ongoingLineFilter');
     const historyLineFilter = document.getElementById('historyLineFilter');
     const historyTypeFilter = document.getElementById('historyTypeFilter');
     const filterDateInput = document.getElementById('filterDate');
     const analyticsStartDate = document.getElementById('analyticsStartDate');
     const analyticsEndDate = document.getElementById('analyticsEndDate');
     const analyticsLineFilter = document.getElementById('analyticsLineFilter');
+    const ongoingCountPill = document.getElementById('ongoingCountPill');
+    const ongoingLiveDot = document.getElementById('ongoingLiveDot');
     const pendingCountPill = document.getElementById('pendingCountPill');
     const processingCountPill = document.getElementById('processingCountPill');
 
@@ -1655,15 +1983,17 @@
         selectEl.appendChild(scGroup);
       };
 
-      addLineOptions(pendingLineFilter);
-      addLineOptions(processingLineFilter);
+addLineOptions(ongoingLineFilter);
       addLineOptions(historyLineFilter);
       addLineOptions(analyticsLineFilter);
+      addLineOptions(timelineLineFilter);
 
       const todayStr = getTaipeiDateStr(0);
       filterDateInput.value = todayStr;
       analyticsStartDate.value = getTaipeiDateStr(-6);
       analyticsEndDate.value = todayStr;
+      timelineDateInput.value = todayStr;
+      initTimelineAxis();
     }
 
     function getTaipeiNow() {
@@ -1863,9 +2193,10 @@
       showMsg(reason, reason ? 'err' : '');
     }
 
-    async function preloadAppData() {
+async function preloadAppData() {
       document.getElementById('currentUserText').textContent = authSession.display_name || authSession.emp_id;
-      setActiveTabUI('pending');
+      setActiveTabUI('ongoing');
+      setOngoingSubTabUI('pending');
       await Promise.all([
         loadPendingEvents({ silent: true }),
         updateProcessingBadge()
@@ -1880,45 +2211,78 @@
     }
 
     function setActiveTabUI(tab) {
-      const isPending = tab === 'pending';
-      const isProcessing = tab === 'processing';
+      const isOngoing = tab === 'ongoing';
       const isHistory = tab === 'history';
       const isAnalytics = tab === 'analytics';
 
-      const tabPending = document.getElementById('tabPending');
-      const tabProcessing = document.getElementById('tabProcessing');
+      const tabOngoing = document.getElementById('tabOngoing');
       const tabHistory = document.getElementById('tabHistory');
       const tabAnalytics = document.getElementById('tabAnalytics');
 
-      tabPending.classList.toggle('active', isPending);
-      tabProcessing.classList.toggle('active', isProcessing);
-      tabProcessing.classList.toggle('amber-tab', isProcessing);
+      tabOngoing.classList.toggle('active', isOngoing);
+      tabOngoing.classList.toggle('red-tab', isOngoing);
       tabHistory.classList.toggle('active', isHistory);
       tabHistory.classList.toggle('green-tab', isHistory);
       tabAnalytics.classList.toggle('active', isAnalytics);
       tabAnalytics.classList.toggle('purple-tab', isAnalytics);
 
       maintainFormView.classList.add('hidden');
-      pendingListView.classList.toggle('hidden', !isPending);
-      processingView.classList.toggle('hidden', !isProcessing);
+      ongoingView.classList.toggle('hidden', !isOngoing);
       historyView.classList.toggle('hidden', !isHistory);
       analyticsView.classList.toggle('hidden', !isAnalytics);
+    }
+
+    function setOngoingSubTabUI(subTab) {
+      ongoingSubTab = subTab;
+      const isPending = subTab === 'pending';
+
+      const subPending = document.getElementById('subTabPending');
+      const subProcessing = document.getElementById('subTabProcessing');
+      subPending.classList.toggle('active', isPending);
+      subPending.classList.toggle('red-sub', isPending);
+      subProcessing.classList.toggle('active', !isPending);
+      subProcessing.classList.toggle('amber-sub', !isPending);
+
+      document.getElementById('pendingList').classList.toggle('hidden', !isPending);
+      document.getElementById('processingList').classList.toggle('hidden', isPending);
+    }
+
+    function switchOngoingSubTab(subTab) {
+      showMsg('');
+      setOngoingSubTabUI(subTab);
+      loadCurrentOngoingList();
+    }
+
+    function loadCurrentOngoingList() {
+      if (ongoingSubTab === 'processing') loadProcessingEvents();
+      else loadPendingEvents();
+    }
+
+    function updateOngoingTotalBadge() {
+      const total = pendingCountVal + processingCountVal;
+      ongoingCountPill.textContent = total;
+      ongoingCountPill.classList.toggle('zero', total === 0);
+      ongoingLiveDot.classList.toggle('hidden', total === 0);
     }
 
     function switchTab(tab) {
       showMsg('');
       setActiveTabUI(tab);
 
-      if (tab === 'pending') loadPendingEvents();
-      else if (tab === 'processing') loadProcessingEvents();
+      if (tab === 'ongoing') loadCurrentOngoingList();
       else if (tab === 'history') loadHistoryEvents();
-      else if (tab === 'analytics') loadAnalytics();
+      else if (tab === 'analytics') {
+        if (analyticsSubTab === 'timeline') loadTimeline();
+        else loadAnalytics();
+      }
     }
 
-    async function updateProcessingBadge() {
+async function updatePendingBadge() {
       if (!(await ensureValidToken())) return;
       try {
-        const url = `${SUPABASE_URL}/rest/v1/line_idle_events?select=id&is_ongoing=eq.true&status=eq.${encodeURIComponent('已維護')}`;
+        const filterLine = ongoingLineFilter.value;
+        let url = `${SUPABASE_URL}/rest/v1/line_idle_events?select=id&is_ongoing=eq.true&status=eq.${encodeURIComponent('待維護')}`;
+        if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
         const res = await fetchWithTimeout(url, {
           headers: {
             'apikey': SUPABASE_PUBLISHABLE_KEY,
@@ -1927,8 +2291,31 @@
         });
         if (!res.ok) return;
         const rows = await res.json();
+        pendingCountVal = rows.length;
+        pendingCountPill.textContent = rows.length;
+        pendingCountPill.classList.toggle('zero', rows.length === 0);
+        updateOngoingTotalBadge();
+      } catch {}
+    }
+
+    async function updateProcessingBadge() {
+      if (!(await ensureValidToken())) return;
+      try {
+        const filterLine = ongoingLineFilter.value;
+        let url = `${SUPABASE_URL}/rest/v1/line_idle_events?select=id&is_ongoing=eq.true&status=eq.${encodeURIComponent('已維護')}`;
+        if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
+        const res = await fetchWithTimeout(url, {
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${authSession.access_token}`
+          }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        processingCountVal = rows.length;
         processingCountPill.textContent = rows.length;
         processingCountPill.classList.toggle('zero', rows.length === 0);
+        updateOngoingTotalBadge();
       } catch {}
     }
 
@@ -1939,7 +2326,7 @@
         listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:36px 0;">載入待回報清單中...</div>';
       }
 
-      const filterLine = pendingLineFilter.value;
+const filterLine = ongoingLineFilter.value;
       let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('待維護')}&order=started_at.asc&limit=50`;
       if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
 
@@ -1952,10 +2339,11 @@
         });
         if (!res.ok) throw new Error(res.status);
         const rows = await res.json();
-
+pendingCountVal = rows.length;
         pendingCountPill.textContent = rows.length;
         pendingCountPill.classList.toggle('zero', rows.length === 0);
-
+        updateOngoingTotalBadge();
+        if (!opts.silent) updateProcessingBadge();
         if (!rows.length) {
           listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#20c997; padding:40px 0;">✓ 目前沒有待回報的停滯事件</div>';
           return;
@@ -2024,8 +2412,7 @@
         </div>
       `;
 
-      pendingListView.classList.add('hidden');
-      processingView.classList.add('hidden');
+ongoingView.classList.add('hidden');
       maintainFormView.classList.remove('hidden');
     }
 
@@ -2051,7 +2438,7 @@
             <span class="badge-mins live-mins" data-started-at="${escapeHtml(eventRow.started_at)}" data-prefix="本段 ">本段 ${getEffectiveMinutes(eventRow)} 分</span>
             <span class="badge-type badge-${escapeHtml(eventRow.issue_type)}">${escapeHtml(eventRow.issue_type || '-')}</span>
           </div>
-          <span class="badge-processing"><span class="live-dot amber"></span>已回報</span>
+<span class="badge-processing"><span class="live-dot amber"></span>已回報</span>
         </div>
         <div class="event-time" style="margin-bottom:0;">
           <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -2060,8 +2447,7 @@
         <div class="split-notice">送出後將結算「${escapeHtml(eventRow.issue_type || '前段')}」時段歸入歷史紀錄，並從現在起改新狀況接續計時。</div>
       `;
 
-      pendingListView.classList.add('hidden');
-      processingView.classList.add('hidden');
+ongoingView.classList.add('hidden');
       maintainFormView.classList.remove('hidden');
     }
 
@@ -2093,22 +2479,19 @@
         </div>
       `;
 
-      pendingListView.classList.add('hidden');
-      processingView.classList.add('hidden');
+ongoingView.classList.add('hidden');
       historyView.classList.add('hidden');
       maintainFormView.classList.remove('hidden');
     }
 
-    function closeMaintainForm() {
+function closeMaintainForm() {
       currentEditingEvent = null;
       showMsg('');
       maintainFormView.classList.add('hidden');
-      if (formMode === 'split') {
-        processingView.classList.remove('hidden');
-      } else if (formMode === 'backfill') {
+      if (formMode === 'backfill') {
         historyView.classList.remove('hidden');
       } else {
-        pendingListView.classList.remove('hidden');
+        ongoingView.classList.remove('hidden');
       }
     }
 
@@ -2197,7 +2580,7 @@ function selectIssueType(type) {
           const result = await res.json();
           currentEditingEvent = null;
           maintainFormView.classList.add('hidden');
-          processingView.classList.remove('hidden');
+ongoingView.classList.remove('hidden');
 
           if (!result || !result.ok) {
             showMsg('此筆事件稍早已被切換或已復機結案！', 'err');
@@ -2264,7 +2647,7 @@ const updatedRows = await res.json();
           return;
         }
 
-        pendingListView.classList.remove('hidden');
+ongoingView.classList.remove('hidden');
         if (!updatedRows.length) {
           showMsg('此筆事件稍早已被其他人員回報完成！', 'err');
           loadPendingEvents();
@@ -2296,7 +2679,7 @@ const updatedRows = await res.json();
       const listEl = document.getElementById('processingList');
       listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:36px 0;">載入已回報清單...</div>';
 
-      const filterLine = processingLineFilter.value;
+const filterLine = ongoingLineFilter.value;
       let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('已維護')}&order=started_at.asc&limit=50`;
       if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
 
@@ -2309,10 +2692,11 @@ const updatedRows = await res.json();
         });
         if (!res.ok) throw new Error(res.status);
         const rows = await res.json();
-
+processingCountVal = rows.length;
         processingCountPill.textContent = rows.length;
         processingCountPill.classList.toggle('zero', rows.length === 0);
-
+        updateOngoingTotalBadge();
+        updatePendingBadge();
         if (!rows.length) {
           listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:40px 0;">目前沒有已回報的停滯事件</div>';
           return;
@@ -2658,7 +3042,7 @@ const footer = document.createElement('div');
       });
     }
 
-    function exportAnalyticsExcel() {
+function exportAnalyticsExcel() {
       if (!lastAnalyticsRows.length) {
         showMsg('目前區間沒有資料可供匯出！', 'err');
         return;
@@ -2735,6 +3119,246 @@ const footer = document.createElement('div');
         URL.revokeObjectURL(link.href);
         showMsg('✓ 已匯出 CSV 報表（Excel 可直接開啟）！', 'ok');
       }
+    }
+
+    function switchAnalyticsSubTab(subTab) {
+      analyticsSubTab = subTab;
+      const isTimeline = subTab === 'timeline';
+
+      document.getElementById('subTabOverview').classList.toggle('active', !isTimeline);
+      document.getElementById('subTabTimeline').classList.toggle('active', isTimeline);
+      document.getElementById('overviewControls').classList.toggle('hidden', isTimeline);
+      document.getElementById('timelineControls').classList.toggle('hidden', !isTimeline);
+      document.getElementById('analyticsOverviewPanel').classList.toggle('hidden', isTimeline);
+      document.getElementById('analyticsTimelinePanel').classList.toggle('hidden', !isTimeline);
+
+      hideTimelineTooltip();
+      showMsg('');
+      if (isTimeline) loadTimeline();
+      else loadAnalytics();
+    }
+
+    function initTimelineAxis() {
+      const axisEl = document.getElementById('timelineAxis');
+      if (!axisEl) return;
+      axisEl.innerHTML = '';
+      for (let h = 0; h <= 24; h += 2) {
+        const tick = document.createElement('span');
+        tick.className = 'tl-tick';
+        tick.style.left = `${(h / 24) * 100}%`;
+        tick.textContent = `${String(h).padStart(2, '0')}:00`;
+        axisEl.appendChild(tick);
+      }
+    }
+
+    function shiftDateStr(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function shiftTimelineDate(deltaDays) {
+      const base = timelineDateInput.value || getTaipeiDateStr(0);
+      timelineDateInput.value = shiftDateStr(base, deltaDays);
+      loadTimeline();
+    }
+
+    async function loadTimeline() {
+      if (!(await ensureValidToken())) return;
+      const dateStr = timelineDateInput.value || getTaipeiDateStr(0);
+      const filterLine = timelineLineFilter.value;
+      const rowsEl = document.getElementById('timelineRows');
+      rowsEl.innerHTML = '<div style="text-align:center; color:#8892a0; padding:48px 0;">載入產線時間軸中...</div>';
+
+      const dayStartIso = `${dateStr}T00:00:00+08:00`;
+      const nextDayIso = `${shiftDateStr(dateStr, 1)}T00:00:00+08:00`;
+
+      let url = `${SUPABASE_URL}/rest/v1/line_idle_events?started_at=lt.${encodeURIComponent(nextDayIso)}&or=(ended_at.gte.${encodeURIComponent(dayStartIso)},is_ongoing.eq.true)&order=started_at.asc&limit=1000`;
+      if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
+
+      try {
+        const res = await fetchWithTimeout(url, {
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${authSession.access_token}`
+          }
+        });
+        if (!res.ok) throw new Error(res.status);
+lastTimelineRows = await res.json();
+        renderTimeline();
+        showMsg(
+          lastTimelineRows.length
+            ? `已載入 ${dateStr} 產線稼動時間軸（共 ${lastTimelineRows.length} 筆停滯紀錄）`
+            : `${dateStr} 無數據`,
+          lastTimelineRows.length ? 'ok' : ''
+        );
+      } catch {
+        rowsEl.innerHTML = '<div style="text-align:center; color:#ff6b6b; padding:48px 0;">載入失敗，請點右上角更新</div>';
+        showMsg('時間軸載入失敗，請稍候重試！', 'err');
+      }
+    }
+
+    function renderTimeline() {
+      const dateStr = timelineDateInput.value || getTaipeiDateStr(0);
+      const filterLine = timelineLineFilter.value;
+      const onlyIdle = document.getElementById('timelineOnlyIdle').checked;
+      const rowsEl = document.getElementById('timelineRows');
+      rowsEl.innerHTML = '';
+
+      const dayStartMs = new Date(`${dateStr}T00:00:00+08:00`).getTime();
+      const dayEndMs = dayStartMs + 86400000;
+      const nowMs = Date.now();
+      const isToday = nowMs >= dayStartMs && nowMs < dayEndMs;
+      const elapsedPct = nowMs <= dayStartMs ? 0 : (nowMs >= dayEndMs ? 100 : ((nowMs - dayStartMs) / 86400000) * 100);
+
+      const byLine = {};
+      lastTimelineRows.forEach((r) => {
+        const line = (r.line_name || '').toUpperCase();
+        if (!line) return;
+        const sMs = new Date(r.started_at).getTime();
+        const eMs = r.is_ongoing
+          ? nowMs
+          : (r.ended_at ? new Date(r.ended_at).getTime() : sMs + (Number(r.idle_minutes) || 1) * 60000);
+
+        if (eMs <= dayStartMs || sMs >= dayEndMs) return;
+        const clampedS = Math.max(dayStartMs, sMs);
+        const clampedE = Math.min(dayEndMs, Math.max(clampedS + 60000, eMs));
+        const dayMins = Math.max(1, Math.round((clampedE - clampedS) / 60000));
+
+if (!byLine[line]) byLine[line] = [];
+        byLine[line].push({ row: r, clampedS, clampedE, dayMins });
+      });
+
+      if (Object.keys(byLine).length === 0) {
+        rowsEl.innerHTML = `<div style="text-align:center; color:#8892a0; padding:64px 0; font-size:14px;">${escapeHtml(dateStr)} 無數據</div>`;
+        return;
+      }
+
+      let linesToShow = [];
+      if (filterLine !== 'ALL') {
+        linesToShow = [filterLine];
+      } else {
+        for (let i = 1; i <= 15; i++) {
+          linesToShow.push(`S${String(i).padStart(2, '0')}`);
+        }
+        linesToShow.push('SC03', 'SC04', 'SC05', 'SC06');
+        Object.keys(byLine).sort().forEach((ln) => {
+          if (!linesToShow.includes(ln)) linesToShow.push(ln);
+        });
+      }
+
+      if (onlyIdle) {
+        linesToShow = linesToShow.filter((ln) => byLine[ln] && byLine[ln].length > 0);
+      }
+
+      if (!linesToShow.length) {
+        rowsEl.innerHTML = '<div style="text-align:center; color:#20c997; padding:48px 0;">✓ 當日所選產線全程正常生產，無停滯紀錄</div>';
+        return;
+      }
+
+      linesToShow.forEach((lineName) => {
+        const segs = byLine[lineName] || [];
+        const totalDayMins = segs.reduce((acc, s) => acc + s.dayMins, 0);
+
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'tl-row';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'tl-line-name';
+        nameEl.textContent = lineName;
+
+        const trackEl = document.createElement('div');
+        trackEl.className = 'tl-track';
+
+        for (let h = 2; h < 24; h += 2) {
+          const gl = document.createElement('div');
+          gl.className = 'tl-gridline';
+          gl.style.left = `${(h / 24) * 100}%`;
+          trackEl.appendChild(gl);
+        }
+
+        if (elapsedPct > 0) {
+          const normalEl = document.createElement('div');
+          normalEl.className = 'tl-normal';
+          normalEl.style.width = `${elapsedPct}%`;
+          trackEl.appendChild(normalEl);
+        }
+
+        if (isToday) {
+          const nowLine = document.createElement('div');
+          nowLine.className = 'tl-now-line';
+          nowLine.style.left = `${elapsedPct}%`;
+          trackEl.appendChild(nowLine);
+        }
+
+        segs.forEach(({ row, clampedS, clampedE }) => {
+          const isUnmaintained = row.status !== '已維護' || !row.issue_type;
+          const typeLabel = isUnmaintained ? '未回報' : row.issue_type;
+          const leftPct = ((clampedS - dayStartMs) / 86400000) * 100;
+          const widthPct = ((clampedE - clampedS) / 86400000) * 100;
+
+          const segEl = document.createElement('div');
+          segEl.className = 'tl-seg';
+          segEl.style.left = `${leftPct}%`;
+          segEl.style.width = `${widthPct}%`;
+          segEl.style.backgroundColor = TYPE_COLORS[typeLabel] || '#8ab4f8';
+
+          segEl.addEventListener('mouseenter', (e) => showTimelineTooltip(e, row, typeLabel));
+          segEl.addEventListener('mousemove', moveTimelineTooltip);
+          segEl.addEventListener('mouseleave', hideTimelineTooltip);
+          segEl.addEventListener('click', () => {
+            hideTimelineTooltip();
+            openDetailModal(row);
+          });
+
+          trackEl.appendChild(segEl);
+        });
+
+        const sumEl = document.createElement('div');
+        sumEl.className = totalDayMins > 0 ? 'tl-mins-sum' : 'tl-mins-sum clean';
+        sumEl.textContent = totalDayMins > 0 ? `${totalDayMins}分` : '正常';
+
+        rowDiv.appendChild(nameEl);
+        rowDiv.appendChild(trackEl);
+        rowDiv.appendChild(sumEl);
+        rowsEl.appendChild(rowDiv);
+      });
+    }
+
+    function showTimelineTooltip(e, row, typeLabel) {
+      const startT = formatTaipeiTime(row.started_at);
+      const endT = row.is_ongoing ? '停滯中' : formatTaipeiTime(row.ended_at);
+      const mins = getEffectiveMinutes(row);
+      const detail = (row.issue_detail && row.issue_detail.trim()) ? escapeHtml(row.issue_detail.trim()) : '（無文字說明）';
+      const reporter = row.reporter_id ? escapeHtml(row.reporter_id) : '未回報';
+
+      timelineTooltip.innerHTML = `
+        <div class="tl-tip-head">
+          <span>${escapeHtml(row.line_name)}｜${startT} ~ ${endT}</span>
+          <span class="badge-type badge-${escapeHtml(typeLabel)}">${escapeHtml(typeLabel)}</span>
+        </div>
+        <div>停滯時間：<strong>${mins} 分鐘</strong> 回報人：${reporter}</div>
+        <div class="tl-tip-detail">說明：${detail}</div>
+        <div class="tl-tip-hint">點擊色塊查看完整內容</div>
+      `;
+      timelineTooltip.classList.add('show');
+      moveTimelineTooltip(e);
+    }
+
+    function moveTimelineTooltip(e) {
+      const pad = 14;
+      const tipW = timelineTooltip.offsetWidth || 240;
+      const tipH = timelineTooltip.offsetHeight || 110;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      if (x + tipW > window.innerWidth - 10) x = e.clientX - tipW - pad;
+      if (y + tipH > window.innerHeight - 10) y = e.clientY - tipH - pad;
+      timelineTooltip.style.left = `${Math.max(8, x)}px`;
+      timelineTooltip.style.top = `${Math.max(8, y)}px`;
+    }
+
+    function hideTimelineTooltip() {
+      timelineTooltip.classList.remove('show');
     }
 
     async function openPhotoModal(photoPath) {
