@@ -1920,6 +1920,7 @@
     let authSession = null;
     let currentEditingEvent = null;
     let formMode = 'report'; // 'report'（待回報）或 'split'（已回報分段新增狀況）
+    let formReturnView = 'ongoing'; // 'ongoing' | 'history' | 'analytics'
     let selectedIssueType = '機故';
     let isSubmitting = false;
     let lastAnalyticsRows = [];
@@ -2384,8 +2385,9 @@ pendingCountVal = rows.length;
       }
     }
 
-    function openMaintainForm(eventRow) {
+function openMaintainForm(eventRow) {
       formMode = 'report';
+      formReturnView = 'ongoing';
       currentEditingEvent = eventRow;
       showMsg('');
       selectIssueType('機故');
@@ -2416,8 +2418,9 @@ ongoingView.classList.add('hidden');
       maintainFormView.classList.remove('hidden');
     }
 
-    function openSplitForm(eventRow) {
+function openSplitForm(eventRow) {
       formMode = 'split';
+      formReturnView = 'ongoing';
       currentEditingEvent = eventRow;
       showMsg('');
       const defaultNext = eventRow.issue_type === '機故' ? '缺料' : '機故';
@@ -2451,17 +2454,26 @@ ongoingView.classList.add('hidden');
       maintainFormView.classList.remove('hidden');
     }
 
-    function openBackfillForm(eventRow) {
+function openBackfillForm(eventRow, returnView = 'history') {
       formMode = 'backfill';
+      formReturnView = returnView;
       currentEditingEvent = eventRow;
       showMsg('');
       selectIssueType('機故');
       issueDetailEl.value = '';
 
-      formModeTagEl.textContent = '事後補回報（送出後鎖定）';
+      const isOngoing = Boolean(eventRow.is_ongoing);
+      formModeTagEl.textContent = isOngoing ? '送出後鎖定，請確認內容' : '事後補回報（送出後鎖定）';
       typeGroupLabelEl.textContent = '異常類型';
       submitBtnEl.className = 'action-btn';
-      submitBtnEl.textContent = '確認送出補回報';
+      submitBtnEl.textContent = isOngoing ? '確認送出回報' : '確認送出補回報';
+
+      const minsBadge = isOngoing
+        ? `<span class="badge-mins live-mins" data-started-at="${escapeHtml(eventRow.started_at)}" data-prefix="累計 ">累計 ${getEffectiveMinutes(eventRow)} 分</span>`
+        : `<span class="badge-mins">累計 ${getEffectiveMinutes(eventRow)} 分</span>`;
+      const statusBadge = isOngoing
+        ? '<span class="badge-ongoing"><span class="live-dot"></span>停滯中</span>'
+        : '<span class="badge-ended">已復機（未回報）</span>';
 
       const summaryEl = document.getElementById('selectedEventSummary');
       summaryEl.className = 'selected-summary';
@@ -2469,9 +2481,9 @@ ongoingView.classList.add('hidden');
         <div class="event-top" style="margin-bottom:4px;">
           <div class="event-top-left">
             <span class="badge-line">${escapeHtml(eventRow.line_name)}</span>
-            <span class="badge-mins">累計 ${getEffectiveMinutes(eventRow)} 分</span>
+            ${minsBadge}
           </div>
-          <span class="badge-ended">已復機（未回報）</span>
+          ${statusBadge}
         </div>
         <div class="event-time" style="margin-bottom:0;">
           <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -2479,16 +2491,19 @@ ongoingView.classList.add('hidden');
         </div>
       `;
 
-ongoingView.classList.add('hidden');
+      ongoingView.classList.add('hidden');
       historyView.classList.add('hidden');
+      analyticsView.classList.add('hidden');
       maintainFormView.classList.remove('hidden');
     }
 
-function closeMaintainForm() {
+    function closeMaintainForm() {
       currentEditingEvent = null;
       showMsg('');
       maintainFormView.classList.add('hidden');
-      if (formMode === 'backfill') {
+      if (formReturnView === 'analytics') {
+        analyticsView.classList.remove('hidden');
+      } else if (formReturnView === 'history') {
         historyView.classList.remove('hidden');
       } else {
         ongoingView.classList.remove('hidden');
@@ -2634,20 +2649,39 @@ const updatedRows = await res.json();
         currentEditingEvent = null;
         maintainFormView.classList.add('hidden');
 
-        if (isBackfill) {
-          historyView.classList.remove('hidden');
+if (isBackfill) {
+          const backToTimeline = formReturnView === 'analytics';
+          if (backToTimeline) {
+            analyticsView.classList.remove('hidden');
+          } else {
+            historyView.classList.remove('hidden');
+          }
+
           if (!updatedRows.length) {
-            showMsg('此筆歷史紀錄稍早已被其他人員補回報完成！', 'err');
-            loadHistoryEvents();
+            showMsg('此筆紀錄稍早已被其他人員回報完成！', 'err');
+            if (backToTimeline) {
+              loadTimeline();
+              updatePendingBadge();
+              updateProcessingBadge();
+            } else {
+              loadHistoryEvents();
+            }
             return;
           }
-          showMsg(`✓ ${evt.line_name} 歷史紀錄補回報完成！`, 'ok');
+
+          showMsg(`✓ ${evt.line_name} 補回報完成！`, 'ok');
           setTimeout(() => requestAnimationFrame(triggerSuccessEffect), 60);
-          loadHistoryEvents();
-          return;
+          if (backToTimeline) {
+            loadTimeline();
+            updatePendingBadge();
+            updateProcessingBadge();
+          } else {
+            loadHistoryEvents();
+          }
+return;
         }
 
-ongoingView.classList.remove('hidden');
+        ongoingView.classList.remove('hidden');
         if (!updatedRows.length) {
           showMsg('此筆事件稍早已被其他人員回報完成！', 'err');
           loadPendingEvents();
@@ -3306,9 +3340,13 @@ if (!byLine[line]) byLine[line] = [];
           segEl.addEventListener('mouseenter', (e) => showTimelineTooltip(e, row, typeLabel));
           segEl.addEventListener('mousemove', moveTimelineTooltip);
           segEl.addEventListener('mouseleave', hideTimelineTooltip);
-          segEl.addEventListener('click', () => {
+segEl.addEventListener('click', () => {
             hideTimelineTooltip();
-            openDetailModal(row);
+            if (isUnmaintained) {
+              openBackfillForm(row, 'analytics');
+            } else {
+              openDetailModal(row);
+            }
           });
 
           trackEl.appendChild(segEl);
@@ -3332,6 +3370,10 @@ if (!byLine[line]) byLine[line] = [];
       const detail = (row.issue_detail && row.issue_detail.trim()) ? escapeHtml(row.issue_detail.trim()) : '（無文字說明）';
       const reporter = row.reporter_id ? escapeHtml(row.reporter_id) : '未回報';
 
+const tipHint = typeLabel === '未回報'
+        ? '<div class="tl-tip-hint" style="color:#ffd43b;">點擊色塊進行補回報</div>'
+        : '<div class="tl-tip-hint">點擊色塊查看完整內容</div>';
+
       timelineTooltip.innerHTML = `
         <div class="tl-tip-head">
           <span>${escapeHtml(row.line_name)}｜${startT} ~ ${endT}</span>
@@ -3339,7 +3381,7 @@ if (!byLine[line]) byLine[line] = [];
         </div>
         <div>停滯時間：<strong>${mins} 分鐘</strong> 回報人：${reporter}</div>
         <div class="tl-tip-detail">說明：${detail}</div>
-        <div class="tl-tip-hint">點擊色塊查看完整內容</div>
+        ${tipHint}
       `;
       timelineTooltip.classList.add('show');
       moveTimelineTooltip(e);
