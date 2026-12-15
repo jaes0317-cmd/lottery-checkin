@@ -2757,12 +2757,14 @@ function openMaintainForm(eventRow) {
       `;
 
 ongoingView.classList.add('hidden');
+      historyView.classList.add('hidden');
+      analyticsView.classList.add('hidden');
       maintainFormView.classList.remove('hidden');
     }
 
-function openSplitForm(eventRow) {
+function openSplitForm(eventRow, returnView = 'ongoing') {
       formMode = 'split';
-      formReturnView = 'ongoing';
+      formReturnView = returnView;
       currentEditingEvent = eventRow;
       showMsg('');
       selectIssueType('其它');
@@ -2788,10 +2790,12 @@ function openSplitForm(eventRow) {
           <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span>${escapeHtml(formatTimeRange(eventRow))}</span>
         </div>
-        <div class="split-notice">送出後將結算「${escapeHtml(eventRow.issue_type || '前段')}」時段歸入歷史紀錄，並從現在起改新狀況接續計時。</div>
+<div class="split-notice">送出後將結算「${escapeHtml(eventRow.issue_type || '前段')}」時段歸入歷史紀錄，並從現在起改新狀況接續計時。</div>
       `;
 
-ongoingView.classList.add('hidden');
+      ongoingView.classList.add('hidden');
+      historyView.classList.add('hidden');
+      analyticsView.classList.add('hidden');
       maintainFormView.classList.remove('hidden');
     }
 
@@ -2933,20 +2937,38 @@ function selectIssueType(type) {
             return;
           }
 
-          const result = await res.json();
+const result = await res.json();
+          const backToTimeline = formReturnView === 'analytics';
           currentEditingEvent = null;
           maintainFormView.classList.add('hidden');
-ongoingView.classList.remove('hidden');
 
-if (!result || !result.ok) {
+          if (backToTimeline) {
+            analyticsView.classList.remove('hidden');
+          } else {
+            ongoingView.classList.remove('hidden');
+          }
+
+          if (!result || !result.ok) {
             showMsg('此筆事件稍早已被切換或已復機結案！', 'err');
-            loadProcessingEvents();
+            if (backToTimeline) {
+              loadTimeline();
+              updatePendingBadge();
+              updateProcessingBadge();
+            } else {
+              loadProcessingEvents();
+            }
             return;
           }
 
-showMsg(`✓ ${evt.line_name} 已結算前段（${result.closed_type} ${result.closed_minutes} 分）並切換為「${selectedIssueType}」！`, 'ok');
+          showMsg(`✓ ${evt.line_name} 已結算前段（${result.closed_type} ${result.closed_minutes} 分）並切換為「${selectedIssueType}」！`, 'ok');
           setTimeout(() => requestAnimationFrame(triggerSuccessEffect), 60);
-          loadProcessingEvents();
+          if (backToTimeline) {
+            loadTimeline();
+            updatePendingBadge();
+            updateProcessingBadge();
+          } else {
+            loadProcessingEvents();
+          }
           return;
         }
 
@@ -3230,7 +3252,7 @@ const footer = document.createElement('div');
       }
     }
 
-    function openDetailModal(row) {
+function openDetailModal(row, returnView = 'ongoing') {
       const isUnmaintained = row.status !== '已維護' || !row.issue_type;
       const typeLabel = isUnmaintained ? '未回報' : row.issue_type;
       const maintainedTime = formatTaipeiTime(row.maintained_at || row.updated_at);
@@ -3268,6 +3290,18 @@ const footer = document.createElement('div');
         photoBtn.textContent = '查看現場照片';
         photoBtn.onclick = () => openPhotoModal(row.photo_path);
         actionsEl.appendChild(photoBtn);
+      }
+
+if (row.is_ongoing && !isUnmaintained) {
+        const splitBtn = document.createElement('button');
+        splitBtn.type = 'button';
+        splitBtn.className = 'action-btn btn-split';
+        splitBtn.textContent = '+ 新增狀況';
+        splitBtn.onclick = () => {
+          closeDetailModal();
+          openSplitForm(row, returnView);
+        };
+        actionsEl.appendChild(splitBtn);
       }
 
       const closeBtn = document.createElement('button');
@@ -3682,7 +3716,7 @@ segEl.addEventListener('click', () => {
             if (isUnmaintained) {
               openBackfillForm(row, 'analytics');
             } else {
-              openDetailModal(row);
+              openDetailModal(row, 'analytics');
             }
           });
 
@@ -3709,7 +3743,9 @@ segEl.addEventListener('click', () => {
 
 const tipHint = typeLabel === '未回報'
         ? '<div class="tl-tip-hint" style="color:#ffd43b;">點擊色塊進行補回報</div>'
-        : '<div class="tl-tip-hint">點擊色塊查看完整內容</div>';
+        : (row.is_ongoing
+          ? '<div class="tl-tip-hint" style="color:#ffd43b;">點擊色塊查看內容／新增狀況</div>'
+          : '<div class="tl-tip-hint">點擊色塊查看完整內容</div>');
 
       timelineTooltip.innerHTML = `
         <div class="tl-tip-head">
