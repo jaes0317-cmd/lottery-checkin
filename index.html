@@ -1607,6 +1607,348 @@
         gap: 10px;
       }
     }
+/* =========================================================
+       IRON MAN / J.A.R.V.I.S. HUD 戰情室主題覆蓋樣式
+       ========================================================= */
+    body {
+      background-color: #020810;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, #071c2e 0%, #020810 75%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+    }
+
+    .fog-1 {
+      width: 820px; height: 820px;
+      margin-top: -410px; margin-left: -410px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px dashed rgba(0, 240, 255, 0.16);
+      box-shadow: inset 0 0 80px rgba(0, 240, 255, 0.06);
+      animation: hudSpinCW 55s linear infinite;
+    }
+    .fog-2 {
+      width: 640px; height: 640px;
+      margin-top: -320px; margin-left: -320px;
+      border-radius: 50%;
+      background: transparent;
+      border: 2px solid transparent;
+      border-top-color: rgba(0, 240, 255, 0.24);
+      border-bottom-color: rgba(0, 175, 255, 0.18);
+      animation: hudSpinCCW 32s linear infinite;
+    }
+    .fog-3 {
+      width: 960px; height: 420px;
+      margin-top: -210px; margin-left: -480px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.14) 0%, rgba(0, 160, 255, 0.04) 45%, transparent 72%);
+      animation: none;
+      opacity: 0.9;
+    }
+    @keyframes hudSpinCW {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes hudSpinCCW {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
+
+    .card {
+      background-color: rgba(4, 15, 26, 0.84);
+      background-image:
+        linear-gradient(#00f0ff, #00f0ff), linear-gradient(#00f0ff, #00f0ff),
+        linear-gradient(#00f0ff, #00f0ff), linear-gradient(#00f0ff, #00f0ff),
+        linear-gradient(#00f0ff, #00f0ff), linear-gradient(#00f0ff, #00f0ff),
+        linear-gradient(#00f0ff, #00f0ff), linear-gradient(#00f0ff, #00f0ff),
+        repeating-linear-gradient(0deg, rgba(0, 240, 255, 0.025) 0px, rgba(0, 240, 255, 0.025) 1px, transparent 1px, transparent 4px);
+      background-position:
+        top left, top left,
+        top right, top right,
+        bottom left, bottom left,
+        bottom right, bottom right,
+        center;
+      background-size:
+        18px 2px, 2px 18px,
+        18px 2px, 2px 18px,
+        18px 2px, 2px 18px,
+        18px 2px, 2px 18px,
+        100% 100%;
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+      border: 1px solid rgba(0, 240, 255, 0.34);
+      border-radius: 4px;
+      box-shadow:
+        inset 0 0 28px rgba(0, 240, 255, 0.08),
+        0 0 42px rgba(0, 200, 255, 0.16),
+        0 18px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .brand-header {
+      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+    }
+    .brand-header::after {
+      content: "SYS.ONLINE // TW1-HUD";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: rgba(0, 240, 255, 0.72);
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.45);
+    }
+    .brand-text {
+      color: #e6fbff;
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.48);
+    }
+
+    .login-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.22) 0%, rgba(0, 120, 200, 0.08) 65%, transparent 100%);
+      border: 2px solid rgba(0, 240, 255, 0.75);
+      box-shadow:
+        0 0 24px rgba(0, 240, 255, 0.45),
+        inset 0 0 18px rgba(0, 240, 255, 0.35);
+    }
+    .login-badge::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(0, 240, 255, 0.65);
+      animation: hudSpinCW 12s linear infinite;
+      pointer-events: none;
+    }
+    .login-badge.scanning::before {
+      animation-duration: 2.2s;
+    }
+
+    .user-bar {
+      background: rgba(0, 240, 255, 0.05);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 4px;
+    }
+    .user-bar strong {
+      color: #00f0ff;
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.45);
+    }
+    .tabs,
+    .ongoing-sub-tabs,
+    .sub-tabs {
+      background: rgba(2, 12, 22, 0.75);
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      border-radius: 4px;
+    }
+    .tab-btn,
+    .ongoing-sub-btn,
+    .sub-tab-btn {
+      border-radius: 3px;
+      letter-spacing: 0.6px;
+    }
+    .tab-btn.active {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: rgba(0, 240, 255, 0.7);
+      color: #ffffff;
+      box-shadow: inset 0 0 14px rgba(0, 240, 255, 0.22), 0 0 12px rgba(0, 240, 255, 0.18);
+    }
+    .tab-btn.active.red-tab,
+    .ongoing-sub-btn.active.red-sub {
+      background: rgba(255, 77, 46, 0.2);
+      border-color: rgba(255, 95, 64, 0.8);
+      box-shadow: inset 0 0 14px rgba(255, 77, 46, 0.24), 0 0 12px rgba(255, 77, 46, 0.18);
+    }
+    .ongoing-sub-btn.active.amber-sub {
+      background: rgba(255, 179, 0, 0.18);
+      border-color: rgba(255, 196, 0, 0.8);
+      box-shadow: inset 0 0 12px rgba(255, 179, 0, 0.22);
+    }
+    .tab-btn.active.green-tab {
+      background: rgba(0, 230, 175, 0.16);
+      border-color: rgba(0, 230, 175, 0.7);
+    }
+    .tab-btn.active.purple-tab,
+    .sub-tab-btn.active {
+      background: rgba(0, 200, 255, 0.22);
+      border-color: rgba(0, 240, 255, 0.75);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      background-color: rgba(3, 18, 32, 0.86);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      border-radius: 4px;
+      color: #e6fbff;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="date"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #00f0ff;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.38), inset 0 0 8px rgba(0, 240, 255, 0.12);
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.3), rgba(0, 120, 220, 0.45));
+      border: 1px solid #00f0ff;
+      border-radius: 4px;
+      color: #e6fbff;
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25), inset 0 0 12px rgba(0, 240, 255, 0.16);
+    }
+    .action-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(0, 230, 255, 0.45), rgba(0, 145, 240, 0.6));
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.42);
+    }
+    .action-btn.btn-split {
+      background: linear-gradient(135deg, rgba(255, 179, 0, 0.32), rgba(230, 115, 0, 0.48));
+      border-color: #ffc400;
+      box-shadow: 0 0 18px rgba(255, 179, 0, 0.28);
+    }
+    .refresh-btn,
+    .day-nav-btn,
+    .back-btn,
+    .type-btn {
+      background: rgba(0, 240, 255, 0.06);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 4px;
+      color: #b8e8f5;
+    }
+    .refresh-btn:hover,
+    .day-nav-btn:hover,
+    .back-btn:hover {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: #00f0ff;
+      color: #ffffff;
+    }
+    .excel-btn {
+      border-radius: 4px;
+      border: 1px solid rgba(0, 230, 175, 0.65);
+      background: rgba(0, 230, 175, 0.14);
+      color: #63ffda;
+    }
+
+    .event-item {
+      height: 112px;
+      border-radius: 4px;
+      background-color: rgba(5, 22, 38, 0.72);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-left: 3px solid rgba(0, 240, 255, 0.65);
+      box-shadow: inset 0 0 16px rgba(0, 240, 255, 0.04);
+    }
+    .event-item:hover {
+      border-color: rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.16), inset 0 0 18px rgba(0, 240, 255, 0.08);
+    }
+    .event-item.ongoing {
+      background-color: rgba(42, 10, 12, 0.62);
+      border-color: rgba(255, 77, 46, 0.42);
+      border-left: 3px solid #ff4d2e;
+      box-shadow: inset 0 0 18px rgba(255, 77, 46, 0.08);
+    }
+    .event-item.processing {
+      background-color: rgba(38, 26, 6, 0.6);
+      border-color: rgba(255, 179, 0, 0.42);
+      border-left: 3px solid #ffb300;
+      box-shadow: inset 0 0 18px rgba(255, 179, 0, 0.07);
+    }
+    .maintain-btn {
+      border-radius: 3px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      color: #e6fbff;
+    }
+    .maintain-btn:hover {
+      background: rgba(0, 240, 255, 0.28);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+    }
+
+    .badge-line,
+    .badge-mins,
+    .count-pill,
+    .kpi-value,
+    .tl-line-name,
+    .tl-mins-sum,
+    .tl-axis {
+      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    }
+    .badge-line {
+      background: rgba(0, 240, 255, 0.14);
+      color: #66f7ff;
+      border-color: rgba(0, 240, 255, 0.5);
+      border-radius: 3px;
+    }
+    .badge-mins {
+      border-radius: 3px;
+    }
+    .kpi-card,
+    .chart-box,
+    .timeline-box,
+    .selected-summary,
+    .login-hint-box {
+      background: rgba(4, 20, 35, 0.72);
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      border-radius: 4px;
+    }
+    .kpi-value {
+      text-shadow: 0 0 12px currentColor;
+    }
+
+    .tl-track {
+      background: rgba(0, 18, 32, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.18);
+      border-radius: 2px;
+    }
+    .tl-normal {
+      background: linear-gradient(90deg, rgba(0, 230, 175, 0.22), rgba(0, 240, 255, 0.26));
+    }
+.modal-detail-box,
+    .timeline-tooltip {
+      background: rgba(4, 16, 28, 0.96);
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      border-radius: 4px;
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.22), 0 18px 46px rgba(0, 0, 0, 0.85);
+    }
+
+    .type-btn.active {
+      border-width: 1.5px;
+      box-shadow: 0 0 12px currentColor, inset 0 0 10px rgba(255, 255, 255, 0.12);
+    }
+
+    .backfill-btn,
+    .view-detail-btn,
+    .split-btn {
+      border-radius: 3px;
+    }
+    .backfill-btn {
+      background: rgba(0, 240, 255, 0.14);
+      color: #66f7ff;
+      border-color: rgba(0, 240, 255, 0.55);
+    }
+    .backfill-btn:hover {
+      background: rgba(0, 240, 255, 0.3);
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .brand-header::after {
+        display: none;
+      }
+      .fog-1 { width: 420px; height: 420px; margin-top: -210px; margin-left: -210px; }
+      .fog-2 { width: 320px; height: 320px; margin-top: -160px; margin-left: -160px; }
+    }
   </style>
 </head>
 <body>
@@ -1653,7 +1995,7 @@
 
       <div class="login-hint-box">
         <strong>使用說明：</strong><br>
-        • 僅限 TW1 授權人員使用。<br>
+        • 僅限 TW1 SMT 授權人員使用。<br>
         • 系統將自動帶入停滯產線，請點選並回報原因。<br>
         • 如需申請帳號或重設密碼，請聯繫下方窗口。
       </div>
@@ -1721,13 +2063,13 @@
 
         <div class="form-group">
           <label class="form-label" id="typeGroupLabel">異常類型</label>
-          <div class="type-grid">
-            <button type="button" class="type-btn active" data-type="機故" onclick="selectIssueType('機故')">機故</button>
+<div class="type-grid">
+            <button type="button" class="type-btn active" data-type="其它" onclick="selectIssueType('其它')">其它</button>
+            <button type="button" class="type-btn" data-type="機故" onclick="selectIssueType('機故')">機故</button>
             <button type="button" class="type-btn" data-type="換線" onclick="selectIssueType('換線')">換線</button>
             <button type="button" class="type-btn" data-type="缺料" onclick="selectIssueType('缺料')">缺料</button>
             <button type="button" class="type-btn" data-type="保養" onclick="selectIssueType('保養')">保養</button>
             <button type="button" class="type-btn" data-type="改拋料" onclick="selectIssueType('改拋料')">改拋料</button>
-            <button type="button" class="type-btn" data-type="其它" onclick="selectIssueType('其它')">其它</button>
           </div>
         </div>
 
@@ -1919,9 +2261,9 @@
 
     let authSession = null;
     let currentEditingEvent = null;
-    let formMode = 'report'; // 'report'（待回報）或 'split'（已回報分段新增狀況）
+let formMode = 'report'; // 'report'（待回報）或 'split'（已回報分段新增狀況）
     let formReturnView = 'ongoing'; // 'ongoing' | 'history' | 'analytics'
-    let selectedIssueType = '機故';
+    let selectedIssueType = '其它';
     let isSubmitting = false;
     let lastAnalyticsRows = [];
     let lineChartInstance = null;
@@ -2390,7 +2732,7 @@ function openMaintainForm(eventRow) {
       formReturnView = 'ongoing';
       currentEditingEvent = eventRow;
       showMsg('');
-      selectIssueType('機故');
+      selectIssueType('其它');
       issueDetailEl.value = '';
 
       formModeTagEl.textContent = '送出後鎖定，請確認內容';
@@ -2423,8 +2765,7 @@ function openSplitForm(eventRow) {
       formReturnView = 'ongoing';
       currentEditingEvent = eventRow;
       showMsg('');
-      const defaultNext = eventRow.issue_type === '機故' ? '缺料' : '機故';
-      selectIssueType(defaultNext);
+      selectIssueType('其它');
       issueDetailEl.value = '';
 
       formModeTagEl.textContent = '結算前段並開始新狀況';
@@ -2459,7 +2800,7 @@ function openBackfillForm(eventRow, returnView = 'history') {
       formReturnView = returnView;
       currentEditingEvent = eventRow;
       showMsg('');
-      selectIssueType('機故');
+      selectIssueType('其它');
       issueDetailEl.value = '';
 
       const isOngoing = Boolean(eventRow.is_ongoing);
@@ -2597,17 +2938,15 @@ function selectIssueType(type) {
           maintainFormView.classList.add('hidden');
 ongoingView.classList.remove('hidden');
 
-          if (!result || !result.ok) {
+if (!result || !result.ok) {
             showMsg('此筆事件稍早已被切換或已復機結案！', 'err');
             loadProcessingEvents();
-            updateProcessingBadge();
             return;
           }
 
-          showMsg(`✓ ${evt.line_name} 已結算前段（${result.closed_type} ${result.closed_minutes} 分）並切換為「${selectedIssueType}」！`, 'ok');
+showMsg(`✓ ${evt.line_name} 已結算前段（${result.closed_type} ${result.closed_minutes} 分）並切換為「${selectedIssueType}」！`, 'ok');
           setTimeout(() => requestAnimationFrame(triggerSuccessEffect), 60);
           loadProcessingEvents();
-          updateProcessingBadge();
           return;
         }
 
@@ -2681,11 +3020,10 @@ if (isBackfill) {
 return;
         }
 
-        ongoingView.classList.remove('hidden');
+ongoingView.classList.remove('hidden');
         if (!updatedRows.length) {
           showMsg('此筆事件稍早已被其他人員回報完成！', 'err');
           loadPendingEvents();
-          updateProcessingBadge();
           return;
         }
 
@@ -2696,7 +3034,6 @@ return;
         showMsg(doneText, 'ok');
         setTimeout(() => requestAnimationFrame(triggerSuccessEffect), 60);
         loadPendingEvents();
-        updateProcessingBadge();
       } catch (err) {
         showMsg(err.name === 'AbortError' ? '連線逾時，請稍候再試！' : '網路不穩，請再試一次！', 'err');
 } finally {
