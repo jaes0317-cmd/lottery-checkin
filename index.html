@@ -2194,6 +2194,348 @@
       color: #9aa5b4;
       white-space: nowrap;
     }
+/* =========================================================
+       雙框平行 HUD 展開系統（24H 時間軸 ↔ 生產圖表）
+       ========================================================= */
+.hud-stage {
+      --prod-w: clamp(460px, calc(100vw - 1034px), 620px);
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 100%;
+    }
+.hud-stage #mainCard {
+      flex-shrink: 0;
+    }
+
+    .prod-card {
+      position: relative;
+      z-index: 1;
+      width: 0;
+      min-width: 0;
+      height: 720px;
+      margin-left: 0;
+      padding: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background-color: rgba(4, 15, 26, 0.94);
+      background-image:
+        linear-gradient(#00f0ff, #00f0ff), linear-gradient(#00f0ff, #00f0ff),
+        linear-gradient(#00f0ff, #00f0ff), linear-gradient(#00f0ff, #00f0ff),
+        linear-gradient(#00f0ff, #00f0ff), linear-gradient(#00f0ff, #00f0ff),
+        linear-gradient(#00f0ff, #00f0ff), linear-gradient(#00f0ff, #00f0ff),
+        repeating-linear-gradient(0deg, rgba(0, 240, 255, 0.025) 0px, rgba(0, 240, 255, 0.025) 1px, transparent 1px, transparent 4px);
+      background-position:
+        top left, top left,
+        top right, top right,
+        bottom left, bottom left,
+        bottom right, bottom right,
+        center;
+      background-size:
+        18px 2px, 2px 18px,
+        18px 2px, 2px 18px,
+        18px 2px, 2px 18px,
+        18px 2px, 2px 18px,
+        100% 100%;
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+      border: 0 solid rgba(0, 240, 255, 0.34);
+      border-radius: 4px;
+      box-shadow:
+        inset 0 0 28px rgba(0, 240, 255, 0.08),
+        0 0 42px rgba(0, 200, 255, 0.16),
+        0 18px 50px rgba(0, 0, 0, 0.8);
+transform: translate3d(38px, 0, 0);
+      transition:
+        width 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        margin-left 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.65s ease,
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .prod-card-inner {
+      width: var(--prod-w);
+      height: 100%;
+      padding: 18px 20px 14px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .hud-stage.split-open .prod-card {
+      width: var(--prod-w);
+      flex-shrink: 0;
+      margin-left: 14px;
+      border-width: 1px;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+    .diff-sub {
+      font-size: 10.5px;
+      line-height: 1.2;
+      margin-top: 2px;
+      opacity: 0.92;
+    }
+    .diff-pos { color: #20c997; }
+    .diff-neg { color: #ff6b6b; }
+    .diff-zero { color: #8892a0; }
+
+    .prod-toggle-btn {
+      padding: 6px 11px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      background: rgba(0, 240, 255, 0.14);
+      color: #66f7ff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .prod-toggle-btn:hover {
+      background: rgba(0, 240, 255, 0.28);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+    }
+    .prod-toggle-btn.active {
+      background: rgba(0, 240, 255, 0.32);
+      border-color: #00f0ff;
+      color: #ffffff;
+      box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.3), 0 0 14px rgba(0, 240, 255, 0.38);
+    }
+
+    .prod-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    .prod-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .prod-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e6fbff;
+      letter-spacing: 1.2px;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+      white-space: nowrap;
+    }
+    .prod-date-badge {
+      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: #66f7ff;
+      white-space: nowrap;
+    }
+    .prod-close-btn {
+      background: rgba(255, 107, 107, 0.14);
+      color: #ff8787;
+      border: 1px solid rgba(255, 107, 107, 0.38);
+      border-radius: 4px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s;
+    }
+    .prod-close-btn:hover {
+      background: rgba(255, 107, 107, 0.28);
+      color: #ffffff;
+    }
+
+    .prod-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .prod-kpi-card {
+      background: rgba(4, 20, 35, 0.78);
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+    .prod-kpi-label {
+      font-size: 11px;
+      color: #9aa5b4;
+      margin-bottom: 3px;
+      white-space: nowrap;
+    }
+    .prod-kpi-val {
+      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #e6fbff;
+      text-shadow: 0 0 10px currentColor;
+      white-space: nowrap;
+    }
+
+    .prod-chart-box {
+      height: 195px;
+      flex-shrink: 0;
+      background: rgba(4, 20, 35, 0.72);
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+    .prod-chart-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .prod-table-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: auto;
+      background: rgba(4, 20, 35, 0.72);
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      border-radius: 4px;
+    }
+    .prod-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .prod-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #061c30;
+      color: #66f7ff;
+      font-weight: 600;
+      padding: 7px 6px;
+      text-align: right;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+      white-space: nowrap;
+    }
+    .prod-table thead th:first-child,
+    .prod-table tbody td:first-child {
+      text-align: left;
+      padding-left: 10px;
+    }
+    .prod-table tbody td {
+      padding: 6px 6px;
+      text-align: right;
+      color: #d8e6f2;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+      white-space: nowrap;
+      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    }
+    .prod-table tbody tr:hover {
+      background: rgba(0, 240, 255, 0.09);
+    }
+    .rate-good { color: #20c997 !important; font-weight: 700; }
+    .rate-warn { color: #ffd43b !important; font-weight: 700; }
+    .rate-bad  { color: #ff6b6b !important; font-weight: 700; }
+
+    .prod-empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #8892a0;
+      font-size: 13.5px;
+      line-height: 1.7;
+      padding: 24px;
+      background: rgba(4, 20, 35, 0.55);
+      border: 1px dashed rgba(0, 240, 255, 0.25);
+      border-radius: 4px;
+    }
+    .prod-empty-state strong {
+      color: #66f7ff;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+/* 生產圖表展開時的玻璃掃光特效 */
+    .prod-card::after {
+      content: "";
+      position: absolute;
+      top: -10%;
+      bottom: -10%;
+      left: 0;
+      width: 55%;
+      z-index: 5;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.03) 25%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(0, 240, 255, 0.11) 62%,
+        transparent 100%
+      );
+      will-change: transform, opacity;
+      transform: translate3d(-160%, 0, 0) skewX(-22deg);
+      opacity: 0;
+    }
+.hud-stage.split-open .prod-card::after {
+      animation: glassSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
+    .light-grid {
+      display: inline-grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 2px 8px;
+      text-align: right;
+      line-height: 1.25;
+      font-size: 11px;
+    }
+    .lg-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .lg-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .lg-g { color: #20c997; font-weight: 700; }
+    .lg-y { color: #ffd43b; }
+    .lg-r { color: #ff6b6b; }
+    .lg-k { color: #9aa5b4; }
+@media (max-width: 1520px) and (min-width: 769px) {
+      .hud-stage.split-open {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2202,7 +2544,7 @@
     <div class="fog-blob fog-2"></div>
     <div class="fog-blob fog-3"></div>
   </div>
-
+<div class="hud-stage" id="hudStage">
   <div class="card" id="mainCard">
     <div class="brand-header">
       <span class="brand-text">TW1 SMT 生產線停滯回報</span>
@@ -2410,7 +2752,11 @@
               <input type="checkbox" id="timelineOnlyIdle" onchange="renderTimeline()">
               只看有停滯
             </label>
-            <button type="button" class="refresh-btn" style="margin-left:auto;" onclick="loadTimeline()">
+<button type="button" id="toggleProdBtn" class="prod-toggle-btn" style="margin-left:auto;" onclick="toggleProdPanel()">
+              <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              生產圖表
+            </button>
+            <button type="button" class="refresh-btn" onclick="loadTimeline()">
               <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               更新
             </button>
@@ -2480,7 +2826,66 @@
       系統聯繫窗口：<a href="mailto:james.zc.hsu@deltaww.com">james.zc.hsu@deltaww.com</a>
     </div>
   </div>
+<div class="prod-card desktop-only" id="prodCard">
+<div class="prod-card-inner">
+      <div class="prod-header">
+        <div class="prod-title-wrap">
+          <span class="prod-title">生產績效數據</span>
+          <span class="prod-date-badge" id="prodDateBadge">-</span>
+        </div>
+        <button type="button" class="prod-close-btn" onclick="closeProdPanel()">✕ 關閉</button>
+      </div>
 
+      <div id="prodEmptyState" class="prod-empty-state hidden"></div>
+
+<div id="prodContentWrap" style="flex:1; min-height:0; display:flex; flex-direction:column;">
+        <div class="prod-kpi-grid">
+          <div class="prod-kpi-card">
+            <div class="prod-kpi-label">平均綠燈</div>
+            <div class="prod-kpi-val" id="prodKpiOee" style="color:#20c997;">-</div>
+          </div>
+          <div class="prod-kpi-card">
+            <div class="prod-kpi-label">平均達成率</div>
+            <div class="prod-kpi-val" id="prodKpiAch" style="color:#00f0ff;">-</div>
+          </div>
+          <div class="prod-kpi-card">
+            <div class="prod-kpi-label">總換線次數</div>
+            <div class="prod-kpi-val" id="prodKpiChangeover" style="color:#ffd43b;">-</div>
+          </div>
+          <div class="prod-kpi-card">
+            <div class="prod-kpi-label">總實際數</div>
+            <div class="prod-kpi-val" id="prodKpiQty" style="color:#e6fbff;">-</div>
+          </div>
+        </div>
+
+        <div class="prod-chart-box">
+          <div class="chart-title" style="margin-bottom:6px;">各產線燈號分佈與達成率（%）</div>
+          <div class="prod-chart-wrap">
+            <canvas id="prodMetricsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="prod-table-wrap">
+          <table class="prod-table">
+            <thead>
+              <tr>
+                <th>生產線</th>
+                <th>目標數</th>
+                <th>實際數</th>
+                <th>目標點數</th>
+                <th>實際點數</th>
+                <th>達成率</th>
+                <th>OEE 燈號</th>
+                <th>換線</th>
+              </tr>
+            </thead>
+<tbody id="prodTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
   <div id="detailModal" class="modal-overlay" onclick="if(event.target === this) closeDetailModal()">
     <div class="modal-detail-box">
       <div class="modal-detail-title" id="detailModalHeader"></div>
@@ -2818,7 +3223,8 @@ addLineOptions(ongoingLineFilter);
       }
     }
 
-    function doLogout(reason = '') {
+function doLogout(reason = '') {
+      closeProdPanel();
       authSession = null;
       currentEditingEvent = null;
       localStorage.removeItem(STORAGE_KEY);
@@ -2901,9 +3307,10 @@ async function preloadAppData() {
       ongoingLiveDot.classList.toggle('hidden', total === 0);
     }
 
-    function switchTab(tab) {
+function switchTab(tab) {
       showMsg('');
       setActiveTabUI(tab);
+      if (tab !== 'analytics') closeProdPanel();
 
       if (tab === 'ongoing') loadCurrentOngoingList();
       else if (tab === 'history') loadHistoryEvents();
@@ -2955,9 +3362,10 @@ async function updatePendingBadge() {
       } catch {}
     }
 
-    async function loadPendingEvents(opts = {}) {
+async function loadPendingEvents(opts = {}) {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('pendingList');
+      const prevScroll = listEl.scrollTop;
       if (!opts.silent) {
         listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:36px 0;">載入待回報清單中...</div>';
       }
@@ -3010,13 +3418,16 @@ pendingCountVal = rows.length;
           btn.type = 'button';
           btn.className = 'maintain-btn';
           btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>回報停滯原因';
-          btn.onclick = () => openMaintainForm(row);
+btn.onclick = () => openMaintainForm(row);
           item.appendChild(btn);
 
           listEl.appendChild(item);
         });
+        if (opts.silent) listEl.scrollTop = prevScroll;
       } catch {
-        listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#ff6b6b; padding:36px 0;">載入失敗，請點右上角重新整理</div>';
+        if (!opts.silent) {
+          listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#ff6b6b; padding:36px 0;">載入失敗，請點右上角重新整理</div>';
+        }
       }
     }
 
@@ -3390,10 +3801,13 @@ ongoingView.classList.remove('hidden');
       }
     }
 
-    async function loadProcessingEvents() {
+async function loadProcessingEvents(opts = {}) {
       if (!(await ensureValidToken())) return;
       const listEl = document.getElementById('processingList');
-      listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:36px 0;">載入已回報清單...</div>';
+      const prevScroll = listEl.scrollTop;
+      if (!opts.silent) {
+        listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:36px 0;">載入已回報清單...</div>';
+      }
 
 const filterLine = ongoingLineFilter.value;
       let url = `${SUPABASE_URL}/rest/v1/line_idle_events?is_ongoing=eq.true&status=eq.${encodeURIComponent('已維護')}&order=started_at.asc&limit=50`;
@@ -3411,8 +3825,8 @@ const filterLine = ongoingLineFilter.value;
 processingCountVal = rows.length;
         processingCountPill.textContent = rows.length;
         processingCountPill.classList.toggle('zero', rows.length === 0);
-        updateOngoingTotalBadge();
-        updatePendingBadge();
+updateOngoingTotalBadge();
+        if (!opts.silent) updatePendingBadge();
         if (!rows.length) {
           listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#8892a0; padding:40px 0;">目前沒有已回報的停滯事件</div>';
           return;
@@ -3471,13 +3885,16 @@ processingCountVal = rows.length;
           };
           btnGroup.appendChild(sBtn);
 
-          footer.appendChild(btnGroup);
+footer.appendChild(btnGroup);
           item.appendChild(body);
           item.appendChild(footer);
           listEl.appendChild(item);
         });
+        if (opts.silent) listEl.scrollTop = prevScroll;
       } catch {
-        listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#ff6b6b; padding:36px 0;">載入失敗，請點右上角重新整理</div>';
+        if (!opts.silent) {
+          listEl.innerHTML = '<div class="list-empty-msg" style="text-align:center; color:#ff6b6b; padding:36px 0;">載入失敗，請點右上角重新整理</div>';
+        }
       }
     }
 
@@ -3711,7 +4128,14 @@ document.getElementById('kpiMinutes').textContent = `${totalMinutes} 分`;
         return;
       }
 
-      if (lineChartInstance) lineChartInstance.destroy();
+if (lineChartInstance) lineChartInstance.destroy();
+
+      if (!Chart.Tooltip.positioners.fixedTop) {
+        Chart.Tooltip.positioners.fixedTop = function(items) {
+          if (!items.length) return false;
+          return { x: items[0].element.x, y: 14 };
+        };
+      }
 
       const barLabels = sortedLines.slice(0, 12).map((x) => x[0]);
       const barData = sortedLines.slice(0, 12).map((x) => x[1]);
@@ -3732,8 +4156,12 @@ document.getElementById('kpiMinutes').textContent = `${totalMinutes} 分`;
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
+plugins: {
+            legend: { display: false },
+            tooltip: {
+              position: 'fixedTop',
+              yAlign: 'top'
+            }
           },
           scales: {
             x: { ticks: { color: '#c0c8d4' }, grid: { color: 'rgba(255,255,255,0.06)' } },
@@ -3932,7 +4360,8 @@ function exportAnalyticsExcel() {
       document.getElementById('analyticsOverviewPanel').classList.toggle('hidden', isTimeline);
       document.getElementById('analyticsTimelinePanel').classList.toggle('hidden', !isTimeline);
 
-      hideTimelineTooltip();
+hideTimelineTooltip();
+      if (!isTimeline) closeProdPanel();
       showMsg('');
       if (isTimeline) loadTimeline();
       else loadAnalytics();
@@ -3963,12 +4392,17 @@ function exportAnalyticsExcel() {
       loadTimeline();
     }
 
-    async function loadTimeline() {
+async function loadTimeline(opts = {}) {
       if (!(await ensureValidToken())) return;
+      if (isProdPanelOpen && !opts.silent) loadProdMetrics();
       const dateStr = timelineDateInput.value || getTaipeiDateStr(0);
       const filterLine = timelineLineFilter.value;
       const rowsEl = document.getElementById('timelineRows');
-      rowsEl.innerHTML = '<div style="text-align:center; color:#8892a0; padding:48px 0;">載入產線時間軸中...</div>';
+      const prevScroll = rowsEl.scrollTop;
+
+      if (!opts.silent) {
+        rowsEl.innerHTML = '<div style="text-align:center; color:#8892a0; padding:48px 0;">載入產線時間軸中...</div>';
+      }
 
       const dayStartIso = `${dateStr}T00:00:00+08:00`;
       const nextDayIso = `${shiftDateStr(dateStr, 1)}T00:00:00+08:00`;
@@ -3984,20 +4418,26 @@ function exportAnalyticsExcel() {
           }
         });
         if (!res.ok) throw new Error(res.status);
-lastTimelineRows = await res.json();
+        lastTimelineRows = await res.json();
+        hideTimelineTooltip();
         renderTimeline();
-        showMsg(
-          lastTimelineRows.length
-            ? `已載入 ${dateStr} 產線稼動時間軸（共 ${lastTimelineRows.length} 筆停滯紀錄）`
-            : `${dateStr} 無數據`,
-          lastTimelineRows.length ? 'ok' : ''
-        );
+        if (opts.silent) {
+          rowsEl.scrollTop = prevScroll;
+        } else {
+          showMsg(
+            lastTimelineRows.length
+              ? `已載入 ${dateStr} 產線稼動時間軸（共 ${lastTimelineRows.length} 筆停滯紀錄）`
+              : `${dateStr} 無數據`,
+            lastTimelineRows.length ? 'ok' : ''
+          );
+        }
       } catch {
-        rowsEl.innerHTML = '<div style="text-align:center; color:#ff6b6b; padding:48px 0;">載入失敗，請點右上角更新</div>';
-        showMsg('時間軸載入失敗，請稍候重試！', 'err');
+        if (!opts.silent) {
+          rowsEl.innerHTML = '<div style="text-align:center; color:#ff6b6b; padding:48px 0;">載入失敗，請點右上角更新</div>';
+          showMsg('時間軸載入失敗，請稍候重試！', 'err');
+        }
       }
     }
-
     function renderTimeline() {
       const dateStr = timelineDateInput.value || getTaipeiDateStr(0);
       const filterLine = timelineLineFilter.value;
@@ -4191,7 +4631,277 @@ const tipHint = typeLabel === '未回報'
         showMsg('無法讀取照片，請稍候再試！', 'err');
       }
     }
+let isProdPanelOpen = false;
+    let prodChartInstance = null;
 
+    function toggleProdPanel() {
+      if (isProdPanelOpen) {
+        closeProdPanel();
+      } else {
+        isProdPanelOpen = true;
+        document.getElementById('hudStage').classList.add('split-open');
+        const btn = document.getElementById('toggleProdBtn');
+        if (btn) btn.classList.add('active');
+        loadProdMetrics();
+      }
+    }
+
+    function closeProdPanel() {
+      if (!isProdPanelOpen) return;
+      isProdPanelOpen = false;
+      const stage = document.getElementById('hudStage');
+      if (stage) stage.classList.remove('split-open');
+      const btn = document.getElementById('toggleProdBtn');
+      if (btn) btn.classList.remove('active');
+    }
+
+    function sortLineNameNatural(a, b) {
+      const parse = (s) => {
+        const m = String(s || '').toUpperCase().match(/^([A-Z]+)(\d+)$/);
+        return m ? [m[1], Number(m[2])] : [String(s || ''), 9999];
+      };
+      const [pa, na] = parse(a);
+      const [pb, nb] = parse(b);
+      if (pa !== pb) return pa.localeCompare(pb);
+      return na - nb;
+    }
+
+    function formatIntOrDash(val) {
+      if (val === null || val === undefined || val === '' || Number.isNaN(Number(val))) return '-';
+      return Math.round(Number(val)).toLocaleString('en-US');
+    }
+function formatDiffHtml(actual, target) {
+      if (
+        actual === null || actual === undefined || actual === '' || Number.isNaN(Number(actual)) ||
+        target === null || target === undefined || target === '' || Number.isNaN(Number(target))
+      ) return '';
+      const diff = Math.round(Number(actual) - Number(target));
+      if (diff > 0) return `<div class="diff-sub diff-pos">+${diff.toLocaleString('en-US')}</div>`;
+      if (diff < 0) return `<div class="diff-sub diff-neg">${diff.toLocaleString('en-US')}</div>`;
+      return `<div class="diff-sub diff-zero">0</div>`;
+    }
+function formatPctOrDash(val) {
+      if (val === null || val === undefined || val === '' || Number.isNaN(Number(val))) return '-';
+      const num = Number(val);
+      return `${Number.isInteger(num) ? num : num.toFixed(1)}%`;
+    }
+
+    function formatLightsHtml(r) {
+      const fmt = (v) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)))
+        ? '-'
+        : `${Number.isInteger(Number(v)) ? Number(v) : Number(v).toFixed(1)}%`;
+      return `
+        <div class="light-grid">
+          <span class="lg-item lg-g"><span class="lg-dot" style="background:#20c997;"></span>${fmt(r.oee)}</span>
+          <span class="lg-item lg-y"><span class="lg-dot" style="background:#ffd43b;"></span>${fmt(r.oee_yellow)}</span>
+          <span class="lg-item lg-r"><span class="lg-dot" style="background:#ff6b6b;"></span>${fmt(r.oee_red)}</span>
+          <span class="lg-item lg-k"><span class="lg-dot" style="background:#6c757d;"></span>${fmt(r.oee_gray)}</span>
+        </div>
+      `;
+    }
+
+    function getRateClass(val, goodThreshold, warnThreshold) {
+      if (val === null || val === undefined || val === '' || Number.isNaN(Number(val))) return '';
+      const num = Number(val);
+      if (num >= goodThreshold) return 'rate-good';
+      if (num >= warnThreshold) return 'rate-warn';
+      return 'rate-bad';
+    }
+
+    async function loadProdMetrics() {
+      if (!(await ensureValidToken())) return;
+      const dateStr = timelineDateInput.value || getTaipeiDateStr(0);
+      const filterLine = timelineLineFilter.value;
+      const todayStr = getTaipeiDateStr(0);
+
+      document.getElementById('prodDateBadge').textContent =
+        filterLine === 'ALL' ? dateStr : `${dateStr}｜${filterLine}`;
+
+      const emptyEl = document.getElementById('prodEmptyState');
+      const contentEl = document.getElementById('prodContentWrap');
+
+      if (dateStr >= todayStr) {
+        contentEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        emptyEl.innerHTML = `<strong>${escapeHtml(dateStr)} 尚未結算</strong><div>生產績效僅提供過往日期數據，<br>請點擊左側「◀ 前一天」切換歷史日期。</div>`;
+        return;
+      }
+
+      contentEl.classList.add('hidden');
+      emptyEl.classList.remove('hidden');
+      emptyEl.innerHTML = '<div>載入生產績效數據中...</div>';
+
+      let url = `${SUPABASE_URL}/rest/v1/line_production_metrics?report_date=eq.${encodeURIComponent(dateStr)}&limit=100`;
+      if (filterLine !== 'ALL') url += `&line_name=eq.${encodeURIComponent(filterLine)}`;
+
+      try {
+        const res = await fetchWithTimeout(url, {
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${authSession.access_token}`
+          }
+        });
+        if (!res.ok) throw new Error(res.status);
+        const rows = await res.json();
+        rows.sort((a, b) => sortLineNameNatural(a.line_name, b.line_name));
+        renderProdMetrics(rows, dateStr);
+      } catch {
+        contentEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        emptyEl.innerHTML = '<strong style="color:#ff6b6b;">讀取失敗</strong><div>請確認資料表 line_production_metrics 已建立，或稍後重試。</div>';
+      }
+    }
+
+    function renderProdMetrics(rows, dateStr) {
+      const emptyEl = document.getElementById('prodEmptyState');
+      const contentEl = document.getElementById('prodContentWrap');
+
+      if (!rows.length) {
+        contentEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        emptyEl.innerHTML = `<strong>${escapeHtml(dateStr)} 無生產數據</strong><div>該日期尚無上傳紀錄。</div>`;
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+
+      const validOee = rows.map((r) => r.oee).filter((v) => v !== null && v !== undefined && !Number.isNaN(Number(v))).map(Number);
+      const validAch = rows.map((r) => r.achievement_rate).filter((v) => v !== null && v !== undefined && !Number.isNaN(Number(v))).map(Number);
+      const totalChangeover = rows.reduce((sum, r) => sum + (Number(r.changeover_count) || 0), 0);
+      const totalActualQty = rows.reduce((sum, r) => sum + (Number(r.actual_qty) || 0), 0);
+
+      document.getElementById('prodKpiOee').textContent = validOee.length
+        ? `${(validOee.reduce((a, b) => a + b, 0) / validOee.length).toFixed(1)}%` : '-';
+      document.getElementById('prodKpiAch').textContent = validAch.length
+        ? `${(validAch.reduce((a, b) => a + b, 0) / validAch.length).toFixed(1)}%` : '-';
+      document.getElementById('prodKpiChangeover').textContent = `${totalChangeover} 次`;
+      document.getElementById('prodKpiQty').textContent = totalActualQty ? Math.round(totalActualQty).toLocaleString('en-US') : '-';
+
+const tbody = document.getElementById('prodTableBody');
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td><span class="badge-line">${escapeHtml(r.line_name)}</span></td>
+          <td>${formatIntOrDash(r.target_qty)}</td>
+          <td>${formatIntOrDash(r.actual_qty)}${formatDiffHtml(r.actual_qty, r.target_qty)}</td>
+          <td>${formatIntOrDash(r.target_points)}</td>
+          <td>${formatIntOrDash(r.actual_points)}${formatDiffHtml(r.actual_points, r.target_points)}</td>
+          <td class="${getRateClass(r.achievement_rate, 100, 85)}">${formatPctOrDash(r.achievement_rate)}</td>
+          <td>${formatLightsHtml(r)}</td>
+          <td>${formatIntOrDash(r.changeover_count)}</td>
+        </tr>
+      `).join('');
+
+      if (typeof Chart === 'undefined') return;
+      if (prodChartInstance) prodChartInstance.destroy();
+
+      const labels = rows.map((r) => r.line_name);
+      const toNum = (v) => (v !== null && v !== undefined && !Number.isNaN(Number(v)) ? Number(v) : 0);
+      const gData = rows.map((r) => toNum(r.oee));
+      const yData = rows.map((r) => toNum(r.oee_yellow));
+      const rData = rows.map((r) => toNum(r.oee_red));
+      const kData = rows.map((r) => toNum(r.oee_gray));
+      const achData = rows.map((r) => (r.achievement_rate !== null && r.achievement_rate !== undefined ? Number(r.achievement_rate) : null));
+
+      prodChartInstance = new Chart(document.getElementById('prodMetricsChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '綠燈',
+              data: gData,
+              backgroundColor: 'rgba(32, 201, 151, 0.78)',
+              borderColor: '#20c997',
+              borderWidth: 1,
+              stack: 'lights',
+              yAxisID: 'y',
+              order: 2
+            },
+            {
+              label: '黃燈',
+              data: yData,
+              backgroundColor: 'rgba(255, 212, 59, 0.8)',
+              borderColor: '#ffd43b',
+              borderWidth: 1,
+              stack: 'lights',
+              yAxisID: 'y',
+              order: 2
+            },
+            {
+              label: '紅燈',
+              data: rData,
+              backgroundColor: 'rgba(255, 107, 107, 0.82)',
+              borderColor: '#ff6b6b',
+              borderWidth: 1,
+              stack: 'lights',
+              yAxisID: 'y',
+              order: 2
+            },
+            {
+              label: '灰燈',
+              data: kData,
+              backgroundColor: 'rgba(134, 142, 150, 0.72)',
+              borderColor: '#868e96',
+              borderWidth: 1,
+              stack: 'lights',
+              yAxisID: 'y',
+              order: 2
+            },
+            {
+              type: 'line',
+              label: '達成率',
+              data: achData,
+              borderColor: '#00f0ff',
+              backgroundColor: '#00f0ff',
+              borderWidth: 2,
+              pointRadius: 3,
+              pointHoverRadius: 5,
+              tension: 0.25,
+              yAxisID: 'y1',
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          devicePixelRatio: Math.max(window.devicePixelRatio || 1, 2),
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: { color: '#c0c8d4', boxWidth: 10, padding: 8, font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}：${ctx.parsed.y ?? '-'}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              ticks: { color: '#c0c8d4', font: { size: 10.5 } },
+              grid: { color: 'rgba(255,255,255,0.05)' }
+            },
+            y: {
+              stacked: true,
+              min: 0,
+              max: 100,
+              ticks: { color: '#c0c8d4', font: { size: 10 }, callback: (v) => `${v}%` },
+              grid: { color: 'rgba(255,255,255,0.08)' }
+            },
+            y1: {
+              position: 'right',
+              beginAtZero: true,
+              ticks: { color: '#66f7ff', font: { size: 10 }, callback: (v) => `${v}%` },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
     function closePhotoModal() {
       document.getElementById('photoModal').classList.remove('show');
       document.getElementById('modalFullImg').src = '';
@@ -4215,7 +4925,6 @@ function detectInAppBrowser() {
       if (params.get('testLine') === '1') return { isInApp: true, isLine: true, name: 'LINE' };
       if (params.get('testInApp') === '1') return { isInApp: true, isLine: false, name: 'App 內建瀏覽器' };
 
-      // 若是手機「加入主畫面」的獨立視窗模式，不視為內建瀏覽器
       const isStandalone = window.navigator.standalone === true ||
         (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
       if (isStandalone) return { isInApp: false, isLine: false, name: '' };
@@ -4311,6 +5020,51 @@ function detectInAppBrowser() {
       sessionStorage.setItem('tw1_inapp_modal_dismissed', '1');
       document.getElementById('inAppBrowserModal').classList.remove('show');
     }
+
+const AUTO_REFRESH_MS = 30000;
+    let isAutoRefreshing = false;
+
+    function canAutoRefresh() {
+      if (!authSession || document.hidden || isSubmitting) return false;
+      if (appView.classList.contains('hidden')) return false;
+      if (!maintainFormView.classList.contains('hidden')) return false;
+      if (document.querySelector('.modal-overlay.show')) return false;
+      return true;
+    }
+
+    async function runAutoRefresh() {
+      if (isAutoRefreshing || !canAutoRefresh()) return;
+      isAutoRefreshing = true;
+      try {
+        const isOngoingActive = !ongoingView.classList.contains('hidden');
+        const isTimelineActive = !analyticsView.classList.contains('hidden') && analyticsSubTab === 'timeline';
+
+        if (isOngoingActive) {
+          if (ongoingSubTab === 'processing') {
+            await Promise.all([loadProcessingEvents({ silent: true }), updatePendingBadge()]);
+          } else {
+            await Promise.all([loadPendingEvents({ silent: true }), updateProcessingBadge()]);
+          }
+        } else if (isTimelineActive) {
+          const isViewingToday = (timelineDateInput.value || getTaipeiDateStr(0)) === getTaipeiDateStr(0);
+          if (isViewingToday) {
+            await Promise.all([loadTimeline({ silent: true }), updatePendingBadge(), updateProcessingBadge()]);
+          } else {
+            await Promise.all([updatePendingBadge(), updateProcessingBadge()]);
+          }
+        } else {
+          await Promise.all([updatePendingBadge(), updateProcessingBadge()]);
+        }
+      } catch {
+      } finally {
+        isAutoRefreshing = false;
+      }
+    }
+
+    setInterval(runAutoRefresh, AUTO_REFRESH_MS);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) runAutoRefresh();
+    });
 
     initOptions();
     checkInAppBrowser();
