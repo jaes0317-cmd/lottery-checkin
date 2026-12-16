@@ -2001,6 +2001,199 @@
       .fog-1 { width: 420px; height: 420px; margin-top: -210px; margin-left: -210px; }
       .fog-2 { width: 320px; height: 320px; margin-top: -160px; margin-left: -160px; }
     }
+/* =========================================================
+       Safari (macOS / iOS) 完整相容性與防破圖修正
+       ========================================================= */
+
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    .card {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background-color: rgba(4, 15, 26, 0.94);
+    }
+
+    .event-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      align-items: stretch;
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    .event-list .list-empty-msg {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+    .event-item {
+      flex: 0 0 calc((100% - 20px) / 3);
+      max-width: calc((100% - 20px) / 3);
+      height: auto;
+      min-height: 112px;
+    }
+    .event-footer {
+      min-height: 28px;
+      height: auto;
+    }
+
+    input[type="date"] {
+      min-width: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    @media (max-width: 920px) and (min-width: 769px) {
+      .event-item {
+        flex: 0 0 calc((100% - 10px) / 2);
+        max-width: calc((100% - 10px) / 2);
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+        min-height: 100dvh;
+      }
+      .card {
+        height: min(680px, calc(100dvh - 24px));
+        min-height: 0;
+        max-height: 680px;
+      }
+      .event-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+      input[type="text"],
+      input[type="password"],
+      input[type="date"],
+      select,
+      textarea,
+      .toolbar input[type="date"],
+      .toolbar select {
+        font-size: 16px;
+      }
+    }
+    .svg-doughnut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+    .svg-donut-stage {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      flex-shrink: 0;
+    }
+.svg-donut-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      animation: svgDonutPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes svgDonutPop {
+      0%   { opacity: 0; transform: scale(0.86); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .svg-donut-seg {
+      cursor: pointer;
+      transition:
+        stroke-dasharray 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        stroke-width 0.16s ease,
+        opacity 0.16s ease,
+        filter 0.16s ease;
+    }
+    .svg-donut-seg.active {
+      stroke-width: 35;
+      filter: drop-shadow(0 0 6px currentColor);
+    }
+    .svg-donut-seg.dim {
+      opacity: 0.32;
+    }
+    .svg-donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+      padding: 0 28px;
+    }
+    .svg-center-label {
+      font-size: 12px;
+      color: #9aa5b4;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .svg-center-val {
+      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #e6fbff;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+    }
+    .svg-center-sub {
+      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+      font-size: 12px;
+      color: #66f7ff;
+      margin-top: 1px;
+    }
+    .svg-legend-list {
+      flex: 1;
+      min-width: 0;
+      max-height: 100%;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+    .svg-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+      color: #d0d4dc;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .svg-legend-item:hover,
+    .svg-legend-item.active {
+      background: rgba(0, 240, 255, 0.12);
+      color: #ffffff;
+    }
+    .svg-legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .svg-legend-name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .svg-legend-val {
+      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+      font-size: 11.5px;
+      color: #9aa5b4;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -2247,10 +2440,10 @@
                 <canvas id="lineBarChart"></canvas>
               </div>
             </div>
-            <div class="chart-box">
+<div class="chart-box">
               <div class="chart-title">異常類型分佈（依累計分鐘數）</div>
               <div class="chart-canvas-wrap">
-                <canvas id="typeDoughnutChart"></canvas>
+                <div id="typeDoughnutSvgWrap" class="svg-doughnut-wrap"></div>
               </div>
             </div>
           </div>
@@ -2303,6 +2496,16 @@
     </div>
   </div>
 
+  <div id="inAppBrowserModal" class="modal-overlay" style="z-index:2000;" onclick="if(event.target === this) closeInAppModal()">
+    <div class="modal-detail-box">
+      <div class="modal-detail-title">
+        <span>建議使用外部瀏覽器開啟</span>
+        <span id="inAppBadge" class="badge-type badge-換線">內建瀏覽器</span>
+      </div>
+      <div id="inAppModalText" class="detail-content-box" style="margin-top:0; font-size:13px;"></div>
+      <div class="modal-actions" id="inAppModalActions"></div>
+    </div>
+  </div>
   <div id="timelineTooltip" class="timeline-tooltip"></div>
 
   <script>
@@ -2358,7 +2561,6 @@ let formMode = 'report'; // 'report'（待回報）或 'split'（已回報分段
     let isSubmitting = false;
     let lastAnalyticsRows = [];
     let lineChartInstance = null;
-    let typeChartInstance = null;
     let analyticsSubTab = 'overview';
     let lastTimelineRows = [];
     const timelineDateInput = document.getElementById('timelineDate');
@@ -3498,9 +3700,11 @@ if (row.is_ongoing && !isUnmaintained) {
       const sortedLines = Object.entries(lineTotals).sort((a, b) => b[1] - a[1]);
       const sortedTypes = Object.entries(typeTotals).sort((a, b) => b[1] - a[1]);
 
-      document.getElementById('kpiMinutes').textContent = `${totalMinutes} 分`;
+document.getElementById('kpiMinutes').textContent = `${totalMinutes} 分`;
       document.getElementById('kpiRate').textContent = totalCount ? `${Math.round((maintainedCount / totalCount) * 100)}%` : '-';
       document.getElementById('kpiTopLine').textContent = sortedLines.length ? `${sortedLines[0][0]} (${sortedLines[0][1]}分)` : '-';
+
+      renderTypeDoughnutSvg(sortedTypes, totalMinutes);
 
       if (typeof Chart === 'undefined') {
         showMsg('圖表元件尚未載入完成（請確認可連線 CDN），仍可直接匯出 Excel。', 'err');
@@ -3508,7 +3712,6 @@ if (row.is_ongoing && !isUnmaintained) {
       }
 
       if (lineChartInstance) lineChartInstance.destroy();
-      if (typeChartInstance) typeChartInstance.destroy();
 
       const barLabels = sortedLines.slice(0, 12).map((x) => x[0]);
       const barData = sortedLines.slice(0, 12).map((x) => x[1]);
@@ -3538,33 +3741,104 @@ if (row.is_ongoing && !isUnmaintained) {
           }
         }
       });
+    }
+    function renderTypeDoughnutSvg(sortedTypes, totalMinutes) {
+      const wrap = document.getElementById('typeDoughnutSvgWrap');
+      if (!wrap) return;
 
-      const pieLabels = sortedTypes.map((x) => x[0]);
-      const pieData = sortedTypes.map((x) => x[1]);
-      const pieColors = pieLabels.map((lbl) => TYPE_COLORS[lbl] || '#8ab4f8');
+      if (!sortedTypes.length || totalMinutes <= 0) {
+        wrap.innerHTML = '<div style="margin:auto; color:#8892a0; font-size:13px;">尚無異常分佈資料</div>';
+        return;
+      }
 
-      typeChartInstance = new Chart(document.getElementById('typeDoughnutChart'), {
-        type: 'doughnut',
-        data: {
-          labels: pieLabels,
-          datasets: [{
-            data: pieData,
-            backgroundColor: pieColors,
-            borderColor: '#14161c',
-            borderWidth: 2
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '58%',
-          plugins: {
-            legend: {
-              position: 'right',
-              labels: { color: '#d0d4dc', boxWidth: 12, padding: 12, font: { size: 12 } }
-            }
-          }
+      const r = 72;
+      const C = 2 * Math.PI * r;
+      const gap = sortedTypes.length > 1 ? 1.8 : 0;
+      let offset = 0;
+
+const circlesHtml = sortedTypes.map(([label, mins], idx) => {
+        const color = TYPE_COLORS[label] || '#8ab4f8';
+        const rawLen = (mins / totalMinutes) * C;
+        const dashLen = Math.max(0.8, rawLen - gap);
+        const currentOffset = offset;
+        offset += rawLen;
+
+        return `<circle class="svg-donut-seg" data-idx="${idx}" cx="100" cy="100" r="${r}"
+          fill="none" stroke="${color}" stroke-width="30"
+          data-dash="${dashLen.toFixed(2)} ${(C - dashLen).toFixed(2)}"
+          data-offset="${(-currentOffset).toFixed(2)}"
+          style="color:${color}; stroke-dasharray:0 ${C.toFixed(2)}; stroke-dashoffset:0;" />`;
+      }).join('');
+
+      const legendHtml = sortedTypes.map(([label, mins], idx) => {
+        const color = TYPE_COLORS[label] || '#8ab4f8';
+        const pct = Math.round((mins / totalMinutes) * 100);
+        return `
+          <div class="svg-legend-item" data-idx="${idx}">
+            <span class="svg-legend-swatch" style="background:${color};"></span>
+            <span class="svg-legend-name">${escapeHtml(label)}</span>
+            <span class="svg-legend-val">${mins}分 (${pct}%)</span>
+          </div>`;
+      }).join('');
+
+      wrap.innerHTML = `
+        <div class="svg-donut-stage">
+          <svg viewBox="0 0 200 200" shape-rendering="geometricPrecision">
+            <g transform="rotate(-90 100 100)">
+              ${circlesHtml}
+            </g>
+          </svg>
+          <div class="svg-donut-center" id="svgDonutCenter">
+            <div class="svg-center-label">累計停滯</div>
+            <div class="svg-center-val">${totalMinutes} 分</div>
+          </div>
+        </div>
+        <div class="svg-legend-list">${legendHtml}</div>
+      `;
+
+      const centerEl = document.getElementById('svgDonutCenter');
+      const segs = wrap.querySelectorAll('.svg-donut-seg');
+      const items = wrap.querySelectorAll('.svg-legend-item');
+requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          segs.forEach((s) => {
+            s.style.strokeDasharray = s.dataset.dash;
+            s.style.strokeDashoffset = s.dataset.offset;
+          });
+        });
+      });
+      const setActive = (idx) => {
+        if (idx === null) {
+          segs.forEach((s) => s.classList.remove('active', 'dim'));
+          items.forEach((it) => it.classList.remove('active'));
+          centerEl.innerHTML = `
+            <div class="svg-center-label">累計停滯</div>
+            <div class="svg-center-val">${totalMinutes} 分</div>
+          `;
+          return;
         }
+        const [label, mins] = sortedTypes[idx];
+        const color = TYPE_COLORS[label] || '#8ab4f8';
+        const pct = ((mins / totalMinutes) * 100).toFixed(1).replace(/\.0$/, '');
+        segs.forEach((s, i) => {
+          s.classList.toggle('active', i === idx);
+          s.classList.toggle('dim', i !== idx);
+        });
+        items.forEach((it, i) => it.classList.toggle('active', i === idx));
+        centerEl.innerHTML = `
+          <div class="svg-center-label" style="color:${color};">${escapeHtml(label)}</div>
+          <div class="svg-center-val">${mins} 分</div>
+          <div class="svg-center-sub">${pct}%</div>
+        `;
+      };
+
+      segs.forEach((s, idx) => {
+        s.addEventListener('mouseenter', () => setActive(idx));
+        s.addEventListener('mouseleave', () => setActive(null));
+      });
+      items.forEach((it, idx) => {
+        it.addEventListener('mouseenter', () => setActive(idx));
+        it.addEventListener('mouseleave', () => setActive(null));
       });
     }
 
@@ -3935,8 +4209,111 @@ const tipHint = typeLabel === '未回報'
     document.getElementById('loginPwd').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') doLogin();
     });
+function detectInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('testLine') === '1') return { isInApp: true, isLine: true, name: 'LINE' };
+      if (params.get('testInApp') === '1') return { isInApp: true, isLine: false, name: 'App 內建瀏覽器' };
+
+      // 若是手機「加入主畫面」的獨立視窗模式，不視為內建瀏覽器
+      const isStandalone = window.navigator.standalone === true ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      if (isStandalone) return { isInApp: false, isLine: false, name: '' };
+
+      if (/Line\//i.test(ua)) return { isInApp: true, isLine: true, name: 'LINE' };
+      if (/Teams\/|TeamsMobile/i.test(ua)) return { isInApp: true, isLine: false, name: 'Teams' };
+      if (/MicroMessenger/i.test(ua)) return { isInApp: true, isLine: false, name: 'WeChat' };
+      if (/FBAN|FBAV|FB_IAB/i.test(ua)) return { isInApp: true, isLine: false, name: 'Facebook' };
+      if (/Instagram/i.test(ua)) return { isInApp: true, isLine: false, name: 'Instagram' };
+
+      // Android 通用 WebView
+      const isAndroidWebView = /Android/i.test(ua) && /; wv\)/i.test(ua);
+      // iOS 通用 WKWebView（非 Safari / Chrome / Edge / Firefox）
+      const isIOSWebView = /iPhone|iPad|iPod/i.test(ua) &&
+        /AppleWebKit/i.test(ua) &&
+        !/Safari\//i.test(ua) &&
+        !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+
+      if (isAndroidWebView || isIOSWebView) {
+        return { isInApp: true, isLine: false, name: 'App 內建瀏覽器' };
+      }
+      return { isInApp: false, isLine: false, name: '' };
+    }
+
+    function checkInAppBrowser() {
+      if (sessionStorage.getItem('tw1_inapp_modal_dismissed')) return;
+      const info = detectInAppBrowser();
+      if (!info.isInApp) return;
+
+      document.getElementById('inAppBadge').textContent = info.name;
+      document.getElementById('inAppModalText').innerHTML = info.isLine
+        ? `偵測到您正透過 <strong>${escapeHtml(info.name)}</strong> 內建瀏覽器開啟，建議改用 <strong>Safari</strong> 或 <strong>Chrome</strong> 以獲得最佳操作與帳號記憶體驗。\n\n（若點擊下方按鈕未自動跳轉，請點選右下角 <strong>⋯</strong> → <strong>以預設瀏覽器開啟</strong>）`
+        : `偵測到您正透過 <strong>${escapeHtml(info.name)}</strong> 開啟，建議改用手機預設瀏覽器（<strong>Safari</strong> 或 <strong>Chrome</strong>）以獲得最佳操作與帳號記憶體驗。\n\n（可點選畫面角落選單選擇「以預設瀏覽器開啟」，或複製網址貼到瀏覽器）`;
+
+      const actionsEl = document.getElementById('inAppModalActions');
+      actionsEl.innerHTML = '';
+
+      if (info.isLine) {
+        const jumpBtn = document.createElement('button');
+        jumpBtn.type = 'button';
+        jumpBtn.className = 'action-btn';
+        jumpBtn.textContent = '切換外部瀏覽器';
+        jumpBtn.onclick = openInExternalBrowser;
+        actionsEl.appendChild(jumpBtn);
+      } else {
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'action-btn';
+        copyBtn.textContent = '複製系統網址';
+        copyBtn.onclick = () => copyCurrentUrl(copyBtn);
+        actionsEl.appendChild(copyBtn);
+      }
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'action-btn';
+      closeBtn.style.cssText = 'background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.28); color:#c0c8d4; box-shadow:none;';
+      closeBtn.textContent = '繼續使用';
+      closeBtn.onclick = closeInAppModal;
+      actionsEl.appendChild(closeBtn);
+
+      document.getElementById('inAppBrowserModal').classList.add('show');
+    }
+
+    function openInExternalBrowser() {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('testLine');
+      url.searchParams.delete('testInApp');
+      url.searchParams.set('openExternalBrowser', '1');
+      window.location.href = url.toString();
+    }
+
+    async function copyCurrentUrl(btnEl) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('testLine');
+      url.searchParams.delete('testInApp');
+      const cleanUrl = url.toString();
+      try {
+        await navigator.clipboard.writeText(cleanUrl);
+        btnEl.textContent = '✓ 已複製網址';
+      } catch {
+        const input = document.createElement('input');
+        input.value = cleanUrl;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+        btnEl.textContent = '✓ 已複製網址';
+      }
+    }
+
+    function closeInAppModal() {
+      sessionStorage.setItem('tw1_inapp_modal_dismissed', '1');
+      document.getElementById('inAppBrowserModal').classList.remove('show');
+    }
 
     initOptions();
+    checkInAppBrowser();
     (async () => {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
