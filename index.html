@@ -6,7 +6,7 @@
   <title>TW1 SMT 生產線停滯回報系統</title>
 
   <meta property="og:title" content="TW1 SMT 生產線停滯回報系統">
-  <meta property="og:description" content="TW1 SMT 產線停滯事件待回報、已回報與歷史紀錄回報系統">
+  <meta property="og:description" content="TW1 SMT 產線停滯事件待回報、已回報與歷史紀錄系統">
   <meta property="og:type" content="website">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300e1ff'/%3E%3Cstop offset='100%25' stop-color='%230066cc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='32,6 60,56 4,56' fill='url(%23g)'/%3E%3C/svg%3E">
@@ -60,41 +60,32 @@
     }
     .fog-blob {
       position: absolute;
-      will-change: transform, opacity;
     }
     .fog-1 {
+      top: 50%; left: 50%;
       width: 820px; height: 820px;
-      top: 50%; left: 50%; margin-top: -410px; margin-left: -410px;
+      margin-top: -410px; margin-left: -410px;
       border-radius: 50%;
       background: transparent;
       border: 1px dashed rgba(0, 240, 255, 0.16);
-      box-shadow: inset 0 0 80px rgba(0, 240, 255, 0.06);
-      animation: hudSpinCW 55s linear infinite;
     }
     .fog-2 {
+      top: 50%; left: 50%;
       width: 640px; height: 640px;
-      top: 50%; left: 50%; margin-top: -320px; margin-left: -320px;
+      margin-top: -320px; margin-left: -320px;
       border-radius: 50%;
       background: transparent;
       border: 2px solid transparent;
       border-top-color: rgba(0, 240, 255, 0.24);
       border-bottom-color: rgba(0, 175, 255, 0.18);
-      animation: hudSpinCCW 32s linear infinite;
     }
     .fog-3 {
+      top: 50%; left: 50%;
       width: 960px; height: 420px;
-      top: 50%; left: 50%; margin-top: -210px; margin-left: -480px;
+      margin-top: -210px; margin-left: -480px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.14) 0%, rgba(0, 160, 255, 0.04) 45%, transparent 72%);
       opacity: 0.9;
-    }
-    @keyframes hudSpinCW {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-    @keyframes hudSpinCCW {
-      from { transform: rotate(360deg); }
-      to   { transform: rotate(0deg); }
     }
 
     .card {
@@ -122,8 +113,8 @@
         100% 100%;
       background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
       border: 1px solid rgba(0, 240, 255, 0.34);
-      border-radius: 4px;
       padding: 20px 28px 16px;
+      border-radius: 4px;
       box-shadow:
         inset 0 0 28px rgba(0, 240, 255, 0.08),
         0 0 42px rgba(0, 200, 255, 0.16),
@@ -261,9 +252,9 @@
       font-weight: 700;
       color: #e6fbff;
       letter-spacing: 2px;
-      text-shadow: 0 0 12px rgba(0, 240, 255, 0.48);
       line-height: 1.1;
       white-space: nowrap;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.48);
     }
     .brand-logo {
       position: absolute;
@@ -355,6 +346,10 @@
     }
     .login-badge.scanning::before {
       animation-duration: 2.2s;
+    }
+    @keyframes hudSpinCW {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
     }
     .login-badge svg {
       position: absolute;
@@ -520,14 +515,14 @@
       border-color: rgba(0, 240, 255, 0.7);
       box-shadow: inset 0 0 14px rgba(0, 240, 255, 0.22), 0 0 12px rgba(0, 240, 255, 0.18);
     }
+    .tab-btn.active.green-tab {
+      background: rgba(0, 230, 175, 0.16);
+      border-color: rgba(0, 230, 175, 0.7);
+    }
     .tab-btn.active.red-tab {
       background: rgba(255, 77, 46, 0.2);
       border-color: rgba(255, 95, 64, 0.8);
       box-shadow: inset 0 0 14px rgba(255, 77, 46, 0.24), 0 0 12px rgba(255, 77, 46, 0.18);
-    }
-    .tab-btn.active.green-tab {
-      background: rgba(0, 230, 175, 0.16);
-      border-color: rgba(0, 230, 175, 0.7);
     }
 
     .ongoing-sub-tabs {
@@ -560,20 +555,20 @@
     .ongoing-sub-btn.active.red-sub {
       background: rgba(255, 77, 46, 0.2);
       border-color: rgba(255, 95, 64, 0.8);
-      box-shadow: inset 0 0 14px rgba(255, 77, 46, 0.24), 0 0 12px rgba(255, 77, 46, 0.18);
       color: #ffffff;
+      box-shadow: inset 0 0 14px rgba(255, 77, 46, 0.24);
     }
     .ongoing-sub-btn.active.amber-sub {
       background: rgba(255, 179, 0, 0.18);
       border-color: rgba(255, 196, 0, 0.8);
-      box-shadow: inset 0 0 12px rgba(255, 179, 0, 0.22);
       color: #ffffff;
+      box-shadow: inset 0 0 12px rgba(255, 179, 0, 0.22);
     }
 
     .count-pill {
+      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
       background: rgba(255, 107, 107, 0.88);
       color: #ffffff;
-      font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace;
       font-size: 10.5px;
       font-weight: 700;
       padding: 1px 5px;
@@ -642,6 +637,11 @@
       box-sizing: border-box;
       transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
+    input[type="date"] {
+      min-width: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
     input[type="text"]:focus,
     input[type="password"]:focus,
     input[type="date"]:focus,
@@ -650,11 +650,6 @@
       border-color: #00f0ff;
       box-shadow: 0 0 14px rgba(0, 240, 255, 0.38), inset 0 0 8px rgba(0, 240, 255, 0.12);
       outline: none;
-    }
-    input[type="date"] {
-      min-width: 0;
-      -webkit-appearance: none;
-      appearance: none;
     }
 
     select {
@@ -687,22 +682,25 @@
       gap: 8px;
     }
     .type-btn {
-      padding: 10px 6px;
+      padding: 7px 4px;
       border-radius: 4px;
       border: 1px solid rgba(0, 240, 255, 0.28);
       background: rgba(0, 240, 255, 0.06);
       color: #b8e8f5;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
     .type-btn:hover:not(.active) {
-      border-color: rgba(255, 255, 255, 0.28);
+      border-color: rgba(0, 240, 255, 0.6);
       color: #ffffff;
     }
     .type-btn.active {
-      border-width: 1.5px;
+      background: rgba(0, 225, 255, 0.18);
+      border: 1.5px solid #00e1ff;
+      color: #66eaff;
       box-shadow: 0 0 12px currentColor, inset 0 0 10px rgba(255, 255, 255, 0.12);
     }
     .type-btn.active[data-type="機故"] {
@@ -715,39 +713,19 @@
       border-color: #ffd43b;
       color: #ffd43b;
     }
-    .type-btn.active[data-type="缺料"] {
-      background: rgba(255, 146, 43, 0.22);
-      border-color: #ff922b;
-      color: #ffa94d;
-    }
     .type-btn.active[data-type="保養"] {
       background: rgba(151, 117, 250, 0.22);
       border-color: #b197fc;
       color: #d0bfff;
-    }
-    .type-btn.active[data-type="其它"] {
-      background: rgba(0, 225, 255, 0.18);
-      border-color: #00e1ff;
-      color: #66eaff;
-    }
-    .type-btn.active[data-type="NPI"] {
-      background: rgba(169, 227, 75, 0.2);
-      border-color: #a9e34b;
-      color: #c0eb75;
     }
     .type-btn.active[data-type="突發"] {
       background: rgba(116, 192, 252, 0.22);
       border-color: #74c0fc;
       color: #a5d8ff;
     }
-    .type-btn.active[data-type="輪休"] {
-      background: rgba(32, 201, 151, 0.2);
-      border-color: #20c997;
-      color: #63e6be;
-    }
-    .type-btn.active[data-type="鎖站"] {
-      background: rgba(240, 101, 149, 0.22);
-      border-color: #f06595;
+    .type-btn.active[data-type="鎖站待解"] {
+      background: rgba(230, 73, 128, 0.22);
+      border-color: #e64980;
       color: #faa2c1;
     }
 
@@ -755,6 +733,13 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+    }
+    .unit-grid.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .unit-grid.dense {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
     .unit-btn {
       padding: 8px 6px;
@@ -804,34 +789,6 @@
       vertical-align: 0.5px;
     }
 
-    .quick-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .quick-tag-btn {
-      padding: 4px 9px;
-      border-radius: 3px;
-      border: 1px solid rgba(0, 240, 255, 0.32);
-      background: rgba(0, 240, 255, 0.08);
-      color: #b8e8f5;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .quick-tag-btn:hover {
-      background: rgba(0, 240, 255, 0.22);
-      border-color: #00f0ff;
-      color: #ffffff;
-    }
-    .quick-tag-btn.active {
-      background: rgba(0, 240, 255, 0.28);
-      border-color: #00f0ff;
-      color: #ffffff;
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
-    }
-
     .photo-upload-btn {
       width: 100%;
       padding: 10px;
@@ -863,8 +820,8 @@
       font-weight: bold;
       letter-spacing: 1px;
       text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25), inset 0 0 12px rgba(0, 240, 255, 0.16);
       cursor: pointer;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25), inset 0 0 12px rgba(0, 240, 255, 0.16);
       transition: transform 0.15s, filter 0.2s, background 0.25s;
       margin-top: 4px;
     }
@@ -873,7 +830,7 @@
       box-shadow: 0 0 24px rgba(0, 240, 255, 0.42);
     }
     .action-btn:active:not(:disabled) { transform: scale(0.98); }
-    .action-btn:disabled { background: #444; color: #aaa; border-color: #666; box-shadow: none; cursor: not-allowed; }
+    .action-btn:disabled { background: #444; border-color: #666; color: #aaa; box-shadow: none; cursor: not-allowed; }
     .action-btn.btn-verified {
       background: linear-gradient(135deg, #198754, #20c997);
       border-color: #20c997;
@@ -883,6 +840,7 @@
     .action-btn.btn-split {
       background: linear-gradient(135deg, rgba(255, 179, 0, 0.32), rgba(230, 115, 0, 0.48));
       border-color: #ffc400;
+      color: #ffffff;
       box-shadow: 0 0 18px rgba(255, 179, 0, 0.28);
     }
 
@@ -964,29 +922,26 @@
       flex: 0 0 100%;
       width: 100%;
     }
-
     .event-item {
+      min-width: 0;
       flex: 0 0 calc((100% - 20px) / 3);
       max-width: calc((100% - 20px) / 3);
-      min-width: 0;
       height: auto;
       min-height: 112px;
+      border-radius: 4px;
       background-color: rgba(5, 22, 38, 0.72);
       border: 1px solid rgba(0, 240, 255, 0.22);
       border-left: 3px solid rgba(0, 240, 255, 0.65);
-      border-radius: 4px;
+      box-shadow: inset 0 0 16px rgba(0, 240, 255, 0.04);
       padding: 10px 12px;
       font-size: 12.5px;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: inset 0 0 16px rgba(0, 240, 255, 0.04);
-      transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+      transition: border-color 0.2s, background-color 0.2s;
     }
-    .event-item > div {
-      min-width: 0;
-    }
+    .event-item > div { min-width: 0; }
     .event-item.ongoing {
       background-color: rgba(42, 10, 12, 0.62);
       border-color: rgba(255, 77, 46, 0.42);
@@ -999,9 +954,7 @@
       border-left: 3px solid #ffb300;
       box-shadow: inset 0 0 18px rgba(255, 179, 0, 0.07);
     }
-    .event-item.clickable {
-      cursor: pointer;
-    }
+    .event-item.clickable { cursor: pointer; }
     .event-item:hover {
       border-color: rgba(0, 240, 255, 0.65);
       box-shadow: 0 0 14px rgba(0, 240, 255, 0.16), inset 0 0 18px rgba(0, 240, 255, 0.08);
@@ -1075,9 +1028,7 @@
       background: #ff6b6b;
       animation: dotBlink 1.2s ease-in-out infinite;
     }
-    .live-dot.amber {
-      background: #ffd43b;
-    }
+    .live-dot.amber { background: #ffd43b; }
     @keyframes dotBlink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.25; }
@@ -1094,10 +1045,12 @@
     }
     .badge-type {
       padding: 2px 7px;
-      border-radius: 4px;
+      border-radius: 6px;
       font-weight: 700;
       font-size: 11.5px;
       white-space: nowrap;
+      background: rgba(0, 225, 255, 0.2);
+      color: #66eaff;
     }
     .badge-機故 { background: rgba(255, 107, 107, 0.2); color: #ff8787; }
     .badge-換線 { background: rgba(255, 193, 7, 0.2); color: #ffd43b; }
@@ -1108,7 +1061,7 @@
     .badge-NPI { background: rgba(169, 227, 75, 0.2); color: #c0eb75; }
     .badge-突發 { background: rgba(116, 192, 252, 0.22); color: #a5d8ff; }
     .badge-輪休 { background: rgba(32, 201, 151, 0.2); color: #63e6be; }
-    .badge-鎖站 { background: rgba(240, 101, 149, 0.22); color: #faa2c1; }
+    .badge-鎖站, .badge-鎖站待解 { background: rgba(240, 101, 149, 0.22); color: #faa2c1; }
     .badge-未回報 { background: rgba(255, 255, 255, 0.1); color: #a8b3c2; }
 
     .event-time {
@@ -1162,7 +1115,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: background-color 0.2s, box-shadow 0.2s;
+      transition: background-color 0.2s;
     }
     .maintain-btn:hover {
       background: rgba(0, 240, 255, 0.28);
@@ -1184,9 +1137,7 @@
       flex-shrink: 0;
       transition: background-color 0.2s;
     }
-    .view-detail-btn:hover {
-      background: rgba(0, 225, 255, 0.26);
-    }
+    .view-detail-btn:hover { background: rgba(0, 225, 255, 0.26); }
     .split-btn {
       background: rgba(255, 193, 7, 0.16);
       color: #ffd43b;
@@ -1203,10 +1154,7 @@
       flex-shrink: 0;
       transition: background-color 0.2s;
     }
-    .split-btn:hover {
-      background: rgba(255, 193, 7, 0.3);
-      color: #ffffff;
-    }
+    .split-btn:hover { background: rgba(255, 193, 7, 0.3); color: #ffffff; }
     .backfill-btn {
       background: rgba(0, 240, 255, 0.14);
       color: #66f7ff;
@@ -1222,10 +1170,7 @@
       flex-shrink: 0;
       transition: background-color 0.2s, color 0.2s;
     }
-    .backfill-btn:hover {
-      background: rgba(0, 240, 255, 0.3);
-      color: #ffffff;
-    }
+    .backfill-btn:hover { background: rgba(0, 240, 255, 0.3); color: #ffffff; }
 
     .maintain-header {
       display: flex;
@@ -1246,15 +1191,8 @@
       align-items: center;
       gap: 4px;
     }
-    .back-btn:hover {
-      background: rgba(0, 240, 255, 0.16);
-      border-color: #00f0ff;
-      color: #ffffff;
-    }
-    .readonly-tag {
-      font-size: 11.5px;
-      color: #ffd43b;
-    }
+    .back-btn:hover { background: rgba(0, 240, 255, 0.16); border-color: #00f0ff; color: #ffffff; }
+    .readonly-tag { font-size: 11.5px; color: #ffd43b; }
     .selected-summary {
       background: rgba(4, 20, 35, 0.72);
       border: 1px solid rgba(0, 240, 255, 0.24);
@@ -1290,9 +1228,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(2, 8, 16, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1333,10 +1269,7 @@
       color: #9aa5b4;
       margin-bottom: 6px;
     }
-    .detail-meta-row strong {
-      color: #e4e8f0;
-      font-weight: 600;
-    }
+    .detail-meta-row strong { color: #e4e8f0; font-weight: 600; }
     .detail-content-box {
       margin-top: 10px;
       padding: 12px;
@@ -1365,21 +1298,15 @@
     .modal-photo-box img {
       max-width: 100%;
       max-height: 75vh;
-      border-radius: 8px;
+      border-radius: 6px;
       border: 1px solid rgba(0, 240, 255, 0.35);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
       display: block;
       margin: 0 auto 14px;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes popIn {
-      from { transform: scale(0.92); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
     .hidden { display: none !important; }
 
@@ -1393,10 +1320,6 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .fog-blob { animation: none; }
     }
 
     @media (max-width: 920px) and (min-width: 769px) {
@@ -1429,13 +1352,8 @@
         padding-bottom: 10px;
         margin-bottom: 10px;
       }
-      .brand-header::after {
-        display: none;
-      }
-      .brand-text {
-        font-size: 15px;
-        letter-spacing: 0.3px;
-      }
+      .brand-header::after { display: none; }
+      .brand-text { font-size: 15px; letter-spacing: 0.3px; }
       .brand-logo {
         position: static;
         order: -1;
@@ -1443,26 +1361,11 @@
         width: 76px;
         height: 24px;
       }
-      .tab-btn {
-        font-size: 12.5px;
-        padding: 8px 4px;
-        gap: 4px;
-      }
-      .toolbar {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .ongoing-sub-tabs {
-        width: 100%;
-        box-sizing: border-box;
-      }
-      .ongoing-sub-btn {
-        flex: 1;
-      }
-      .event-item {
-        flex: 0 0 100%;
-        max-width: 100%;
-      }
+      .tab-btn { font-size: 12.5px; padding: 8px 4px; gap: 4px; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .ongoing-sub-tabs { width: 100%; box-sizing: border-box; }
+      .ongoing-sub-btn { flex: 1; }
+      .event-item { flex: 0 0 100%; max-width: 100%; }
       input[type="text"],
       input[type="password"],
       input[type="date"],
@@ -1591,18 +1494,8 @@
 
         <div class="maintain-scroll-body" id="maintainScrollBody">
           <div class="form-group">
-            <label class="form-label" id="typeGroupLabel">異常類型</label>
-            <div class="type-grid">
-              <button type="button" class="type-btn active" data-type="其它" onclick="selectIssueType('其它')">其它</button>
-              <button type="button" class="type-btn" data-type="換線" onclick="selectIssueType('換線')">換線</button>
-              <button type="button" class="type-btn" data-type="NPI" onclick="selectIssueType('NPI')">NPI</button>
-              <button type="button" class="type-btn" data-type="突發" onclick="selectIssueType('突發')">突發</button>
-              <button type="button" class="type-btn" data-type="機故" onclick="selectIssueType('機故')">機故</button>
-              <button type="button" class="type-btn" data-type="缺料" onclick="selectIssueType('缺料')">缺料</button>
-              <button type="button" class="type-btn" data-type="保養" onclick="selectIssueType('保養')">保養</button>
-              <button type="button" class="type-btn" data-type="輪休" onclick="selectIssueType('輪休')">輪休</button>
-              <button type="button" class="type-btn" data-type="鎖站" onclick="selectIssueType('鎖站')">鎖站</button>
-            </div>
+            <label class="form-label" id="typeGroupLabel">停滯原因</label>
+            <div class="type-grid" id="typeGrid"></div>
           </div>
 
           <div class="form-group">
@@ -1610,24 +1503,16 @@
               <span>責任單位</span>
               <span id="unitReqTag" class="label-hint">選填（再點一次可取消）</span>
             </label>
-            <div class="unit-grid">
-              <button type="button" class="unit-btn" data-unit="ME" onclick="selectResponsibleUnit('ME')">ME</button>
-              <button type="button" class="unit-btn" data-unit="TE" onclick="selectResponsibleUnit('TE')">TE</button>
-              <button type="button" class="unit-btn" data-unit="PE" onclick="selectResponsibleUnit('PE')">PE</button>
-              <button type="button" class="unit-btn" data-unit="IE" onclick="selectResponsibleUnit('IE')">IE</button>
-              <button type="button" class="unit-btn" data-unit="MFG" onclick="selectResponsibleUnit('MFG')">MFG</button>
-              <button type="button" class="unit-btn" data-unit="Other" onclick="selectResponsibleUnit('Other')">Other</button>
-            </div>
+            <div class="unit-grid" id="unitGrid"></div>
             <input type="text" id="unitOtherInput" class="unit-other-input hidden" placeholder="請輸入其他責任單位名稱（必填）" maxlength="40">
           </div>
 
           <div class="form-group">
             <label class="form-label" for="issueDetail">
-              <span id="detailLabel">異常說明</span>
+              <span id="detailLabel">停滯說明</span>
               <span id="detailReqTag" class="label-hint">選填</span>
             </label>
-            <div id="quickTagsWrap" class="quick-tags"></div>
-            <textarea id="issueDetail" placeholder="補充異常簡述（選填）"></textarea>
+            <textarea id="issueDetail" placeholder="補充停滯簡述（選填）"></textarea>
           </div>
 
           <div class="form-group">
@@ -1661,17 +1546,7 @@
               <option value="ALL">全部產線</option>
             </select>
             <select id="historyTypeFilter" onchange="loadHistoryEvents()">
-              <option value="ALL">全部類型</option>
-              <option value="換線">換線</option>
-              <option value="NPI">NPI</option>
-              <option value="突發">突發</option>
-              <option value="機故">機故</option>
-              <option value="缺料">缺料</option>
-              <option value="保養">保養</option>
-              <option value="輪休">輪休</option>
-              <option value="鎖站">鎖站</option>
-              <option value="其它">其它</option>
-              <option value="UNMAINTAINED">未回報</option>
+              <option value="ALL">全部原因</option>
             </select>
             <select id="historySort" onchange="onHistorySortChange()" title="排序方式">
               <option value="mins_desc">停滯最久</option>
@@ -1725,46 +1600,52 @@
     const EMAIL_DOMAIN = '@tw1.local';
     const STORAGE_KEY = 'tw1_idle_auth_v1';
 
-    const CHANGEOVER_QUICK_TAGS = [
-      '等 QC 首件', '等爐前 AOI', '等 X-ray', '等 Profile',
-      '改拋料', '改點膠', '等打 LCR', '打亂洗板',
-      '等 Smart Loader 放料', '貼片機找不到 MARK / SN',
-      '印刷機卡板', '貼片機吸取不良'
+    const ALL_RESPONSIBLE_UNITS = [
+      'MFG', 'ME', 'TE', 'PE', 'NPE', 'IE', 'QC', 'WH', 'PC', 'FC', 'DS', 'Other'
     ];
 
-    const QUICK_TEXT_MAP = {
-      '換線': CHANGEOVER_QUICK_TAGS,
-      'NPI': CHANGEOVER_QUICK_TAGS,
-      '突發': CHANGEOVER_QUICK_TAGS,
-      '機故': [
-        '送板機', '輸送帶', '印刷機', 'SPI', '暫存機', '貼片機',
-        '爐前AOI', 'Reflow', '爐後AOI', '收板機', 'AGV', '點膠機'
-      ],
-      '缺料': [
-        '無料齊工單', '找不到等換料',
-        '等物料倉補料', '結尾數，有拋料，料不足，等物料倉補料','等待SXX線，B面產出'
-      ],
-      '保養': ['Reflow 保養'],
-      '輪休': ['2線1掌機', '無掌機人力', '無工程師人力','無加班'],
-      '鎖站': ['等 QC 填單', '等工程師解鎖', '等 QC 解鎖'],
-      '其它': ['網路異常', '更新 MES', '無排程']
+    // 停滯原因 → 對應可選責任單位（與內網版 100% 同步）
+    const REASON_UNIT_MAP = {
+      'SMT缺人': ['MFG', 'Other'],
+      '更換FEEDER': ['MFG', 'Other'],
+      '訓練及會議': ['MFG', 'Other'],
+      '客戶參觀': ['MFG', 'Other'],
+      '備料異常': ['WH', 'Other'],
+      '程式錯誤': ['ME', 'Other'],
+      '換線延誤': ['ME', 'Other'],
+      '保養': ['ME', 'Other'],
+      '氣壓故障': ['FC', 'Other'],
+      '試產機種': ['NPI', 'Other'],
+      '設定回焊爐': ['PE', 'Other'],
+      'AOI新增程式': ['TE', 'Other'],
+      'SPI當機': ['TE', 'Other'],
+      '材料問題': ['NPE', 'Other'],
+      '文件錯誤': ['IE', 'Other'],
+      'UPH不合理': ['IE', 'Other'],
+      '換線': ALL_RESPONSIBLE_UNITS,
+      '機故': ['ME', 'TE', 'PE', 'Other'],
+      '支援不及時': ALL_RESPONSIBLE_UNITS,
+      '突發': ALL_RESPONSIBLE_UNITS,
+      '鎖站待解': ['QC', 'PE', 'Other'],
+      '其它': ALL_RESPONSIBLE_UNITS
     };
 
     let authSession = null;
     let currentEditingEvent = null;
-    let formMode = 'report'; // 'report'（待回報）、'split'（新增狀況）或 'backfill'（補回報）
+    let formMode = 'report'; // 'report' | 'split' | 'backfill'
     let formReturnView = 'ongoing'; // 'ongoing' | 'history'
     let selectedIssueType = '其它';
     let selectedResponsibleUnit = '';
     let isSubmitting = false;
-    let ongoingSubTab = 'pending';
-    let pendingCountVal = 0;
-    let processingCountVal = 0;
 
     const mainCard = document.getElementById('mainCard');
     const bootView = document.getElementById('bootView');
     const loginBadge = document.getElementById('loginBadge');
     const loginView = document.getElementById('loginView');
+    let ongoingSubTab = 'pending';
+    let pendingCountVal = 0;
+    let processingCountVal = 0;
+
     const appView = document.getElementById('appView');
     const ongoingView = document.getElementById('ongoingView');
     const maintainFormView = document.getElementById('maintainFormView');
@@ -1776,14 +1657,13 @@
     const historyLineFilter = document.getElementById('historyLineFilter');
     const historyTypeFilter = document.getElementById('historyTypeFilter');
     const historySortSelect = document.getElementById('historySort');
-    const filterDateInput = document.getElementById('filterDate');
 
     const SORT_STORAGE_ONGOING = 'tw1_sort_ongoing_v1';
     const SORT_STORAGE_HISTORY = 'tw1_sort_history_v1';
     let lastPendingRows = [];
     let lastProcessingRows = [];
     let lastHistoryRows = [];
-
+    const filterDateInput = document.getElementById('filterDate');
     const ongoingCountPill = document.getElementById('ongoingCountPill');
     const ongoingLiveDot = document.getElementById('ongoingLiveDot');
     const pendingCountPill = document.getElementById('pendingCountPill');
@@ -1828,6 +1708,26 @@
       const savedHistorySort = localStorage.getItem(SORT_STORAGE_HISTORY);
       if (savedHistorySort && historySortSelect.querySelector(`option[value="${savedHistorySort}"]`)) {
         historySortSelect.value = savedHistorySort;
+      }
+
+      const typeGridEl = document.getElementById('typeGrid');
+      if (typeGridEl) {
+        typeGridEl.innerHTML = Object.keys(REASON_UNIT_MAP).map((reason) =>
+          `<button type="button" class="type-btn" data-type="${escapeHtml(reason)}" onclick="selectIssueType('${escapeHtml(reason)}')">${escapeHtml(reason)}</button>`
+        ).join('');
+      }
+
+      if (historyTypeFilter) {
+        const legacyTypes = ['NPI', '缺料', '輪休', '鎖站'];
+        historyTypeFilter.innerHTML =
+          '<option value="ALL">全部原因</option>' +
+          '<optgroup label="現行停滯原因">' +
+          Object.keys(REASON_UNIT_MAP).map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('') +
+          '</optgroup>' +
+          '<optgroup label="舊版分類">' +
+          legacyTypes.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('') +
+          '</optgroup>' +
+          '<option value="UNMAINTAINED">未回報</option>';
       }
     }
 
@@ -1891,12 +1791,8 @@
           const diff = getEffectiveMinutes(a) - getEffectiveMinutes(b);
           return diff !== 0 ? diff : (getStartMs(b) - getStartMs(a));
         }
-        if (mode === 'start_desc') {
-          return getStartMs(b) - getStartMs(a);
-        }
-        if (mode === 'start_asc') {
-          return getStartMs(a) - getStartMs(b);
-        }
+        if (mode === 'start_desc') return getStartMs(b) - getStartMs(a);
+        if (mode === 'start_asc') return getStartMs(a) - getStartMs(b);
         const diff = getEffectiveMinutes(b) - getEffectiveMinutes(a);
         return diff !== 0 ? diff : (getStartMs(b) - getStartMs(a));
       });
@@ -2028,13 +1924,15 @@
     function saveSession(data, empIdFallback, empNameFallback) {
       const empId = empIdFallback || (data.user?.email || '').split('@')[0].toUpperCase();
       const displayName = empNameFallback || data.user?.user_metadata?.full_name || empId;
+      const isAdmin = data.user?.app_metadata?.role === 'admin';
       authSession = {
         access_token: data.access_token,
         refresh_token: data.refresh_token,
         expires_at: Date.now() + ((data.expires_in || 3600) - 60) * 1000,
         emp_id: empId,
         display_name: displayName,
-        user_id: data.user?.id
+        user_id: data.user?.id,
+        is_admin: isAdmin
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(authSession));
     }
@@ -2278,7 +2176,7 @@
       resetResponsibleUnit();
 
       formModeTagEl.textContent = '送出後鎖定，請確認內容';
-      typeGroupLabelEl.textContent = '異常類型';
+      typeGroupLabelEl.textContent = '停滯原因';
       submitBtnEl.className = 'action-btn';
       submitBtnEl.textContent = '確認送出回報';
 
@@ -2314,7 +2212,7 @@
       resetResponsibleUnit();
 
       formModeTagEl.textContent = '結算前段並開始新狀況';
-      typeGroupLabelEl.textContent = '新發生異常類型';
+      typeGroupLabelEl.textContent = '新發生停滯原因';
       submitBtnEl.className = 'action-btn btn-split';
       submitBtnEl.textContent = '確認切換新狀況';
 
@@ -2353,7 +2251,7 @@
 
       const isOngoing = Boolean(eventRow.is_ongoing);
       formModeTagEl.textContent = isOngoing ? '送出後鎖定，請確認內容' : '事後補回報（送出後鎖定）';
-      typeGroupLabelEl.textContent = '異常類型';
+      typeGroupLabelEl.textContent = '停滯原因';
       submitBtnEl.className = 'action-btn';
       submitBtnEl.textContent = isOngoing ? '確認送出回報' : '確認送出補回報';
 
@@ -2390,11 +2288,8 @@
       currentEditingEvent = null;
       showMsg('');
       maintainFormView.classList.add('hidden');
-      if (formReturnView === 'history') {
-        historyView.classList.remove('hidden');
-      } else {
-        ongoingView.classList.remove('hidden');
-      }
+      if (formReturnView === 'history') historyView.classList.remove('hidden');
+      else ongoingView.classList.remove('hidden');
     }
 
     function resetMaintainScroll() {
@@ -2437,33 +2332,19 @@
       return selectedResponsibleUnit;
     }
 
-    function selectQuickText(text, btnEl) {
-      const isAlreadyActive = btnEl.classList.contains('active');
-      document.querySelectorAll('#quickTagsWrap .quick-tag-btn').forEach((b) => {
-        b.classList.remove('active');
-      });
-      if (isAlreadyActive) {
-        issueDetailEl.value = '';
-      } else {
-        btnEl.classList.add('active');
-        issueDetailEl.value = text;
+    function renderResponsibleUnits(type) {
+      const grid = document.getElementById('unitGrid');
+      if (!grid) return;
+      const units = REASON_UNIT_MAP[type] || ALL_RESPONSIBLE_UNITS;
+      grid.classList.toggle('two-col', units.length === 2);
+      grid.classList.toggle('dense', units.length === 4 || units.length > 6);
+      grid.innerHTML = units.map((u) =>
+        `<button type="button" class="unit-btn" data-unit="${escapeHtml(u)}" onclick="selectResponsibleUnit('${escapeHtml(u)}')">${escapeHtml(u)}</button>`
+      ).join('');
+      resetResponsibleUnit();
+      if ((units.length === 2 && units[1] === 'Other') || type === '鎖站待解') {
+        selectResponsibleUnit(units[0]);
       }
-      issueDetailEl.focus();
-    }
-
-    function renderQuickTags(type) {
-      const wrap = document.getElementById('quickTagsWrap');
-      if (!wrap) return;
-      const tags = QUICK_TEXT_MAP[type] || [];
-      wrap.innerHTML = '';
-      tags.forEach((text) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'quick-tag-btn';
-        btn.textContent = text;
-        btn.onclick = () => selectQuickText(text, btn);
-        wrap.appendChild(btn);
-      });
     }
 
     function selectIssueType(type) {
@@ -2471,29 +2352,29 @@
       document.querySelectorAll('.type-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.type === type);
       });
-      renderQuickTags(type);
+      renderResponsibleUnits(type);
 
       const isSameSplitType = formMode === 'split' && currentEditingEvent && currentEditingEvent.issue_type === type;
 
-      if (type === '其它') {
-        detailLabelEl.textContent = '其它異常內容';
+      if (type === '其它' || type === '突發') {
+        detailLabelEl.textContent = `${type}停滯說明`;
         detailReqTagEl.textContent = '必填';
         detailReqTagEl.className = 'label-req';
-        issueDetailEl.placeholder = '請填寫詳細的異常或停滯原因（必填）';
+        issueDetailEl.placeholder = '請填寫詳細的停滯原因（必填）';
         issueDetailEl.classList.add('required-highlight');
         issueDetailEl.focus();
       } else if (isSameSplitType) {
-        detailLabelEl.textContent = '異常說明';
-        detailReqTagEl.textContent = '同類型必填';
+        detailLabelEl.textContent = '停滯說明';
+        detailReqTagEl.textContent = '同原因必填';
         detailReqTagEl.className = 'label-req';
-        issueDetailEl.placeholder = '選擇與前段相同的類型時，請填寫新狀況說明（必填）';
+        issueDetailEl.placeholder = '選擇與前段相同的原因時，請填寫新狀況說明（必填）';
         issueDetailEl.classList.add('required-highlight');
         issueDetailEl.focus();
       } else {
-        detailLabelEl.textContent = '異常說明';
+        detailLabelEl.textContent = '停滯說明';
         detailReqTagEl.textContent = '選填';
         detailReqTagEl.className = 'label-hint';
-        issueDetailEl.placeholder = '補充異常簡述（選填）';
+        issueDetailEl.placeholder = '補充停滯簡述（選填）';
         issueDetailEl.classList.remove('required-highlight');
       }
     }
@@ -2505,14 +2386,14 @@
       const detail = issueDetailEl.value.trim();
       const isSameSplitType = formMode === 'split' && currentEditingEvent.issue_type === selectedIssueType;
 
-      if (selectedIssueType === '其它' && !detail) {
-        showMsg('選擇「其它」時，請填寫異常內容！', 'err');
+      if ((selectedIssueType === '其它' || selectedIssueType === '突發') && !detail) {
+        showMsg(`選擇「${selectedIssueType}」時，請填寫停滯說明！`, 'err');
         triggerShake();
         issueDetailEl.focus();
         return;
       }
       if (isSameSplitType && !detail) {
-        showMsg(`新增與前段相同的「${selectedIssueType}」狀況時，請填寫異常說明！`, 'err');
+        showMsg(`新增與前段相同的「${selectedIssueType}」狀況時，請填寫停滯說明！`, 'err');
         triggerShake();
         issueDetailEl.focus();
         return;
