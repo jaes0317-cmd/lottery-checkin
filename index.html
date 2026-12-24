@@ -533,16 +533,22 @@
       border-color: rgba(255, 212, 59, 0.55);
       color: #ffffff;
     }
-    .count-pill {
+.count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 18px;
+      min-width: 18px;
+      padding: 0 5px;
       background: rgba(255, 107, 107, 0.88);
       color: #ffffff;
-      font-size: 10.5px;
+      font-family: Arial, "Segoe UI", sans-serif !important;
+      font-size: 11px;
       font-weight: 700;
-      padding: 1px 5px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
       border-radius: 99px;
-      min-width: 17px;
       box-sizing: border-box;
-      line-height: 1.4;
     }
     .count-pill.amber {
       background: rgba(255, 193, 7, 0.88);
@@ -1238,15 +1244,16 @@
       flex-direction: column;
       box-sizing: border-box;
     }
-    .tl-legend {
+.tl-legend {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      flex-wrap: nowrap;
+      gap: 9px;
       font-size: 11.5px;
       color: #c0c8d4;
       margin-bottom: 8px;
       flex-shrink: 0;
+      white-space: nowrap;
     }
     .tl-legend-item {
       display: inline-flex;
@@ -1484,10 +1491,19 @@
       max-height: 220px;
       overflow-y: auto;
     }
-    .modal-actions {
+.modal-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-top: 14px;
+    }
+    .modal-actions .action-btn {
+      flex: 1 1 auto;
+      width: auto;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      white-space: nowrap;
+      margin-top: 0;
     }
     .modal-photo-box {
       max-width: 92vw;
@@ -1515,7 +1531,7 @@
     }
 
     .hidden { display: none !important; }
-
+.desktop-only { display: none !important; }
     .ui-icon {
       width: 1.15em;
       height: 1.15em;
@@ -2624,12 +2640,11 @@ transform: translate3d(24px, 0, 0);
       box-sizing: border-box;
     }
 .today-bp-card {
+      flex-shrink: 0;
       background: rgba(3, 18, 32, 0.84);
       border: 1px solid rgba(0, 240, 255, 0.28);
       border-left: 3px solid #00f0ff;
       border-radius: 4px;
-      content-visibility: auto;
-      contain-intrinsic-size: auto 152px;
       transition: border-color 0.16s ease;
     }
     .today-bp-card:hover {
@@ -2738,6 +2753,8 @@ box-sizing: border-box;
       border-radius: 50%;
       background: #00f0ff;
       box-shadow: 0 0 8px #00f0ff;
+      will-change: opacity;
+      animation: dotBlink 1.6s ease-in-out infinite;
     }
     .jarvis-float-meta {
       display: flex;
@@ -2834,23 +2851,33 @@ box-sizing: border-box;
       background: rgba(255, 107, 107, 0.12);
       color: #ff8787;
     }
-    .bp-signal-dot {
+.bp-signal-dot {
       cursor: help;
+      stroke-width: 0.6;
       transition: fill 0.25s ease, opacity 0.25s ease;
     }
-.bp-signal-dot.sig-green {
-      fill: #20c997;
+    .bp-signal-dot.sig-green {
+      fill: #00f268;
+      stroke: #7dffb3;
+      filter: drop-shadow(0 0 4px rgba(0, 242, 104, 0.95));
+      animation: none;
     }
     .bp-signal-dot.sig-yellow {
-      fill: #ffd43b;
+      fill: #ffcc00;
+      stroke: #fff080;
+      filter: drop-shadow(0 0 4px rgba(255, 204, 0, 0.95));
+      animation: none;
     }
     .bp-signal-dot.sig-red {
-      fill: #ff4d4f;
+      fill: #ff2638;
+      stroke: #ff8590;
+      filter: drop-shadow(0 0 5px rgba(255, 38, 56, 1));
       animation: sigRedBlink 0.75s ease-in-out infinite;
     }
     .bp-signal-dot.sig-gray {
       fill: #6c757d;
-      opacity: 0.55;
+      stroke: none;
+      opacity: 0.5;
       animation: none;
     }
     @keyframes sigRedBlink {
@@ -3016,28 +3043,6 @@ box-sizing: border-box;
     }
     @media (max-width: 600px) {
       .legend-grid { grid-template-columns: 1fr; }
-    }
-/* 外網手機版覆寫：強制隱藏統計圖表與生產面板 */
-    .desktop-only {
-      display: none !important;
-    }
-
-    /* 手機版「停滯色系對照」視窗可捲動＋頂部按鈕不擠壓 */
-    @media (max-width: 768px) {
-      .legend-grid {
-        max-height: 60dvh;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      .legend-open-btn,
-      .logout-btn {
-        padding: 4px 7px;
-        font-size: 11.5px;
-      }
-      .user-bar {
-        padding: 6px 8px;
-        font-size: 12px;
-      }
     }
   </style>
 </head>
@@ -3402,11 +3407,25 @@ box-sizing: border-box;
     </div>
   </div>
   </div>
-  <div id="detailModal" class="modal-overlay" onclick="if(event.target === this) closeDetailModal()">
+<div id="detailModal" class="modal-overlay" onclick="if(event.target === this) closeDetailModal()">
     <div class="modal-detail-box">
       <div class="modal-detail-title" id="detailModalHeader"></div>
       <div id="detailModalBody"></div>
       <div class="modal-actions" id="detailModalActions"></div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-overlay" style="z-index:1800;" onclick="if(event.target === this) resolveConfirmModal(false)">
+    <div class="modal-detail-box" style="max-width:380px;">
+      <div class="modal-detail-title">
+        <span id="confirmModalTitle">確認操作</span>
+        <span id="confirmModalBadge" class="badge-line">CONFIRM</span>
+      </div>
+      <div id="confirmModalText" class="detail-content-box" style="margin-top:0; font-size:13.5px;"></div>
+      <div class="modal-actions">
+        <button type="button" class="action-btn" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.28); color:#c0c8d4; box-shadow:none;" onclick="resolveConfirmModal(false)">取消</button>
+        <button type="button" id="confirmOkBtn" class="action-btn" onclick="resolveConfirmModal(true)">確定</button>
+      </div>
     </div>
   </div>
 
@@ -3477,10 +3496,10 @@ const REASON_CATEGORIES = [
         color: '#b197fc',
         reasons: ['程式錯誤', 'AOI新增程式', '文件錯誤', 'UPH不合理', '保養']
       },
-      {
+{
         name: '品質／試產',
         color: '#f06595',
-        reasons: ['鎖站待解', '試產機種']
+        reasons: ['鎖站待解', '試產機種', '品質異常']
       },
       {
         name: '人員與現場作業',
@@ -3533,12 +3552,13 @@ const ALL_RESPONSIBLE_UNITS = [
       '材料問題': ['NPE', 'Other'],
       '文件錯誤': ['IE', 'Other'],
       'UPH不合理': ['IE', 'Other'],
-      '換線': ALL_RESPONSIBLE_UNITS,
+'換線': ALL_RESPONSIBLE_UNITS,
       '機故': ['ME', 'TE', 'PE', 'Other'],
       '支援不及時': ALL_RESPONSIBLE_UNITS,
-      '突發': ALL_RESPONSIBLE_UNITS,
-'鎖站待解': ['QC', 'PE', 'Other'],
-      '其它': ALL_RESPONSIBLE_UNITS
+'突發': ['MFG', 'ME', 'TE', 'PE', 'NPE', 'IE', 'QC', 'WH', 'PC', 'FC', 'DS', 'FMC', 'Other'],
+      '鎖站待解': ['QC', 'PE', 'Other'],
+      '品質異常': ['QC', 'ME', 'TE', 'PE', 'Other'],
+      '其它': ['MFG', 'ME', 'TE', 'PE', 'NPE', 'IE', 'QC', 'WH', 'PC', 'FC', 'DS', 'FMC', 'Other']
     };
 
     let authSession = null;
@@ -3847,6 +3867,8 @@ function saveSession(data, empIdFallback, empNameFallback) {
       const empId = empIdFallback || (data.user?.email || '').split('@')[0].toUpperCase();
       const displayName = empNameFallback || data.user?.user_metadata?.full_name || empId;
       const isAdmin = data.user?.app_metadata?.role === 'admin';
+      const canReset = isAdmin || Boolean(data.user?.app_metadata?.can_reset);
+      const canDelete = isAdmin || Boolean(data.user?.app_metadata?.can_delete);
       authSession = {
         access_token: data.access_token,
         refresh_token: data.refresh_token,
@@ -3854,9 +3876,23 @@ function saveSession(data, empIdFallback, empNameFallback) {
         emp_id: empId,
         display_name: displayName,
         user_id: data.user?.id,
-        is_admin: isAdmin
+        is_admin: isAdmin,
+        can_reset: canReset,
+        can_delete: canDelete
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(authSession));
+    }
+
+    function canResetEvents() {
+      return Boolean(authSession && (authSession.is_admin || authSession.can_reset));
+    }
+
+    function canDeleteEvents() {
+      return Boolean(authSession && (authSession.is_admin || authSession.can_delete));
+    }
+
+    function canManageEvents() {
+      return canResetEvents() || canDeleteEvents();
     }
 
     async function ensureValidToken() {
@@ -3970,6 +4006,7 @@ async function preloadAppData() {
     }
 
 function switchTab(tab) {
+if (tab === 'analytics') return;
       showMsg('');
       setActiveTabUI(tab);
       if (tab !== 'analytics') closeProdPanel();
@@ -4561,10 +4598,11 @@ async function loadProcessingEvents(opts = {}) {
       const sorted = sortIdleEvents(rows, ongoingSortSelect.value);
       listEl.innerHTML = '';
       sorted.forEach((row) => {
-        const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path);
+const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path);
+        const canOpen = hasExtra || canManageEvents();
         const item = document.createElement('div');
-        item.className = hasExtra ? 'event-item processing clickable' : 'event-item processing';
-        if (hasExtra) item.onclick = () => openDetailModal(row);
+        item.className = canOpen ? 'event-item processing clickable' : 'event-item processing';
+        if (canOpen) item.onclick = () => openDetailModal(row, 'ongoing');
 
         const body = document.createElement('div');
         body.innerHTML = `
@@ -4591,14 +4629,14 @@ const maintainedTime = formatTaipeiTime(row.maintained_at || row.updated_at);
         const btnGroup = document.createElement('div');
         btnGroup.className = 'card-btn-group';
 
-        if (hasExtra) {
+if (canOpen) {
           const dBtn = document.createElement('button');
           dBtn.type = 'button';
           dBtn.className = 'view-detail-btn';
-          dBtn.textContent = '內容';
+          dBtn.textContent = hasExtra ? '內容' : '管理';
           dBtn.onclick = (e) => {
             e.stopPropagation();
-            openDetailModal(row);
+            openDetailModal(row, 'ongoing');
           };
           btnGroup.appendChild(dBtn);
         }
@@ -4666,10 +4704,11 @@ async function loadHistoryEvents() {
         const typeLabel = isUnmaintained ? '未回報' : row.issue_type;
         const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path);
 
+const canOpen = hasExtra || canManageEvents();
         const item = document.createElement('div');
-        item.className = (hasExtra || isUnmaintained) ? 'event-item clickable' : 'event-item';
+        item.className = (canOpen || isUnmaintained) ? 'event-item clickable' : 'event-item';
         if (isUnmaintained) item.onclick = () => openBackfillForm(row);
-        else if (hasExtra) item.onclick = () => openDetailModal(row);
+        else if (canOpen) item.onclick = () => openDetailModal(row, 'history');
 
         const body = document.createElement('div');
         body.innerHTML = `
@@ -4703,14 +4742,14 @@ ${renderTypeBadgeHtml(typeLabel)}
 const maintainedTime = formatTaipeiTime(row.maintained_at || row.updated_at);
           const unitBadgeHtml = row.responsible_unit ? `<span class="badge-unit">${escapeHtml(row.responsible_unit)}</span>` : '';
           footer.innerHTML = `<span class="event-footer-text">${unitBadgeHtml}${escapeHtml(row.reporter_id || '-')}（${maintainedTime}）</span>`;
-          if (hasExtra) {
+if (canOpen) {
             const dBtn = document.createElement('button');
             dBtn.type = 'button';
             dBtn.className = 'view-detail-btn';
-            dBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>查看內容';
+            dBtn.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>${hasExtra ? '查看內容' : '管理'}`;
             dBtn.onclick = (e) => {
               e.stopPropagation();
-              openDetailModal(row);
+              openDetailModal(row, 'history');
             };
             footer.appendChild(dBtn);
           }
@@ -4776,6 +4815,26 @@ if (row.is_ongoing && !isUnmaintained) {
         actionsEl.appendChild(splitBtn);
       }
 
+if (canResetEvents() && !isUnmaintained) {
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'action-btn';
+        resetBtn.style.cssText = 'background:rgba(255,193,7,0.18); border:1px solid rgba(255,212,59,0.6); color:#ffd43b; box-shadow:none;';
+        resetBtn.textContent = '退回重報';
+        resetBtn.onclick = () => manageIdleEvent(row, 'reset', returnView);
+        actionsEl.appendChild(resetBtn);
+      }
+
+      if (canDeleteEvents()) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'action-btn';
+        delBtn.style.cssText = 'background:rgba(255,77,79,0.2); border:1px solid rgba(255,107,107,0.65); color:#ff8787; box-shadow:none;';
+        delBtn.textContent = '刪除';
+        delBtn.onclick = () => manageIdleEvent(row, 'delete', returnView);
+        actionsEl.appendChild(delBtn);
+      }
+
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className = 'action-btn';
@@ -4786,6 +4845,89 @@ if (row.is_ongoing && !isUnmaintained) {
       document.getElementById('detailModal').classList.add('show');
     }
 
+let confirmModalResolver = null;
+
+    function showConfirmModal({ title, badge, message, okText = '確定', tone = 'amber' }) {
+      return new Promise((resolve) => {
+        confirmModalResolver = resolve;
+        document.getElementById('confirmModalTitle').textContent = title || '確認操作';
+        document.getElementById('confirmModalBadge').textContent = badge || 'CONFIRM';
+        document.getElementById('confirmModalText').textContent = message || '';
+
+        const okBtn = document.getElementById('confirmOkBtn');
+        okBtn.textContent = okText;
+        okBtn.style.cssText = tone === 'danger'
+          ? 'background:rgba(255,77,79,0.28); border:1px solid rgba(255,107,107,0.8); color:#ff8787; box-shadow:none;'
+          : 'background:rgba(255,193,7,0.24); border:1px solid rgba(255,212,59,0.8); color:#ffd43b; box-shadow:none;';
+
+        document.getElementById('confirmModal').classList.add('show');
+      });
+    }
+
+    function resolveConfirmModal(accepted) {
+      document.getElementById('confirmModal').classList.remove('show');
+      if (confirmModalResolver) {
+        const fn = confirmModalResolver;
+        confirmModalResolver = null;
+        fn(Boolean(accepted));
+      }
+    }
+
+    async function manageIdleEvent(row, action, returnView) {
+      if (!(await ensureValidToken())) return;
+      const isReset = action === 'reset';
+      const confirmed = await showConfirmModal({
+        title: isReset ? '確認退回重報' : '確認刪除紀錄',
+        badge: row.line_name,
+        message: isReset
+          ? `確定要將 ${row.line_name}（${formatTimeRange(row)}）退回重報嗎？\n\n將清除目前的停滯原因、責任單位與回報人，並保留原始停滯時段。`
+          : `確定要永久刪除 ${row.line_name}（${formatTimeRange(row)}）這筆停滯紀錄嗎？\n\n刪除後無法復原。`,
+        okText: isReset ? '確定退回' : '確定刪除',
+        tone: isReset ? 'amber' : 'danger'
+      });
+      if (!confirmed) return;
+
+      try {
+        const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/rpc/manage_idle_event`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${authSession.access_token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            p_event_id: String(row.id),
+            p_action: action
+          })
+        });
+
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.ok) {
+          showMsg(`操作失敗：${result.error || result.message || res.status}`, 'err');
+          return;
+        }
+
+        closeDetailModal();
+        showMsg(
+          action === 'reset'
+            ? `✓ ${row.line_name} 已退回待回報狀態，可重新回報！`
+            : `✓ ${row.line_name} 該筆紀錄已刪除！`,
+          'ok'
+        );
+
+        if (returnView === 'analytics') {
+          loadTimeline();
+          updatePendingBadge();
+          updateProcessingBadge();
+        } else if (returnView === 'history') {
+          loadHistoryEvents();
+        } else {
+          loadCurrentOngoingList();
+        }
+      } catch {
+        showMsg('網路異常，操作未完成，請稍後再試！', 'err');
+      }
+    }
     function closeDetailModal() {
       document.getElementById('detailModal').classList.remove('show');
     }
@@ -5171,16 +5313,17 @@ async function loadTimeline(opts = {}) {
         }
       }
     }
-function updateTimelineLegend(usedTypes) {
+function updateTimelineLegend() {
       const legendEl = document.getElementById('timelineLegend');
       if (!legendEl) return;
       const items = [
         '<span class="tl-legend-item"><span class="tl-swatch" style="background:rgba(32,201,151,0.55);"></span>正常生產</span>'
       ];
-      usedTypes.forEach((t) => {
-        const col = TYPE_COLORS[t] || '#8ab4f8';
-        items.push(`<span class="tl-legend-item"><span class="tl-swatch" style="background:${col};"></span>${escapeHtml(t)}</span>`);
+      REASON_CATEGORIES.forEach((cat) => {
+        const tip = cat.reasons.join('、');
+        items.push(`<span class="tl-legend-item" title="${escapeHtml(tip)}" style="cursor:help;"><span class="tl-swatch" style="background:${cat.color};"></span>${escapeHtml(cat.name)}</span>`);
       });
+      items.push(`<span class="tl-legend-item"><span class="tl-swatch" style="background:${TYPE_COLORS['未回報'] || '#6c757d'};"></span>未回報</span>`);
       items.push('<span class="tl-legend-item" style="margin-left:auto; color:#8892a0;"><span class="tl-swatch" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2);"></span>尚未到達</span>');
       legendEl.innerHTML = items.join('');
     }
@@ -5488,7 +5631,7 @@ let lastProdRows = [];
     let selectedBlueprintLine = null;
     let lastCycleTimeRows = [];
     let isViewingTodayProd = false;
-const SIGNAL_API_URL = `http://${window.location.hostname || 'twcl6pc0317'}:8081/api/signals`;
+const SIGNAL_API_URL = 'http://twcl6pc0317:8081/api/signals';
 const SIGNAL_POLL_MS = 3000;
 
     let latestSignalMap = {};
@@ -5553,7 +5696,7 @@ const SIGNAL_POLL_MS = 3000;
       return matchMod(group) || null;
     }
 
-    function applyLiveSignalsToDom() {
+function applyLiveSignalsToDom() {
       document.querySelectorAll('.bp-signal-dot').forEach((el) => {
         const d = el.dataset;
         const sig = resolveModuleSignal(
@@ -5734,7 +5877,7 @@ function buildBlueprintSvg(lineName, spec, opts = {}) {
 
       const showCt = Boolean(opts.showCycleTime);
       const ctInfo = showCt ? getCycleTimeInfoForLine(lineName) : { rows: [], maxCt: null };
-      const yShift = showCt ? 22 : 0;
+const yShift = showCt ? 22 : 0;
       const isRight = (spec.flow || '').startsWith('R');
       const isDual = (spec.flow || '').endsWith('2');
 
@@ -5754,7 +5897,7 @@ function buildBlueprintSvg(lineName, spec, opts = {}) {
         return `<polygon points="${pts}" transform="translate(8, ${ay})" fill="#20c997" opacity="0.92"/>`;
       }).join('');
 
-      const buildSignalDotSvg = (cx, cy, r, unitType, unitLabel, localModNo, subModNo, typeSeqIdx) => {
+const buildSignalDotSvg = (cx, cy, r, unitType, unitLabel, localModNo, subModNo, typeSeqIdx) => {
         if (!showCt) return '';
         const sig = resolveModuleSignal(lineName, unitType, unitLabel, localModNo, subModNo, typeSeqIdx);
         const tower = sig ? (sig.towerColor || 'gray') : 'gray';
@@ -5764,7 +5907,6 @@ function buildBlueprintSvg(lineName, spec, opts = {}) {
           : `${lineName} ${label}｜無燈號資料`;
         return `<circle class="bp-signal-dot sig-${tower}" cx="${cx}" cy="${cy}" r="${r}" data-line="${escapeHtml(lineName)}" data-utype="${unitType}" data-ulabel="${escapeHtml(unitLabel)}" data-lmod="${localModNo}" data-smod="${subModNo || ''}" data-seq="${typeSeqIdx}"><title>${escapeHtml(tip)}</title></circle>`;
       };
-
       const buildCtHeaderSvg = (cx, modNo, ctVal) => {
         if (!showCt) return '';
         const hasVal = ctVal !== null && Number.isFinite(ctVal);
@@ -5812,7 +5954,7 @@ function buildBlueprintSvg(lineName, spec, opts = {}) {
             bodySvg += `
               <g transform="translate(${x}, 0)">
                 ${buildCtHeaderSvg(mw / 2 + 1.5, localModNo, ctVal)}
-                ${buildSignalDotSvg(mw / 2 + 3, 11 + yShift, 3.1, u.type, u.label, localModNo, null, seqIdx)}
+${buildSignalDotSvg(mw / 2 + 3, 11 + yShift, 4.0, u.type, u.label, localModNo, null, seqIdx)}
                 <polygon points="0,${24 + yShift} 6,${18 + yShift} ${mw + 6},${18 + yShift} ${mw},${24 + yShift}" fill="${topFill}" stroke="${strokeCol}" stroke-width="0.85"/>
                 <rect x="0" y="${24 + yShift}" width="${mw}" height="52" rx="1.5" fill="${bodyFill}" stroke="${strokeCol}" stroke-width="0.95"/>
                 <polygon points="${mw},${24 + yShift} ${mw + 6},${18 + yShift} ${mw + 6},${70 + yShift} ${mw},${76 + yShift}" fill="rgba(0,180,255,0.08)" stroke="${strokeCol}" stroke-opacity="0.5" stroke-width="0.75"/>
@@ -5877,7 +6019,7 @@ function buildBlueprintSvg(lineName, spec, opts = {}) {
             bodySvg += `
               <g transform="translate(${x}, 0)">
                 ${ctHeaderHtml}
-                ${buildSignalDotSvg(mw / 2 + 3, 11 + yShift, 3.2, 'aimex', u.label, localModNo, 1, i)}
+${buildSignalDotSvg(mw / 2 + 3, 11 + yShift, 4.0, 'aimex', u.label, localModNo, 1, i)}
                 <polygon points="0,${24 + yShift} 6,${18 + yShift} ${mw + 6},${18 + yShift} ${mw},${24 + yShift}" fill="rgba(116,192,252,0.2)" stroke="#74c0fc" stroke-width="0.9"/>
                 <rect x="0" y="${24 + yShift}" width="${mw}" height="52" rx="2" fill="rgba(10,32,56,0.88)" stroke="#74c0fc" stroke-width="1"/>
                 <polygon points="${mw},${24 + yShift} ${mw + 6},${18 + yShift} ${mw + 6},${70 + yShift} ${mw},${76 + yShift}" fill="rgba(116,192,252,0.1)" stroke="rgba(116,192,252,0.55)" stroke-width="0.8"/>
@@ -5889,7 +6031,7 @@ function buildBlueprintSvg(lineName, spec, opts = {}) {
                 <line x1="31" y1="${45 + yShift}" x2="31" y2="${70 + yShift}" stroke="rgba(116,192,252,0.5)" stroke-width="1.2"/>
                 <line x1="38" y1="${45 + yShift}" x2="38" y2="${70 + yShift}" stroke="rgba(116,192,252,0.5)" stroke-width="1.2"/>
                 <line x1="45" y1="${45 + yShift}" x2="45" y2="${70 + yShift}" stroke="rgba(116,192,252,0.5)" stroke-width="1.2"/>
-                ${buildSignalDotSvg(mw / 2, 83 + yShift, 3.0, 'aimex', u.label, localModNo, 2, i)}
+${buildSignalDotSvg(mw / 2, 83 + yShift, 3.6, 'aimex', u.label, localModNo, 2, i)}	
               </g>
             `;
           }
@@ -5905,7 +6047,7 @@ function buildBlueprintSvg(lineName, spec, opts = {}) {
           const seqIdx = loaderSeq++;
           bodySvg += `
             <g transform="translate(${cursorX}, 0)">
-              ${buildSignalDotSvg(w / 2, 11 + yShift, 2.8, 'loader', u.label, 1, null, seqIdx)}
+${buildSignalDotSvg(w / 2, 11 + yShift, 3.6, 'loader', u.label, 1, null, seqIdx)}
               <rect x="${bx}" y="${27 + yShift}" width="22" height="49" rx="1.5" fill="rgba(0,240,255,0.08)" stroke="rgba(0,240,255,0.75)" stroke-width="0.9"/>
               <line x1="${bx + 4}" y1="${35 + yShift}" x2="${bx + 18}" y2="${35 + yShift}" stroke="#00f0ff" stroke-width="1"/>
               <rect x="${bx + 6}" y="${41 + yShift}" width="10" height="28" fill="rgba(0,240,255,0.12)" stroke="rgba(0,240,255,0.45)" stroke-width="0.7"/>
@@ -5920,7 +6062,7 @@ function buildBlueprintSvg(lineName, spec, opts = {}) {
           const seqIdx = fssSeq++;
           bodySvg += `
             <g transform="translate(${cursorX}, 0)">
-              ${buildSignalDotSvg(w / 2, 11 + yShift, 2.8, 'fss', u.label, 1, null, seqIdx)}
+${buildSignalDotSvg(w / 2, 11 + yShift, 3.6, 'fss', u.label, 1, null, seqIdx)}
               <rect x="${bx}" y="${33 + yShift}" width="30" height="43" rx="1.5" fill="rgba(32,201,151,0.08)" stroke="rgba(32,201,151,0.72)" stroke-width="0.9"/>
               <line x1="${bx + 6}" y1="${40 + yShift}" x2="${bx + 6}" y2="${70 + yShift}" stroke="rgba(32,201,151,0.5)" stroke-width="1"/>
               <line x1="${bx + 12}" y1="${40 + yShift}" x2="${bx + 12}" y2="${70 + yShift}" stroke="rgba(32,201,151,0.5)" stroke-width="1"/>
@@ -6171,6 +6313,7 @@ let hasDraggedLegendWin = false;
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+resolveConfirmModal(false);
         closeBlueprintModal();
         closeLegendModal();
       }
@@ -6194,10 +6337,8 @@ async function loadProdMetrics(opts = {}) {
       document.getElementById('prodDateBadge').textContent =
         filterLine === 'ALL' ? dateStr : `${dateStr}｜${filterLine}`;
 
-      const emptyEl = document.getElementById('prodEmptyState');
+const emptyEl = document.getElementById('prodEmptyState');
       const contentEl = document.getElementById('prodContentWrap');
-      const todayListEl = document.getElementById('todayBlueprintList');
-      const prevScroll = todayListEl ? todayListEl.scrollTop : 0;
 
       if (!authSession.is_admin) {
         contentEl.classList.add('hidden');
@@ -6271,11 +6412,8 @@ if (!opts.silent && !lastProdRows.length) {
           rows = Array.from(rowMap.values());
         }
 
-        rows.sort((a, b) => sortLineNameNatural(a.line_name, b.line_name));
+rows.sort((a, b) => sortLineNameNatural(a.line_name, b.line_name));
         renderProdMetrics(rows, dateStr);
-        if (opts.silent && todayListEl) {
-          todayListEl.scrollTop = prevScroll;
-        }
       } catch {
         if (!opts.silent) {
           contentEl.classList.add('hidden');
