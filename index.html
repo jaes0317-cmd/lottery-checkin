@@ -4166,6 +4166,7 @@ typeGroupLabelEl.textContent = '停滯原因';
           <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span>${escapeHtml(formatTimeRange(eventRow))}</span>
         </div>
+${eventRow.job_name ? `<div class="event-time" style="margin-top:4px; color:#63e6be; font-family:Consolas,monospace;">JOB：${escapeHtml(eventRow.job_name)}</div>` : ''}
       `;
 
 ongoingView.classList.add('hidden');
@@ -4204,6 +4205,7 @@ ${renderTypeBadgeHtml(eventRow.issue_type)}
           <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span>${escapeHtml(formatTimeRange(eventRow))}</span>
         </div>
+${eventRow.job_name ? `<div class="event-time" style="margin-top:4px; color:#63e6be; font-family:Consolas,monospace;">JOB：${escapeHtml(eventRow.job_name)}</div>` : ''}
 <div class="split-notice">送出後將結算「${escapeHtml(eventRow.issue_type || '前段')}」時段歸入歷史紀錄，並從現在起改新狀況接續計時。</div>
       `;
 
@@ -4250,6 +4252,7 @@ typeGroupLabelEl.textContent = '停滯原因';
           <svg class="ui-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span>${escapeHtml(formatTimeRange(eventRow))}</span>
         </div>
+${eventRow.job_name ? `<div class="event-time" style="margin-top:4px; color:#63e6be; font-family:Consolas,monospace;">JOB：${escapeHtml(eventRow.job_name)}</div>` : ''}
       `;
 
 ongoingView.classList.add('hidden');
@@ -4598,7 +4601,7 @@ async function loadProcessingEvents(opts = {}) {
       const sorted = sortIdleEvents(rows, ongoingSortSelect.value);
       listEl.innerHTML = '';
       sorted.forEach((row) => {
-const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path);
+const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path || (row.job_name && row.job_name.trim()));
         const canOpen = hasExtra || canManageEvents();
         const item = document.createElement('div');
         item.className = canOpen ? 'event-item processing clickable' : 'event-item processing';
@@ -4702,7 +4705,7 @@ async function loadHistoryEvents() {
       sorted.forEach((row) => {
         const isUnmaintained = row.status !== '已維護' || !row.issue_type;
         const typeLabel = isUnmaintained ? '未回報' : row.issue_type;
-        const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path);
+const hasExtra = Boolean((row.issue_detail && row.issue_detail.trim()) || row.photo_path || (row.job_name && row.job_name.trim()));
 
 const canOpen = hasExtra || canManageEvents();
         const item = document.createElement('div');
@@ -4780,8 +4783,10 @@ ${renderTypeBadgeHtml(typeLabel)}
 
       const detailText = (row.issue_detail && row.issue_detail.trim()) ? row.issue_detail.trim() : '（無文字說明）';
 const unitText = row.responsible_unit ? escapeHtml(row.responsible_unit) : '-';
+const jobText = (row.job_name && row.job_name.trim()) ? escapeHtml(row.job_name.trim()) : '-';
       document.getElementById('detailModalBody').innerHTML = `
         <div class="detail-meta-row"><span>停滯時段</span><strong>${escapeHtml(formatTimeRange(row))}</strong></div>
+        <div class="detail-meta-row"><span>生產 JOB</span><strong style="color:#63e6be; font-family:Consolas,monospace;">${jobText}</strong></div>
         <div class="detail-meta-row"><span>責任單位</span><strong style="color:#66f7ff;">${unitText}</strong></div>
         <div class="detail-meta-row"><span>回報人員</span><strong>${isUnmaintained ? '未回報' : `${escapeHtml(row.reporter_id || '-')}（${maintainedTime}）`}</strong></div>
         <div class="detail-content-box">${escapeHtml(detailText)}</div>
@@ -5154,9 +5159,10 @@ function exportAnalyticsExcel() {
       const end = analyticsEndDate.value;
       const detailData = lastAnalyticsRows.map((r) => {
         const isUnmaintained = r.status !== '已維護' || !r.issue_type;
-        return {
+return {
           '日期': r.report_date || '',
           '生產線': r.line_name || '',
+          'JOB 名稱': r.job_name || '',
           '開始時間': formatTaipeiTime(r.started_at),
           '結束時間': r.is_ongoing ? '停滯中' : formatTaipeiTime(r.ended_at),
           '停滯分鐘': getEffectiveMinutes(r),
@@ -5482,6 +5488,7 @@ const tipHint = typeLabel === '未回報'
 ${renderTypeBadgeHtml(typeLabel)}
         </div>
 <div>停滯時間：<strong>${mins} 分鐘</strong>${row.responsible_unit ? `｜單位：<strong style="color:#66f7ff;">${escapeHtml(row.responsible_unit)}</strong>` : ''}</div>
+        ${row.job_name ? `<div>JOB：<strong style="color:#63e6be; font-family:Consolas,monospace;">${escapeHtml(row.job_name)}</strong></div>` : ''}
         <div>回報人：${reporter}</div>
         <div class="tl-tip-detail">說明：${detail}</div>
         ${tipHint}
